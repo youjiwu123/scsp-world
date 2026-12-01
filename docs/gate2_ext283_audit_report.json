@@ -1,0 +1,104 @@
+{
+  "stage": "v42 Step 10 Final Gate 2 Bake, Unity G4 Package & Full Audit",
+  "overall_step10_pass": true,
+  "cycles_device": "GPU:HIP(AMD Radeon RX 7900 XTX)",
+  "source_blend": "D:\\283_World\\blender\\scenes\\step9_4b_v42_ext_283.blend",
+  "final_blend": "D:\\283_World\\blender\\scenes\\gate2_ext_283.blend",
+  "unity_export_dir": "D:\\283_World\\exports\\ext_283_v42_unity",
+  "bvh_audit": {
+    "overall_bvh_pass": true,
+    "sealed_building_count": 367,
+    "curb_props_vs_283_gt4mm": 0,
+    "curb_props_vs_283_strict0mm": 0,
+    "curb_props_vs_283_hits": [],
+    "all_vs_5_indoors_gt4mm": 0,
+    "all_vs_5_indoors_strict0mm": 0,
+    "total_indoor_ref_tris": 415025,
+    "tree_intrusions": 0,
+    "tree_boundary_violations": []
+  },
+  "lightmap_2k_audit": {
+    "path": "D:\\283_World\\blender\\textures\\ext_283\\T_Ext283_Shell_Lightmap_2K.png",
+    "resolution": [
+      2048,
+      2048
+    ],
+    "r_mean": 199.8,
+    "r_std": 67.38,
+    "r_min": 86.0,
+    "g_mean": 168.89,
+    "g_std": 98.24,
+    "g_min": 56.0,
+    "black_spot_pct": 0.0,
+    "png_non_bg_pct": 82.93,
+    "fill_pct": 82.93,
+    "r_channel_ok": true,
+    "g_channel_ok": true,
+    "fill_ge_68_ok": true,
+    "uv2_audit": {
+      "shell_target_count": 248,
+      "other_uv2_count": 150,
+      "missing_uv2": [],
+      "oob_uv2_objects": [],
+      "zero_area_uv2_faces": 0,
+      "shell_uv2_fill_pct": 18.53,
+      "shell_uv2_overlap_pairs": 0,
+      "uv2_audit_pass": true
+    },
+    "baker_stats": {
+      "reused_existing_2k_bake": true
+    },
+    "pass": true
+  },
+  "unity_export_meta": {
+    "fbx_building_shell": "D:\\283_World\\exports\\ext_283_v42_unity\\ext283_building_shell.fbx",
+    "fbx_building_shell_bytes": 2856620,
+    "building_mesh_count": 363,
+    "fbx_curb_trees_props": "D:\\283_World\\exports\\ext_283_v42_unity\\ext283_curb_trees_props.fbx",
+    "fbx_curb_trees_props_bytes": 2959852,
+    "curb_props_mesh_count": 32,
+    "material_conversion": {
+      "total_active_materials": 165,
+      "baked_procedural_to_png": 118,
+      "copied_or_emissive_clean": 36,
+      "glass_transparent_preserved": 11
+    },
+    "luts_copied": [
+      "D:\\283_World\\exports\\ext_283_v42_unity\\luts\\LUT_283_Day_v3_Natural.cube",
+      "D:\\283_World\\exports\\ext_283_v42_unity\\luts\\LUT_283_Dusk_v3_Natural.cube",
+      "D:\\283_World\\exports\\ext_283_v42_unity\\luts\\LUT_283_Night_v3_Natural.cube"
+    ],
+    "overhead_wires_independent": true
+  },
+  "fbx_roundtrip_audit": {
+    "reimported_mesh_count": 395,
+    "expected_mesh_count": 395,
+    "shell_world_bbox_roundtrip": {
+      "x": [
+        -3.081,
+        11.871
+      ],
+      "y": [
+        -13.431,
+        4.744
+      ],
+      "z": [
+        -0.08,
+        9.595
+      ],
+      "width_m": 14.952,
+      "depth_m": 18.175
+    },
+    "overhead_wires_node_present": true,
+    "forbidden_leaked_objects": [],
+    "missing_uv2_on_fbx_meshes": [],
+    "missing_texture_links": [],
+    "png_total_count": 241,
+    "bad_pngs": [],
+    "fbx_reimport_pass": true
+  },
+  "visual_qc_sheets": {
+    "lightmap_2k_qc_sheet": "D:\\283_World\\blender\\renders\\v42_video_archive\\05_step10_v42\\step10_lightmap_2k_qc_sheet.png",
+    "fbx_reimport_verify_sheet": "D:\\283_World\\blender\\renders\\v42_video_archive\\05_step10_v42\\step10_fbx_reimport_verify_sheet.png"
+  }
+}

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d32a8be32d34bdf46830722f69838864, type: 3}
+  m_Name: PrismShaderRegistry
+  m_EditorClassIdentifier: 
+  variantCollection: {fileID: 20000000, guid: 3830ba8cd430dc6488b2b3e345d471e5, type: 2}
+  shaders:
+  - {fileID: 4800000, guid: 5ee145b9019dac94aa06b07374bbfee7, type: 3}
+  - {fileID: 4800000, guid: 954b96fae37fd344fbacd2a4e6721f61, type: 3}
+  - {fileID: 4800000, guid: 4e7fa22c4b4471d44953bbab16f92c32, type: 3}
+  - {fileID: 4800000, guid: 8fe44136e6977a842a7128c54967e61b, type: 3}
+  - {fileID: 4800000, guid: 1224c28e2bb4d3744ac70ac732cd57d4, type: 3}
+  - {fileID: 4800000, guid: 9d902e319bd0f85409069b7a420f578e, type: 3}
+  - {fileID: 4800000, guid: 722f76dc416b8a746b24386cdfe6a114, type: 3}
+  - {fileID: 4800000, guid: e2b3c99daa3380e43bddbdf29cd4ba66, type: 3}
+  - {fileID: 4800000, guid: 24f586053e31dbf439caa646be7e5006, type: 3}
+  - {fileID: 4800000, guid: bb0b258cbd7580445a3d93e0440a64de, type: 3}
+  - {fileID: 4800000, guid: fa58776f3675e374f9cd7378fa21c8f1, type: 3}
+  - {fileID: 4800000, guid: 51ecfff108026db488ad4f02e179d3c2, type: 3}
+  - {fileID: 4800000, guid: c6e0214f60f55574eb178d56d66146f4, type: 3}
+  - {fileID: 4800000, guid: 731ea4241ed8c334aa78c22036e41722, type: 3}
+  - {fileID: 4800000, guid: bc9d4d8d83aec59428603fa295cacf5a, type: 3}
+  - {fileID: 4800000, guid: 650dd9526735d5b46b79224bc6e94025, type: 3}
+  - {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
+  planeDropShadowTexture: {fileID: 2800000, guid: 91ac9a9d3250c2e4c8604c719e77afb2, type: 3}
+  hairRingA: {fileID: 8900000, guid: 66caeffbd873d8a45a1ab5ec41d31ea0, type: 2}
+  hairRingB: {fileID: 8900000, guid: 8dff780b63ec64349b7df32f3e6fb9bd, type: 2}
+  hairRingC: {fileID: 8900000, guid: bb6dddfeea5b9cf41a600ce8212756b6, type: 2}
+  hairRingD: {fileID: 8900000, guid: dc74e8d3e416d2f46815d7300e9f2e00, type: 2}
+  hairRingE: {fileID: 8900000, guid: fd89076360938cf4c8ffe403ebb4b946, type: 2}

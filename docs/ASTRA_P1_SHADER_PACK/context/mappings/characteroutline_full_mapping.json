@@ -1,0 +1,1331 @@
+{
+  "shader_name": "Anim2D3D/CharacterOutline",
+  "source_bundle": "CTAT3P6LLQWXX4FOF4CVOELJLQ",
+  "keywords": [
+    "STEREO_INSTANCING_ON",
+    "UNITY_SINGLE_PASS_STEREO",
+    "STEREO_MULTIVIEW_ON",
+    "STEREO_CUBEMAP_RENDER_ON",
+    "_SPECULAR_ON",
+    "_MAIN_LIGHT_SHADOWS",
+    "_MAIN_LIGHT_SHADOWS_CASCADE",
+    "_MAIN_LIGHT_SHADOWS_SCREEN",
+    "_ADDITIONAL_LIGHTS",
+    "_LIGHT_LAYERS",
+    "_CLUSTER_LIGHT_LOOP",
+    "_FOVEATED_RENDERING_NON_UNIFORM_RASTER",
+    "PROBE_VOLUMES_L1",
+    "PROBE_VOLUMES_L2",
+    "ENABLE_EMISSIVE_COLOR",
+    "ENABLE_DEPTH_OFFSET_RIM_LIGHT",
+    "ENABLE_TOON_RIM_LIGHT",
+    "_NORMALMAP",
+    "_RECEIVE_SHADOWS_OFF",
+    "_ALPHATEST_ON",
+    "_WRITE_RENDERING_LAYERS",
+    "_PRISM_RECEIVE_SELF_SHADOW",
+    "_CASTING_PUNCTUAL_LIGHT_SHADOW",
+    "DOTS_INSTANCING_ON"
+  ],
+  "properties": [
+    {
+      "name": "_MainTex",
+      "desc": "Main Tex",
+      "type": 4,
+      "def": "white"
+    },
+    {
+      "name": "_RimTex",
+      "desc": "Rim Color Tex",
+      "type": 4,
+      "def": "black"
+    },
+    {
+      "name": "_RimEffectTex",
+      "desc": "Rim Effect Tex",
+      "type": 4,
+      "def": "white"
+    },
+    {
+      "name": "_Color",
+      "desc": "Main Color",
+      "type": 0,
+      "def": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "_ZBias",
+      "desc": "ZBias",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_LightInfluence",
+      "desc": "LightInfluence",
+      "type": 3,
+      "def": [
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_OutlineSettingGroups",
+      "desc": "OutlineSetting",
+      "type": 2,
+      "def": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_OutlineColor",
+      "desc": "Outline Color",
+      "type": 0,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "_OutlineWidth",
+      "desc": "Outline width",
+      "type": 2,
+      "def": [
+        0.0005000000237487257,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_OutlineTex",
+      "desc": "Outline Tex",
+      "type": 4,
+      "def": "white"
+    },
+    {
+      "name": "_OutlineStencilRef",
+      "desc": "Stencil Ref",
+      "type": 3,
+      "def": [
+        1.0,
+        0.0,
+        255.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_OutlineStencilReadMask",
+      "desc": "Stencil ReadMask",
+      "type": 3,
+      "def": [
+        255.0,
+        0.0,
+        255.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_OutlineStencilComp",
+      "desc": "Stencil Comp",
+      "type": 2,
+      "def": [
+        8.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_DiffuseSettingGroup",
+      "desc": "DiffuseSetting",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_ShadeTex",
+      "desc": "Shade Tex",
+      "type": 4,
+      "def": "white"
+    },
+    {
+      "name": "_DarkColor",
+      "desc": "Dark Color (Diffuse)",
+      "type": 0,
+      "def": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "name": "_BrightColor",
+      "desc": "Bright Color (Diffuse)",
+      "type": 0,
+      "def": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "name": "_ShadeOn",
+      "desc": "ShadeOn",
+      "type": 2,
+      "def": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_ShadeEffect",
+      "desc": "Shade Effect",
+      "type": 2,
+      "def": [
+        0.20000000298023224,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_EmissionSettingGroup",
+      "desc": "EmissionSetting",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_EmissionColor",
+      "desc": "Emission Color",
+      "type": 0,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "_EmissionMap",
+      "desc": "Emission Mask",
+      "type": 4,
+      "def": "white"
+    },
+    {
+      "name": "_GlowInDarkness",
+      "desc": "GlowInDarkness",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_SpecularSettingGroup",
+      "desc": "SpecularSetting",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_SPECULAR",
+      "desc": "Enable Specular",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_SpecularColor",
+      "desc": "Specular Color",
+      "type": 0,
+      "def": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "_SpecularMap",
+      "desc": "Specular Mask",
+      "type": 4,
+      "def": "white"
+    },
+    {
+      "name": "_Roughness",
+      "desc": "Roughness",
+      "type": 3,
+      "def": [
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_Metallic",
+      "desc": "Metallic",
+      "type": 3,
+      "def": [
+        0.5,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_UseNormalMap",
+      "desc": "Normal Map",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_BumpMap",
+      "desc": "Normal Map ",
+      "type": 4,
+      "def": "bump"
+    },
+    {
+      "name": "_BumpScale",
+      "desc": "  Bump Scale",
+      "type": 2,
+      "def": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_RenderSettingGroup",
+      "desc": "RenderSetting",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_BlendSrcFactor",
+      "desc": "Src Factor (RGB)",
+      "type": 2,
+      "def": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_BlendDstFactor",
+      "desc": "Dst Factor (RGB)",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_BlendAlphaSrcFactor",
+      "desc": "Src Alpha Factor (A)",
+      "type": 2,
+      "def": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_BlendAlphaDstFactor",
+      "desc": "Dst Alpha Factor (A)",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_ZWrite",
+      "desc": "ZWrite",
+      "type": 2,
+      "def": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_Cull",
+      "desc": "Culling",
+      "type": 2,
+      "def": [
+        2.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_StencilSettingGroup",
+      "desc": "StencilSetting",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_StencilRef",
+      "desc": "Ref",
+      "type": 3,
+      "def": [
+        1.0,
+        0.0,
+        255.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_StencilReadMask",
+      "desc": "ReadMask",
+      "type": 3,
+      "def": [
+        255.0,
+        0.0,
+        255.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_StencilWriteMask",
+      "desc": "WriteMask",
+      "type": 3,
+      "def": [
+        255.0,
+        0.0,
+        255.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_StencilComp",
+      "desc": "Comp",
+      "type": 2,
+      "def": [
+        8.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_StencilPass",
+      "desc": "Pass",
+      "type": 2,
+      "def": [
+        2.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_StencilFail",
+      "desc": "Fail",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_StencilZFail",
+      "desc": "ZFail",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_UseAlphaClip",
+      "desc": "Use Alpha Clip",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_CharacterIndex",
+      "desc": "Character Index",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "passes": [
+    {
+      "index": 0,
+      "name": "FORWARD",
+      "tags": {
+        "LIGHTMODE": "UniversalForward",
+        "QUEUE": "Geometry",
+        "RenderType": "Opaque"
+      },
+      "state": {
+        "cull": 0.0,
+        "zWrite": 0.0,
+        "zTest": 4.0,
+        "srcBlend": 0.0,
+        "dstBlend": 0.0,
+        "stencilRef": 0.0
+      }
+    },
+    {
+      "index": 1,
+      "name": "REFLECTION",
+      "tags": {
+        "LIGHTMODE": "Reflection",
+        "QUEUE": "Geometry",
+        "RenderType": "Opaque"
+      },
+      "state": {
+        "cull": 2.0,
+        "zWrite": 1.0,
+        "zTest": 4.0,
+        "srcBlend": 1.0,
+        "dstBlend": 0.0,
+        "stencilRef": 0.0
+      }
+    },
+    {
+      "index": 2,
+      "name": "DEPTH_ONLY",
+      "tags": {
+        "LIGHTMODE": "DepthOnly",
+        "QUEUE": "Geometry",
+        "RenderType": "Opaque"
+      },
+      "state": {
+        "cull": 2.0,
+        "zWrite": 0.0,
+        "zTest": 4.0,
+        "srcBlend": 1.0,
+        "dstBlend": 0.0,
+        "stencilRef": 0.0
+      }
+    },
+    {
+      "index": 3,
+      "name": "SHADOW_CASTER",
+      "tags": {
+        "LIGHTMODE": "SHADOWCASTER",
+        "QUEUE": "Geometry",
+        "RenderType": "Opaque"
+      },
+      "state": {
+        "cull": 2.0,
+        "zWrite": 1.0,
+        "zTest": 4.0,
+        "srcBlend": 1.0,
+        "dstBlend": 0.0,
+        "stencilRef": 0.0
+      }
+    },
+    {
+      "index": 4,
+      "name": "PRISMSELFSHADOWCASTER",
+      "tags": {
+        "LIGHTMODE": "PrismSelfShadowCaster",
+        "QUEUE": "Geometry",
+        "RenderType": "Opaque"
+      },
+      "state": {
+        "cull": 2.0,
+        "zWrite": 1.0,
+        "zTest": 4.0,
+        "srcBlend": 1.0,
+        "dstBlend": 0.0,
+        "stencilRef": 0.0
+      }
+    },
+    {
+      "index": 5,
+      "name": "FORWARD_OUTLINE",
+      "tags": {
+        "LIGHTMODE": "LB_Outline02",
+        "QUEUE": "Geometry",
+        "RenderType": "Opaque"
+      },
+      "state": {
+        "cull": 1.0,
+        "zWrite": 0.0,
+        "zTest": 2.0,
+        "srcBlend": 1.0,
+        "dstBlend": 0.0,
+        "stencilRef": 0.0
+      }
+    }
+  ],
+  "representatives_matched": [
+    {
+      "rep_file": "characteroutline_PS_largest.asm",
+      "annotated_file": "characteroutline_PS_largest_ANNOTATED.asm",
+      "pass": "[0] FORWARD",
+      "tags": {
+        "LIGHTMODE": "UniversalForward",
+        "QUEUE": "Geometry",
+        "RenderType": "Opaque"
+      },
+      "stage": "PS",
+      "sha256": "bda32f4c4e3b701b784e730de6761f1e4efbab249d8cb86128fb8881906a92a9",
+      "keyword_combos": [
+        [
+          "_SPECULAR_ON",
+          "_MAIN_LIGHT_SHADOWS_CASCADE",
+          "_ADDITIONAL_LIGHTS",
+          "ENABLE_EMISSIVE_COLOR",
+          "ENABLE_DEPTH_OFFSET_RIM_LIGHT",
+          "_ALPHATEST_ON",
+          "_WRITE_RENDERING_LAYERS",
+          "_PRISM_RECEIVE_SELF_SHADOW"
+        ],
+        [
+          "_SPECULAR_ON",
+          "_MAIN_LIGHT_SHADOWS",
+          "_ADDITIONAL_LIGHTS",
+          "ENABLE_EMISSIVE_COLOR",
+          "ENABLE_DEPTH_OFFSET_RIM_LIGHT",
+          "_ALPHATEST_ON",
+          "_WRITE_RENDERING_LAYERS",
+          "_PRISM_RECEIVE_SELF_SHADOW"
+        ]
+      ],
+      "cb_binds": {
+        "0": "$Globals",
+        "3": "UnityPerMaterial",
+        "1": "AdditionalLights",
+        "2": "UnityPerDraw"
+      },
+      "tex_binds": {
+        "0": {
+          "name": "unity_SpecCube0",
+          "sampler": 1,
+          "dim": 8
+        },
+        "1": {
+          "name": "_CameraDepthTexture",
+          "sampler": 4294967295,
+          "dim": 4
+        },
+        "2": {
+          "name": "_PrismCharSelfShadowMapRT",
+          "sampler": 2,
+          "dim": 4
+        },
+        "6": {
+          "name": "_MainTex",
+          "sampler": 3,
+          "dim": 4
+        },
+        "7": {
+          "name": "_ShadeTex",
+          "sampler": 4,
+          "dim": 4
+        },
+        "8": {
+          "name": "_EmissionMap",
+          "sampler": 5,
+          "dim": 4
+        },
+        "9": {
+          "name": "_SpecularMap",
+          "sampler": 6,
+          "dim": 4
+        },
+        "10": {
+          "name": "_RimEffectTex",
+          "sampler": 7,
+          "dim": 4
+        }
+      },
+      "buf_binds": {
+        "3": "_PersonalLightBuffer",
+        "4": "_DitherStrengthBuffer",
+        "5": "_WarpBoxInverseMatrices",
+        "0": "(type=4)"
+      },
+      "cbs": {
+        "$Globals": {
+          "size": 5104,
+          "entries": [
+            {
+              "offset": 48,
+              "name": "_ScaledScreenParams",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 64,
+              "name": "_GlobalMipBias",
+              "rows": 1,
+              "cols": 2,
+              "array": 0
+            },
+            {
+              "offset": 80,
+              "name": "_MainLightPosition",
+              "rows": 1,
+              "cols": 4,
+              "array": 0
+            },
+            {
+              "offset": 160,
+              "name": "_AdditionalLightsCount",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 176,
+              "name": "_RenderingLayerMaxInt",
+              "rows": 1,
+              "cols": 1,
+              "array": 0,
+              "type": 1
+            },
+            {
+              "offset": 180,
+              "name": "_RenderingLayerRcpMaxInt",
+              "rows": 1,
+              "cols": 1,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 336,
+              "name": "_WorldSpaceCameraPos",
+              "rows": 1,
+              "cols": 3,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 352,
+              "name": "_ProjectionParams",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 384,
+              "name": "_ZBufferParams",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 400,
+              "name": "unity_OrthoParams",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 432,
+              "name": "_ScaleBiasRt",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 1056,
+              "name": "unity_MatrixV",
+              "rows": 4,
+              "cols": 4,
+              "array": 0
+            },
+            {
+              "offset": 2112,
+              "name": "_SaturateLightColorAmbientSky",
+              "rows": 1,
+              "cols": 4,
+              "array": 0
+            },
+            {
+              "offset": 2144,
+              "name": "_GlobalMonochrome",
+              "rows": 1,
+              "cols": 1,
+              "array": 0
+            },
+            {
+              "offset": 2176,
+              "name": "_PrismSelfShadowWorldToClip",
+              "rows": 4,
+              "cols": 4,
+              "array": 1,
+              "type": 0
+            },
+            {
+              "offset": 2240,
+              "name": "_PrismSelfShadowParam",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 2256,
+              "name": "_PrismSelfShadowSoftShadowParam",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 2272,
+              "name": "_PrismSelfShadowRange",
+              "rows": 1,
+              "cols": 1,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 2284,
+              "name": "_PrismGlobalSelfShadowReceiverDepthBias",
+              "rows": 1,
+              "cols": 1,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 2288,
+              "name": "_PrismGlobalSelfShadowReceiverNormalBias",
+              "rows": 1,
+              "cols": 1,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 2292,
+              "name": "_PrismSelfShadowLightDirection",
+              "rows": 1,
+              "cols": 3,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 2304,
+              "name": "_PrismSelfShadowUseNdotLFix",
+              "rows": 1,
+              "cols": 1,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 2320,
+              "name": "_ScaleZBuffer",
+              "rows": 1,
+              "cols": 1,
+              "array": 28
+            },
+            {
+              "offset": 5008,
+              "name": "_WarpCubeCount",
+              "rows": 1,
+              "cols": 1,
+              "array": 0
+            },
+            {
+              "offset": 5012,
+              "name": "_DiffuseBorder",
+              "rows": 1,
+              "cols": 1,
+              "array": 0
+            },
+            {
+              "offset": 5016,
+              "name": "_DiffuseBlur",
+              "rows": 1,
+              "cols": 1,
+              "array": 0
+            },
+            {
+              "offset": 5028,
+              "name": "_RimLightDirection",
+              "rows": 1,
+              "cols": 3,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 5040,
+              "name": "_RimFeather",
+              "rows": 1,
+              "cols": 1,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 5044,
+              "name": "_RimDiffuseRate",
+              "rows": 1,
+              "cols": 1,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 5056,
+              "name": "_RimColor",
+              "rows": 1,
+              "cols": 4,
+              "array": 0
+            },
+            {
+              "offset": 5072,
+              "name": "_RimWidth",
+              "rows": 1,
+              "cols": 1,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 5076,
+              "name": "_RimSpread",
+              "rows": 1,
+              "cols": 1,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 5084,
+              "name": "_RimBlur",
+              "rows": 1,
+              "cols": 1,
+              "array": 0
+            }
+          ]
+        },
+        "UnityPerMaterial": {
+          "size": 208,
+          "entries": [
+            {
+              "offset": 32,
+              "name": "_Color",
+              "rows": 1,
+              "cols": 4,
+              "array": 0
+            },
+            {
+              "offset": 64,
+              "name": "_DarkColor",
+              "rows": 1,
+              "cols": 4,
+              "array": 0
+            },
+            {
+              "offset": 80,
+              "name": "_BrightColor",
+              "rows": 1,
+              "cols": 4,
+              "array": 0
+            },
+            {
+              "offset": 100,
+              "name": "_ShadeEffect",
+              "rows": 1,
+              "cols": 1,
+              "array": 0
+            },
+            {
+              "offset": 108,
+              "name": "_LightInfluence",
+              "rows": 1,
+              "cols": 1,
+              "array": 0
+            },
+            {
+              "offset": 128,
+              "name": "_EmissionColor",
+              "rows": 1,
+              "cols": 3,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 140,
+              "name": "_GlowInDarkness",
+              "rows": 1,
+              "cols": 1,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 144,
+              "name": "_Roughness",
+              "rows": 1,
+              "cols": 1,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 148,
+              "name": "_Metallic",
+              "rows": 1,
+              "cols": 1,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 160,
+              "name": "_SpecularColor",
+              "rows": 1,
+              "cols": 3,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 172,
+              "name": "_ShadeOn",
+              "rows": 1,
+              "cols": 1,
+              "array": 0
+            },
+            {
+              "offset": 176,
+              "name": "_CharacterIndex",
+              "rows": 1,
+              "cols": 1,
+              "array": 0
+            }
+          ]
+        },
+        "AdditionalLights": {
+          "size": 24576,
+          "entries": [
+            {
+              "offset": 0,
+              "name": "_AdditionalLightsPosition",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 4096,
+              "name": "_AdditionalLightsColor",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 8192,
+              "name": "_AdditionalLightsAttenuation",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 12288,
+              "name": "_AdditionalLightsSpotDir",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            }
+          ]
+        },
+        "UnityPerDraw": {
+          "size": 720,
+          "entries": [
+            {
+              "offset": 160,
+              "name": "unity_RenderingLayer",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 176,
+              "name": "unity_LightData",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 192,
+              "name": "unity_LightIndices",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 240,
+              "name": "unity_SpecCube0_HDR",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 400,
+              "name": "unity_SHAr",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 416,
+              "name": "unity_SHAg",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 432,
+              "name": "unity_SHAb",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 448,
+              "name": "unity_SHBr",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 464,
+              "name": "unity_SHBg",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 480,
+              "name": "unity_SHBb",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            },
+            {
+              "offset": 496,
+              "name": "unity_SHC",
+              "rows": 1,
+              "cols": 4,
+              "array": 0,
+              "type": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "rep_file": "characteroutline_VS_largest.asm",
+      "annotated_file": "characteroutline_VS_largest_ANNOTATED.asm",
+      "pass": "[5] FORWARD_OUTLINE",
+      "tags": {
+        "LIGHTMODE": "LB_Outline02",
+        "QUEUE": "Geometry",
+        "RenderType": "Opaque"
+      },
+      "stage": "VS",
+      "sha256": "bbf937a6fe9e9f171e0186c06918c6dd108caf0fcb1db43c06ed49d1201a7949",
+      "keyword_combos": [
+        []
+      ],
+      "cb_binds": {
+        "0": "$Globals",
+        "1": "UnityPerDraw",
+        "2": "UnityPerMaterial"
+      },
+      "tex_binds": {
+        "0": {
+          "name": "_OutlineTex",
+          "sampler": 0,
+          "dim": 2
+        }
+      },
+      "buf_binds": {},
+      "cbs": {
+        "$Globals": {
+          "size": 5024,
+          "entries": [
+            {
+              "offset": 992,
+              "name": "glstate_matrix_projection",
+              "rows": 4,
+              "cols": 4,
+              "array": 0
+            },
+            {
+              "offset": 1120,
+              "name": "unity_MatrixInvV",
+              "rows": 4,
+              "cols": 4,
+              "array": 0
+            },
+            {
+              "offset": 1248,
+              "name": "unity_MatrixVP",
+              "rows": 4,
+              "cols": 4,
+              "array": 0
+            },
+            {
+              "offset": 2320,
+              "name": "_ScaleZBuffer",
+              "rows": 1,
+              "cols": 1,
+              "array": 28
+            },
+            {
+              "offset": 2768,
+              "name": "_OutlineAdjustBuffer",
+              "rows": 1,
+              "cols": 4,
+              "array": 28
+            },
+            {
+              "offset": 5012,
+              "name": "_CameraClipBias",
+              "rows": 1,
+              "cols": 1,
+              "array": 0
+            }
+          ]
+        },
+        "UnityPerDraw": {
+          "size": 720,
+          "entries": [
+            {
+              "offset": 0,
+              "name": "unity_ObjectToWorld",
+              "rows": 4,
+              "cols": 4,
+              "array": 0
+            },
+            {
+              "offset": 64,
+              "name": "unity_WorldToObject",
+              "rows": 4,
+              "cols": 4,
+              "array": 0
+            }
+          ]
+        },
+        "UnityPerMaterial": {
+          "size": 208,
+          "entries": [
+            {
+              "offset": 96,
+              "name": "_ZBias",
+              "rows": 1,
+              "cols": 1,
+              "array": 0
+            },
+            {
+              "offset": 104,
+              "name": "_OutlineWidth",
+              "rows": 1,
+              "cols": 1,
+              "array": 0
+            },
+            {
+              "offset": 176,
+              "name": "_CharacterIndex",
+              "rows": 1,
+              "cols": 1,
+              "array": 0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "catalogVersion": "1.1",
+  "referenceActor": {
+    "characterId": "18",
+    "name": "Fuyuko_18",
+    "officialHeightCm": 163,
+    "worldPalmLenM": 0.05932,
+    "palmScalePolicy": "modeB_palmScaled_noForcedCurlScale"
+  },
+  "motionFamilies": [
+    {
+      "familyId": "chara_initial_wait06",
+      "posture": "stand",
+      "motionType": "06",
+      "completeness": "lp_only",
+      "exitFallbackPolicy": "fadeToPostureIdle_30f",
+      "allowedLayers": ["fullBody"],
+      "clips": {
+        "lp": {
+          "clip": "chara_initial_wait06_lp",
+          "hash": "AGNNWASQTRMQMBBTFPYI2WGSSA",
+          "durationFrames": 180,
+          "loop": true,
+          "rootMotionSource": "inPlace"
+        }
+      },
+      "semanticTags": ["stand_idle", "elegant", "type06"],
+      "defaultTransitionFrames": 12,
+      "verificationStatus": "v1_catalog_verified"
+    },
+    {
+      "familyId": "chara_initial_wavehands01",
+      "posture": "stand",
+      "motionType": "shared",
+      "completeness": "in_lp_out",
+      "exitFallbackPolicy": "playClipOut",
+      "allowedLayers": ["fullBody", "UpperBody", "RightShoulder"],
+      "clips": {
+        "in": { "clip": "chara_initial_wavehands01_in", "hash": "LIJERZCIZDX4YSCT5D2D4TDLEI", "durationFrames": 90, "loop": false, "rootMotionSource": "inPlace" },
+        "lp": { "clip": "chara_initial_wavehands01_lp", "hash": "DWJ4E7OILPFHKVC52U5XTCHV4E", "durationFrames": 120, "loop": true, "rootMotionSource": "inPlace" },
+        "out": { "clip": "chara_initial_wavehands01_out", "hash": "LTTGPS3B4K2OFMKT25G4WHFPSE", "durationFrames": 130, "loop": false, "rootMotionSource": "inPlace" }
+      },
+      "semanticTags": ["wave", "greet", "friendly"],
+      "defaultTransitionFrames": 10,
+      "verificationStatus": "v1_catalog_verified"
+    },
+    {
+      "familyId": "chara_initial_sitwait06",
+      "posture": "sit",
+      "motionType": "06",
+      "completeness": "lp_only",
+      "exitFallbackPolicy": "holdUntilNextClip",
+      "allowedLayers": ["fullBody"],
+      "requiresDressAdmotTag": "sitwait06",
+      "clips": {
+        "lp": {
+          "clip": "chara_initial_sitwait06_lp",
+          "hash": "Z54WJMIVDW74EB4FLM4UDVPIQI",
+          "durationFrames": 900,
+          "loop": true,
+          "rootMotionSource": "seatedAnchor"
+        }
+      },
+      "semanticTags": ["sit_idle", "sofa", "type06"],
+      "defaultTransitionFrames": 0,
+      "verificationStatus": "m0_verified"
+    },
+    {
+      "familyId": "chara_initial_drinkr_01",
+      "posture": "overlayOnly",
+      "motionType": "shared",
+      "completeness": "in_lp_out",
+      "exitFallbackPolicy": "playClipOut",
+      "allowedLayers": ["RightShoulder", "UpperBody"],
+      "clips": {
+        "in": { "clip": "chara_initial_drinkr_01_in", "hash": "5OQ5WQBV7CYXRLYXFTD6NJEUIU", "durationFrames": 150, "loop": false, "rootMotionSource": "inPlace" },
+        "lp": { "clip": "chara_initial_drinkr_01_lp", "hash": "SLWC7AJH2G7GPEIHJBDPFP53AA", "durationFrames": 90, "loop": true, "rootMotionSource": "inPlace" },
+        "out": { "clip": "chara_initial_drinkr_01_out", "hash": "3FZ6I7UF6K3RRP22KKMQWCHSLU", "durationFrames": 140, "loop": false, "rootMotionSource": "inPlace" }
+      },
+      "semanticTags": ["drink", "mug", "right_arm", "tabletop_pickup"],
+      "defaultTransitionFrames": 14,
+      "verificationStatus": "m0_verified"
+    },
+    {
+      "familyId": "chara_initial_takeb_far",
+      "posture": "overlayOnly",
+      "motionType": "shared",
+      "completeness": "in_lp",
+      "exitFallbackPolicy": "fadeToPostureIdle_30f",
+      "allowedLayers": ["RightFingersOnly", "LeftFingersOnly", "RightShoulder"],
+      "clips": {
+        "lp": { "clip": "chara_initial_takeb_far_lp", "hash": "RS3U5BWMJ7MIA3AYELY43DLBNM", "durationFrames": 60, "loop": true, "rootMotionSource": "inPlace" }
+      },
+      "semanticTags": ["hand_grip_base", "semi_cupped"],
+      "defaultTransitionFrames": 8,
+      "verificationStatus": "m0_verified"
+    }
+  ],
+  "gripPresets": [
+    {
+      "presetId": "Grip_Mug_R_ob10560",
+      "propCategory": "mug_cup",
+      "propAssets": ["ob_10560_mug.fbx", "ob_10600_mugcup_empty.fbx"],
+      "hand": "right",
+      "baseHandMask": "RightFingersOnly",
+      "baseHandClip": "chara_initial_takeb_far_lp",
+      "baseHandClipHash": "RS3U5BWMJ7MIA3AYELY43DLBNM",
+      "palmScaleMode": "modeB_palmScaled",
+      "defaultFingerCurlScale": 1.0,
+      "worldScaleLocked": [1.0, 1.0, 1.0],
+      "wristElevationDeg": 12.0,
+      "intrinsicHandFrameAnchor": "RightMiddleIntermediate -> D-handle aperture (43.8mm, 39.5mm, 0mm)",
+      "pPalmRefM": [0.0085, 0.0720, 0.0110],
+      "pPropFixedM": [-0.0438, -0.0395, 0.0],
+      "handleApertureLocalM": [0.0438, 0.0395, 0.0],
+      "gripLocalPropRot": [0.0, 0.0, 0.0, 1.0],
+      "rightFingers": {
+        "thumb": { "proximal": [3.9, -18.2, -3.2], "intermediate": [3.0, 0.0, 3.0], "distal": [0.0, 0.0, -2.0] },
+        "index": { "proximal": [0.0, 0.0, -6.0], "intermediate": [0.0, 0.0, -34.0], "distal": [0.0, 0.0, -32.0] },
+        "middle": { "proximal": [0.0, 0.0, -8.0], "intermediate": [0.0, 0.0, -34.0], "distal": [0.0, 0.0, -32.0] },
+        "ring": { "proximal": [0.0, 0.0, -4.0], "intermediate": [0.0, 0.0, -22.0], "distal": [0.0, 0.0, -18.0] },
+        "little": { "proximal": [0.0, 10.0, 4.0], "intermediate": [0.0, 0.0, -16.0], "distal": [0.0, 0.0, -12.0] }
+      },
+      "liquidUprightConfig": {
+        "enabled": true,
+        "carryWeight": 0.95,
+        "sipWeight": 0.78
+      },
+      "adv2ReferenceEpisodes": ["s10_30300800_03", "s10_30800800_01", "s10_31601000_02"],
+      "calibrationStatus": "m0_3body_verified"
+    },
+    {
+      "presetId": "Grip_Phone_R_adv2ref",
+      "propCategory": "phone",
+      "propAssets": ["ob_30220_manosmp.fbx", "ob_30040_megurusmp.fbx", "ob_30460_p_smp.fbx"],
+      "hand": "right",
+      "baseHandMask": "RightFingersOnly",
+      "baseHandClip": "chara_initial_takeb_far_lp",
+      "baseHandClipHash": "RS3U5BWMJ7MIA3AYELY43DLBNM",
+      "palmScaleMode": "modeB_palmScaled",
+      "defaultFingerCurlScale": 1.0,
+      "worldScaleLocked": [1.0, 1.0, 1.0],
+      "wristElevationDeg": 8.0,
+      "pPalmRefM": [0.005, 0.068, 0.008],
+      "pPropFixedM": [-0.012, -0.045, 0.0],
+      "rightFingers": {
+        "thumb": { "proximal": [0.0, 0.0, -28.0] },
+        "index": { "proximal": [0.0, 0.0, -24.0] },
+        "middle": { "proximal": [0.0, 0.0, -18.0] }
+      },
+      "adv2ReferenceEpisodes": ["s10_30100900_01", "s10_30300900_02", "s10_30500900_02"],
+      "calibrationStatus": "adv2_reference_pending_m3_calib"
+    },
+    {
+      "presetId": "Grip_ScriptPaper_Both_adv2ref",
+      "propCategory": "paper_script",
+      "propAssets": ["ob_30030_schedulepaper.fbx", "ob_10610_document_normal.fbx", "ob_10340_scenariobook01.fbx"],
+      "hand": "both",
+      "baseHandMask": "BothFingersOnly",
+      "baseHandClip": "chara_initial_takeb_far_lp",
+      "baseHandClipHash": "RS3U5BWMJ7MIA3AYELY43DLBNM",
+      "palmScaleMode": "modeB_palmScaled",
+      "defaultFingerCurlScale": 1.0,
+      "worldScaleLocked": [1.0, 1.0, 1.0],
+      "wristElevationDeg": 10.0,
+      "pPalmRefM": [0.0, 0.065, 0.010],
+      "pPropFixedM": [-0.008, -0.020, 0.0],
+      "optionalUpperBodyComp": {
+        "chest": [4.0, 0.0, 0.0]
+      },
+      "adv2ReferenceEpisodes": ["s10_30300900_01", "s10_30601000_03", "s44_01020103_00", "s10_30701000_02"],
+      "calibrationStatus": "adv2_reference_pending_m3_calib"
+    }
+  ]
+}

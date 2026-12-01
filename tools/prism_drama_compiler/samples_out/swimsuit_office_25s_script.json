@@ -1,0 +1,215 @@
+{
+  "version": "1.0",
+  "catalog": "sha256_19ac0565aa83975c63a8ac0d28032b41453c74a814cbc80745b6fd79294731ae",
+  "duration": 1500,
+  "seed": 28301,
+  "speechMode": "previewCadence",
+  "scene": {
+    "id": "dioramabackground_0001_0101",
+    "time": "day",
+    "light": "office_day",
+    "camera": {
+      "mode": "anchor",
+      "key": "living_window_front"
+    },
+    "props": [
+      {
+        "key": "Office_pdesk",
+        "visibility": "hidden"
+      }
+    ]
+  },
+  "cast": [
+    {
+      "id": "toru",
+      "character": "20",
+      "costume": "20032",
+      "anchor": "walk_entry_west",
+      "facing": "toward_stage_left"
+    },
+    {
+      "id": "fuyuko",
+      "character": "18",
+      "costume": "718001",
+      "anchor": "stage_left",
+      "facing": "toward_greet_stop"
+    }
+  ],
+  "tracks": [
+    {
+      "actor": "toru",
+      "move": [
+        {
+          "start": 0,
+          "end": 165,
+          "kind": "walk",
+          "to": "greet_stop"
+        },
+        {
+          "start": 165,
+          "end": 1500,
+          "kind": "hold"
+        }
+      ],
+      "action": [
+        {
+          "start": 395,
+          "end": 475,
+          "key": "00_Yes"
+        },
+        {
+          "start": 1035,
+          "end": 1485,
+          "key": "motion20_happy"
+        }
+      ],
+      "lookAt": [
+        {
+          "start": 24,
+          "end": 1500,
+          "target": {
+            "kind": "actorEyes",
+            "id": "fuyuko"
+          },
+          "follow": "eyesFirst"
+        }
+      ],
+      "expression": [
+        {
+          "start": 0,
+          "end": 450,
+          "preset": "Preset_Reset_00"
+        },
+        {
+          "start": 450,
+          "end": 650,
+          "preset": "Preset_Smile_00"
+        },
+        {
+          "start": 650,
+          "end": 1050,
+          "preset": "Preset_Reset_00"
+        },
+        {
+          "start": 1050,
+          "end": 1340,
+          "preset": "Preset_Smile_00"
+        },
+        {
+          "start": 1340,
+          "end": 1500,
+          "preset": "Preset_Reset_00"
+        }
+      ],
+      "speech": [
+        {
+          "start": 420,
+          "end": 635,
+          "line": "to_line_1",
+          "text": "嗯，刚从楼下买完冰饮上来……屋里空调好凉快。",
+          "pace": "normal"
+        },
+        {
+          "start": 1070,
+          "end": 1300,
+          "line": "to_line_2",
+          "text": "好啊，顺便把走廊外面的阳光也一起拍进去吧。",
+          "pace": "normal"
+        }
+      ]
+    },
+    {
+      "actor": "fuyuko",
+      "move": [
+        {
+          "start": 0,
+          "end": 1500,
+          "kind": "hold"
+        }
+      ],
+      "action": [
+        {
+          "start": 95,
+          "end": 405,
+          "key": "chara_initial_wavehands01"
+        },
+        {
+          "start": 655,
+          "end": 1035,
+          "key": "chara_initial_talkhand01_01_r"
+        }
+      ],
+      "lookAt": [
+        {
+          "start": 0,
+          "end": 1500,
+          "target": {
+            "kind": "actorEyes",
+            "id": "toru"
+          },
+          "follow": "eyesFirst"
+        }
+      ],
+      "expression": [
+        {
+          "start": 0,
+          "end": 170,
+          "preset": "Preset_Reset_00"
+        },
+        {
+          "start": 170,
+          "end": 395,
+          "preset": "Preset_Smile_00"
+        },
+        {
+          "start": 395,
+          "end": 670,
+          "preset": "Preset_Reset_00"
+        },
+        {
+          "start": 670,
+          "end": 1030,
+          "preset": "Preset_Smile_00"
+        },
+        {
+          "start": 1030,
+          "end": 1320,
+          "preset": "Preset_Reset_00"
+        },
+        {
+          "start": 1320,
+          "end": 1490,
+          "preset": "Preset_Smile_00"
+        },
+        {
+          "start": 1490,
+          "end": 1500,
+          "preset": "Preset_Reset_00"
+        }
+      ],
+      "speech": [
+        {
+          "start": 190,
+          "end": 385,
+          "line": "fu_line_1",
+          "text": "透，这边这边！外拍的集合时间快到了，就等你啦。",
+          "pace": "normal"
+        },
+        {
+          "start": 680,
+          "end": 1020,
+          "line": "fu_line_2",
+          "text": "哼哼，制作人刚才还在走廊那边找机位呢——等会儿多拍几张吧！",
+          "pace": "normal"
+        },
+        {
+          "start": 1335,
+          "end": 1475,
+          "line": "fu_line_3",
+          "text": "那走吧，制作人，镜头交给你咯！",
+          "pace": "normal"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>283 事务所 · 重构建筑白盒 v40（终版定稿：东 8 窗 / 南 4 洞舒展二次元留白 + 2F P2.1 拐角与沉降玄关）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: #dce5ef; color: #1e293b; user-select: none; }
+  #gl { display: block; width: 100%; height: 100%; cursor: grab; }
+  #gl.dragging { cursor: grabbing; }
+  .bar { position: fixed; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 12px; background: rgba(255,255,255,0.90); backdrop-filter: blur(8px); border: 1px solid rgba(15,23,42,0.12); border-radius: 10px; box-shadow: 0 4px 16px rgba(15,23,42,0.08); font-size: 12px; z-index: 10; }
+  .grp { display: flex; align-items: center; gap: 4px; padding-right: 8px; border-right: 1px solid rgba(15,23,42,0.12); }
+  .grp:last-child { border-right: none; padding-right: 0; }
+  .lbl { color: #64748b; font-weight: 600; margin-right: 2px; }
+  button.btn { border: 1px solid #cbd5e1; background: #fff; color: #334155; padding: 4px 9px; border-radius: 6px; cursor: pointer; font-size: 12px; transition: all 0.12s; }
+  button.btn:hover { border-color: #2563eb; color: #1d4ed8; }
+  button.btn.on { background: #2563eb; color: #fff; border-color: #2563eb; font-weight: 600; }
+  .chk { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; padding: 3px 6px; border-radius: 6px; color: #334155; }
+  .chk:hover { background: rgba(37,99,235,0.08); }
+  .chk input { accent-color: #2563eb; cursor: pointer; }
+  .info { position: fixed; left: 12px; bottom: 12px; padding: 8px 12px; background: rgba(255,255,255,0.90); backdrop-filter: blur(8px); border: 1px solid rgba(15,23,42,0.12); border-radius: 8px; font-size: 12px; color: #334155; box-shadow: 0 4px 12px rgba(15,23,42,0.06); z-index: 10; max-width: 420px; line-height: 1.55; }
+  .spec { position: fixed; right: 12px; bottom: 12px; padding: 10px 12px; background: rgba(255,255,255,0.90); backdrop-filter: blur(8px); border: 1px solid rgba(15,23,42,0.12); border-radius: 8px; font-size: 12px; color: #334155; box-shadow: 0 4px 12px rgba(15,23,42,0.06); z-index: 10; line-height: 1.65; }
+  .spec b { color: #0f172a; }
+  .badge { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+  .err { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: #f1f5f9; color: #b91c1c; font-size: 14px; padding: 24px; z-index: 99; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="err" class="err"></div>
+
+<div class="bar">
+  <div class="grp">
+    <span class="lbl">视角</span>
+    <button class="btn on" data-view="hero">近似 00018</button>
+    <button class="btn" data-view="nw">西北 45°</button>
+    <button class="btn" data-view="front">正面</button>
+    <button class="btn" data-view="west">西侧</button>
+    <button class="btn" data-view="south">南侧玄关</button>
+    <button class="btn" data-view="top">顶视</button>
+  </div>
+  <div class="grp">
+    <span class="lbl">楼层</span>
+    <button class="btn on" data-floor="all">全部</button>
+    <button class="btn" data-floor="1f">仅 1F</button>
+    <button class="btn" data-floor="2f">仅 2F</button>
+    <button class="btn" data-floor="3f">仅 3F</button>
+    <button class="btn" data-floor="rf">仅屋顶</button>
+  </div>
+  <div class="grp">
+    <label class="chk"><input type="checkbox" id="optClay">纯灰白模</label>
+    <label class="chk"><input type="checkbox" id="optWire" checked>外轮廓线</label>
+    <label class="chk"><input type="checkbox" id="optPipe" checked>雨水管</label>
+    <label class="chk"><input type="checkbox" id="optSign" checked>招牌雨棚</label>
+    <label class="chk"><input type="checkbox" id="optRoom">内部房间</label>
+    <label class="chk"><input type="checkbox" id="optNb">邻楼参考</label>
+  </div>
+</div>
+
+<div class="info" id="info">
+  <b>283 事务所 · 合并重构白盒 v40（终版定稿：东/南减法舒展构图 + 2F 拐角/玄关 0 mm 闭合）</b><br>
+  左键旋转 · 右键/Shift 平移 · 滚轮缩放 · 双击重置视角
+</div>
+
+<div class="spec">
+  <b>锁定核心尺寸（v40 · 终版定稿进 Gate 1）</b><br>
+  主体：面宽 <b>14.91 m</b> × 进深 <b>17.26 m</b> × 顶齐 <b>9.26 m</b>（1F 0.05 / 2F 玄关 3.07·2F 3.20 / 3F 6.20 / 平顶 8.86）<br>
+  西立面：3F 阳台止练舞北墙（低窗台零遮挡）；2F 阳台止中柱 2；第 1 跨均分双窗对准 0010 双窗帘<br>
+  东立面（清爽 8 窗）：3F 社长室单百叶窗 <b>3.00 m</b> + 2F 东南窗齐 1F 仓库 + 既有 P2.1/00103/仓库窗（1F 实墙底座）<br>
+  南立面（高级 4 洞）：3F 仓库阳台门 + 公廊窗 <b>1.40 m</b>；2F 西南横窗 <b>2.60 m</b> + 0010 窗；1F 稳重实墙底座
+</div>
+
+<script>
+(() => {
+  // ==================== 1. Core Architectural Constants ====================
+  // Coordinate system: X East(+), Y North/Front(+), Z Up(+), unit = meters
+  // Full 14.913 m width restored (P2.1 meeting room, 0551, 1F/3F storage untouched!)
+  const Y0 = 3.844, XW = -3.053, XE = 11.860, D = 17.264, YS = +(Y0 - D).toFixed(3); // -13.420
+  const OV_3F = 1.35, Y0_3F = +(Y0 + OV_3F).toFixed(3); // 5.194 (+1.35 m cantilevered 3F front loft!)
+  // West 1F shop breakpoints aligned to 2F 3-bay columns (Mid Pier 1 @ -3.556, Mid Pier 2 @ -9.456):
+  const yP = +(Y0 - 3.60).toFixed(3);   // +0.244 (Pet shop west return 3.60 m)
+  const yK = -3.556;                    // Mid Pier 1 (Kutsu compact Showa kiosk zone, sign 3.0 m / awning 2.6 m)
+  const yH = -9.456;                    // Mid Pier 2 (Hon bookstore 5.90 m, sign 5.2 m; Bay 3 = 3.16 m recessed 283 entrance)
+
+  const P_W = 1.15;                             // 2F/3F west overhang (m)
+  const Y_BAL3_N = +(Y0 + 2.20).toFixed(3);     // 6.044 (3F front overhang +2.20 m)
+  const Y_BAL2_N = +(Y0 + 0.78).toFixed(3);     // 4.624 (2F front overhang +0.78 m)
+  const X_BAL_W = +(XW - P_W).toFixed(3);       // -4.203
+  const Y_REC = Y0;                             // 3.844 (3F NW corner flush with 1F/2F north wall!)
+  const H_TOP = 9.26;                           // balanced +26 cm 3F flat roof
+  const Z_EAVE = 8.32, D_EAVE_LIP = 0.466;      // slope run shrunk exactly 1/4 (1.356 -> 1.016 m), 38.4 cm inside 6.044 balcony!
+  const Y_EAVE_N = +(Y0_3F + D_EAVE_LIP).toFixed(3); // 5.660
+  const X_E_OUT = +(XW - 0.45).toFixed(3);      // 2F inverted-E outer face (-3.503)
+  const X_WIN = +(XW + 0.15).toFixed(3);        // 2F flat interior west wall (-2.903, zero intrusion into 0010)
+
+  const FLOOR_Z = {
+    all: [-10, 99],
+    '1f': [-0.1, 3.22],
+    '2f': [2.80, 6.08],
+    '3f': [5.90, 9.50],
+    rf:  [8.15, 20.0]
+  };
+
+  // ==================== 2. 2D Ear-Clipping & Clean 3D Solid Builders ====================
+  function signedArea2D(pts) {
+    let a = 0;
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i], q = pts[(i + 1) % pts.length];
+      a += p[0] * q[1] - q[0] * p[1];
+    }
+    return a * 0.5;
+  }
+
+  function ptInTri2D(p, a, b, c) {
+    const d1 = (p[0] - b[0]) * (a[1] - b[1]) - (a[0] - b[0]) * (p[1] - b[1]);
+    const d2 = (p[0] - c[0]) * (b[1] - c[1]) - (b[0] - c[0]) * (p[1] - c[1]);
+    const d3 = (p[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (p[1] - a[1]);
+    const hasNeg = (d1 < -1e-9) || (d2 < -1e-9) || (d3 < -1e-9);
+    const hasPos = (d1 > 1e-9) || (d2 > 1e-9) || (d3 > 1e-9);
+    return !(hasNeg && hasPos);
+  }
+
+  function earcut2D(rawPts) {
+    const pts = signedArea2D(rawPts) < 0 ? rawPts.slice().reverse() : rawPts.slice();
+    const idx = pts.map((_, i) => i);
+    const tris = [];
+    let guard = 0;
+    while (idx.length > 3 && guard++ < 500) {
+      let clipped = false;
+      for (let i = 0; i < idx.length; i++) {
+        const i0 = idx[(i - 1 + idx.length) % idx.length];
+        const i1 = idx[i];
+        const i2 = idx[(i + 1) % idx.length];
+        const a = pts[i0], b = pts[i1], c = pts[i2];
+        const cross = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+        if (cross <= 1e-9) continue;
+        let contains = false;
+        for (let j = 0; j < idx.length; j++) {
+          const ij = idx[j];
+          if (ij === i0 || ij === i1 || ij === i2) continue;
+          if (ptInTri2D(pts[ij], a, b, c)) { contains = true; break; }
+        }
+        if (!contains) {
+          tris.push([a, b, c]);
+          idx.splice(i, 1);
+          clipped = true;
+          break;
+        }
+      }
+      if (!clipped) break;
+    }
+    if (idx.length === 3) tris.push([pts[idx[0]], pts[idx[1]], pts[idx[2]]]);
+    return tris;
+  }
+
+  // Offset an open 2D polyline inward (left side) into a single clean closed mitered polygon!
+  function miterRibbonPoly(path, t) {
+    const n = path.length;
+    const leftNorm = (a, b) => {
+      const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+      return [-dy / l, dx / l];
+    };
+    const inner = [];
+    for (let i = 0; i < n; i++) {
+      if (i === 0) {
+        const m = leftNorm(path[0], path[1]);
+        inner.push([path[0][0] + m[0] * t, path[0][1] + m[1] * t]);
+      } else if (i === n - 1) {
+        const m = leftNorm(path[n - 2], path[n - 1]);
+        inner.push([path[n - 1][0] + m[0] * t, path[n - 1][1] + m[1] * t]);
+      } else {
+        const n1 = leftNorm(path[i - 1], path[i]);
+        const n2 = leftNorm(path[i], path[i + 1]);
+        let bx = n1[0] + n2[0], by = n1[1] + n2[1];
+        const bl = Math.hypot(bx, by) || 1;
+        bx /= bl; by /= bl;
+        const dot = Math.max(0.25, bx * n1[0] + by * n1[1]);
+        const d = t / dot;
+        inner.push([path[i][0] + bx * d, path[i][1] + by * d]);
+      }
+    }
+    return path.concat(inner.reverse());
+  }
+
+  // Offset a CLOSED 2D loop inward by t to make a hollow parapet ring with 0 overlapping seams!
+  function closedRingQuads(loop, t) {
+    const n = loop.length;
+    const pts = signedArea2D(loop) < 0 ? loop.slice().reverse() : loop.slice();
+    const leftNorm = (a, b) => {
+      const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+      return [-dy / l, dx / l];
+    };
+    const inner = [];
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n];
+      const n1 = leftNorm(p0, p1), n2 = leftNorm(p1, p2);
+      let bx = n1[0] + n2[0], by = n1[1] + n2[1];
+      const bl = Math.hypot(bx, by) || 1;
+      bx /= bl; by /= bl;
+      const dot = Math.max(0.25, bx * n1[0] + by * n1[1]);
+      const d = t / dot;
+      inner.push([p1[0] + bx * d, p1[1] + by * d]);
+    }
+    return { outer: pts, inner };
+  }
+
+  function vSub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+  function vAdd(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
+  function vMul(a, s) { return [a[0] * s, a[1] * s, a[2] * s]; }
+  function vCross(a, b) { return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; }
+  function vNorm(a) { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; }
+
+  function hexToRgb(hex) {
+    const h = hex.replace('#', '');
+    return [parseInt(h.slice(0,2),16)/255, parseInt(h.slice(2,4),16)/255, parseInt(h.slice(4,6),16)/255];
+  }
+
+  // Scene parts list: each part has { name, layer, color, clayColor, alpha, zMin, zMax, tris: [[p0,p1,p2,n]], edges: [[a,b]] }
+  const PARTS = [];
+  function newPart(name, layer, color, opts = {}) {
+    const p = {
+      name, layer,
+      rgb: hexToRgb(color),
+      clayRgb: hexToRgb(opts.clay || '#e2e8f0'),
+      alpha: opts.alpha ?? 1.0,
+      zMin: opts.zMin ?? 999,
+      zMax: opts.zMax ?? -999,
+      tris: [],
+      edges: []
+    };
+    PARTS.push(p);
+    return p;
+  }
+
+  function pushTri(p, a, b, c) {
+    const n = vNorm(vCross(vSub(b, a), vSub(c, a)));
+    p.tris.push([a, b, c, n]);
+    for (const v of [a, b, c]) {
+      if (v[2] < p.zMin) p.zMin = v[2];
+      if (v[2] > p.zMax) p.zMax = v[2];
+    }
+  }
+  function pushQuad(p, a, b, c, d, withEdges = true) {
+    pushTri(p, a, b, c);
+    pushTri(p, a, c, d);
+    if (withEdges) p.edges.push([a, b], [b, c], [c, d], [d, a]);
+  }
+
+  function addBox(p, x0, x1, y0, y1, z0, z1, skipEdges = false) {
+    const xa = Math.min(x0, x1), xb = Math.max(x0, x1);
+    const ya = Math.min(y0, y1), yb = Math.max(y0, y1);
+    const za = Math.min(z0, z1), zb = Math.max(z0, z1);
+    const v000 = [xa,ya,za], v100 = [xb,ya,za], v110 = [xb,yb,za], v010 = [xa,yb,za];
+    const v001 = [xa,ya,zb], v101 = [xb,ya,zb], v111 = [xb,yb,zb], v011 = [xa,yb,zb];
+    pushQuad(p, v001, v101, v111, v011, false); // top
+    pushQuad(p, v000, v010, v110, v100, false); // bottom
+    pushQuad(p, v010, v011, v111, v110, false); // +Y north
+    pushQuad(p, v100, v101, v001, v000, false); // -Y south
+    pushQuad(p, v110, v111, v101, v100, false); // +X east
+    pushQuad(p, v000, v001, v011, v010, false); // -X west
+    if (!skipEdges) {
+      p.edges.push(
+        [v000,v100],[v100,v110],[v110,v010],[v010,v000],
+        [v001,v101],[v101,v111],[v111,v011],[v011,v001],
+        [v000,v001],[v100,v101],[v110,v111],[v010,v011]
+      );
+    }
+  }
+
+  function addExtrudePoly(p, rawPts, z0, z1) {
+    const pts = signedArea2D(rawPts) < 0 ? rawPts.slice().reverse() : rawPts.slice();
+    const tris2 = earcut2D(pts);
+    for (const [a, b, c] of tris2) {
+      pushTri(p, [a[0], a[1], z1], [b[0], b[1], z1], [c[0], c[1], z1]); // top
+      pushTri(p, [a[0], a[1], z0], [c[0], c[1], z0], [b[0], b[1], z0]); // bottom
+    }
+    const n = pts.length;
+    for (let i = 0; i < n; i++) {
+      const a = pts[i], b = pts[(i + 1) % n];
+      const a0 = [a[0], a[1], z0], b0 = [b[0], b[1], z0], b1 = [b[0], b[1], z1], a1 = [a[0], a[1], z1];
+      pushQuad(p, a0, b0, b1, a1, false);
+      p.edges.push([a0, b0], [a1, b1], [a0, a1]);
+    }
+  }
+
+  function addClosedRingExtrude(p, loop, t, z0, z1) {
+    const { outer, inner } = closedRingQuads(loop, t);
+    const n = outer.length;
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      const o0 = outer[i], o1 = outer[j], in0 = inner[i], in1 = inner[j];
+      // top ring quad
+      pushQuad(p, [o0[0],o0[1],z1], [o1[0],o1[1],z1], [in1[0],in1[1],z1], [in0[0],in0[1],z1], false);
+      // bottom ring quad
+      pushQuad(p, [o0[0],o0[1],z0], [in0[0],in0[1],z0], [in1[0],in1[1],z0], [o1[0],o1[1],z0], false);
+      // outer wall
+      pushQuad(p, [o0[0],o0[1],z0], [o1[0],o1[1],z0], [o1[0],o1[1],z1], [o0[0],o0[1],z1], false);
+      // inner wall
+      pushQuad(p, [in1[0],in1[1],z0], [in0[0],in0[1],z0], [in0[0],in0[1],z1], [in1[0],in1[1],z1], false);
+      p.edges.push(
+        [[o0[0],o0[1],z1], [o1[0],o1[1],z1]],
+        [[in0[0],in0[1],z1], [in1[0],in1[1],z1]],
+        [[o0[0],o0[1],z0], [o1[0],o1[1],z0]],
+        [[o0[0],o0[1],z0], [o0[0],o0[1],z1]]
+      );
+    }
+  }
+
+  // Extrude a 2D (Y, Z) profile along X from xa to xb (ideal for roof visor!)
+  function addExtrudeYZ(p, yzPts, xa, xb) {
+    const pts = signedArea2D(yzPts) < 0 ? yzPts.slice().reverse() : yzPts.slice();
+    const tris2 = earcut2D(pts);
+    for (const [a, b, c] of tris2) {
+      pushTri(p, [xb, a[0], a[1]], [xb, b[0], b[1]], [xb, c[0], c[1]]);
+      pushTri(p, [xa, a[0], a[1]], [xa, c[0], c[1]], [xa, b[0], b[1]]);
+    }
+    const n = pts.length;
+    for (let i = 0; i < n; i++) {
+      const a = pts[i], b = pts[(i + 1) % n];
+      const a0 = [xa, a[0], a[1]], b0 = [xa, b[0], b[1]], b1 = [xb, b[0], b[1]], a1 = [xb, a[0], a[1]];
+      pushQuad(p, a0, b0, b1, a1, false);
+      p.edges.push([a0, b0], [a1, b1], [a0, a1]);
+    }
+  }
+
+  // Clean square-section pipe polyline with corner junction cubes
+  function addPipe(p, pts, r) {
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], b = pts[i + 1];
+      const d = vSub(b, a);
+      const l = Math.hypot(d[0], d[1], d[2]);
+      if (l < 1e-4) continue;
+      const dn = vMul(d, 1 / l);
+      const ref = Math.abs(dn[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1];
+      const u = vMul(vNorm(vCross(dn, ref)), r);
+      const v = vMul(vNorm(vCross(dn, u)), r);
+      const ring = q => [
+        vAdd(vAdd(q, u), v), vAdd(vSub(q, u), v), vSub(vSub(q, u), v), vSub(vAdd(q, u), v)
+      ];
+      const A = ring(a), B = ring(b);
+      for (let k = 0; k < 4; k++) {
+        const nk = (k + 1) % 4;
+        pushQuad(p, A[k], A[nk], B[nk], B[k], false);
+        p.edges.push([A[k], B[k]]);
+      }
+      pushQuad(p, A[0], A[3], A[2], A[1], false);
+      pushQuad(p, B[0], B[1], B[2], B[3], false);
+    }
+    // Clean elbow joints so corners never gape
+    for (let i = 1; i < pts.length - 1; i++) {
+      const q = pts[i], e = r * 1.04;
+      addBox(p, q[0] - e, q[0] + e, q[1] - e, q[1] + e, q[2] - e, q[2] + e, true);
+    }
+  }
+
+  // ==================== 3. Build Unified 283 Building Whitebox ====================
+  function buildScene() {
+    // 3.1 Main Concrete Mass (1F has 1.20 m recessed SW 283 entrance alcove under Bay 3!)
+    const body1F = newPart('1F 建筑主体（西南角第 3 跨下内收 1.20 m 做 283 入户门廊）', 'body', '#ebe7df', { clay: '#e2e8f0' });
+    const poly1F = [
+      [XE, YS], [XW + 1.20, YS], [XW + 1.20, -9.756], [XW, -9.756], [XW, Y0], [XE, Y0]
+    ];
+    addExtrudePoly(body1F, poly1F, 0.0, 3.20);
+    // 1F SW/NW/NE corner piers, thickened corridor wall piers (40cm + 40cm), & 3F cantilevered concrete bottom slab/spandrel (+1.10 m!)
+    const bodyTrim = newPart('3F 悬挑底板/灰梁(+1.10 m) / 1F 加厚走廊双柱(40+40cm) / 四角承重柱', 'body', '#cbd5e1', { clay: '#d5dde7' });
+    addBox(bodyTrim, -0.757, XE, Y0, Y0_3F, 5.94, 6.38);              // 3F +1.10 m deep cantilevered underside & grey spandrel band!
+    addBox(bodyTrim, XW - 0.02, -2.32, Y0 - 0.30, Y0 + 0.02, 0.0, 2.85);   // NW corner pier
+    addBox(bodyTrim, XW, XW + 0.50, YS, -12.920, 0.0, 3.20);               // SW corner column supporting 2F Bay 3
+    addBox(bodyTrim, 2.507, 2.907, Y0 - 0.02, Y0 + 0.06, 0.0, 2.85);       // 1F corridor west thickened wall pier (40 cm)
+    addBox(bodyTrim, 3.807, 4.207, Y0 - 0.02, Y0 + 0.06, 0.0, 2.85);       // 1F corridor east thickened wall pier (40 cm)
+    addBox(bodyTrim, 11.307, XE + 0.01, Y0 - 0.02, Y0 + 0.04, 0.0, 2.85);  // 1F NE east corner pier (55 cm)
+    // 1F front passage recess (90 cm clear exit flanked by two 40 cm walls = 1.70 m total!)
+    const pPass = newPart('1F 干洗店与宠物店间 90 cm 小门通道（两侧各 40 cm 厚墙 = 1.70 m）', 'body', '#64748b', { clay: '#94a3b8' });
+    addBox(pPass, 2.907, 3.807, Y0 - 0.35, Y0 + 0.01, 0.0, 2.60);
+
+    // 2F Core (flat interior west wall at X_WIN = -2.903 on Bays 1-2; flush XW = -3.053 grey-white rear wing on Bay 3!)
+    const body2F = newPart('2F 建筑主体核心（第 1/2 跨平直西墙零侵入 0010 + 第 3 跨齐平 XW 灰白后副体块）', 'body', '#ebe7df', { clay: '#e2e8f0' });
+    addBox(body2F, X_WIN, XE, YS, Y0, 3.20, 6.00);
+    addBox(body2F, XW, X_WIN, YS, -9.456, 3.20, 6.00);
+
+    // 2F Unified Inverted-E Frame on Bays 1-2 (solidly merged into body2F, stops cleanly at Mid Pier 2 / Books-DVD!)
+    const frameE = newPart('2F 西侧合体 E 形框架（第 1/2 跨外延 45 cm 压靴屋与本书店，止于中柱 2）', 'body', '#eef2f6', { clay: '#dce3ec' });
+    addBox(frameE, X_E_OUT, X_WIN, -9.756, Y0, 5.25, 5.94);         // top horizontal bar across Bays 1-2
+    addBox(frameE, X_E_OUT, X_WIN, 3.244, Y0, 3.20, 5.25);          // NW corner column (60 cm)
+    addBox(frameE, X_E_OUT, X_WIN, -3.756, -3.256, 3.20, 5.25);     // Mid pier 1 (50 cm, on 0010 south wall / Kutsu end)
+    addBox(frameE, X_E_OUT, X_WIN, -9.756, -9.256, 3.20, 5.25);     // Mid pier 2 (50 cm, Hon end / Bay 3 transition)
+
+    // 3F Main Flat-Roof Rectangular Mass (H_TOP = 9.26 m) + Front Protruding Loft (+1.35 m, slope run shrunk 1/4 to 1.016 m!)
+    const E_OV = 0.20;
+    const Y_NW_EAVE = +(Y0 + E_OV).toFixed(3);     // 4.044 (NW terrace roof eave outer edge)
+    const Y_ROOF_TOP = +(Y0 + 0.80).toFixed(3);    // 4.644 (+60 cm horizontal flat L-step -> 1.016 m slope run, +3.9 cm clearance over 8.86 m!)
+    const body3F = newPart('3F 矩形主层（顶高 9.26 m）+ 正面前凸阁楼（+1.35 m，斜坡精准缩 1/4 至 1.02 m）', 'body', '#f2eee6', { clay: '#e2e8f0' });
+    const poly3F = [
+      [XE, YS], [XW, YS], [XW, Y0], [XE, Y0]
+    ];
+    addExtrudePoly(body3F, poly3F, 6.00, H_TOP);
+    // Protruding 3F cream loft pentagon strictly sealed inside the 12 cm sloped roof slab (Z_under at Y0_3F = 8.705 -> tuck to 8.74!)
+    addExtrudeYZ(body3F, [
+      [Y0, 6.38], [Y0_3F, 6.38], [Y0_3F, 8.74], [Y_ROOF_TOP, H_TOP + 0.08], [Y0, H_TOP + 0.08]
+    ], -0.757, XE);
+
+    // Rooftop Continuous 0.95 m Terracotta-Red Perimeter Eave Rim (L-shaped flat 9.44 m crown with +52 cm loft flat step!) + thin grey drip fascia
+    const poly3F_eave = [
+      [XE + E_OV, YS - E_OV], [XW - E_OV, YS - E_OV],
+      [XW - E_OV, Y_NW_EAVE], [-0.757 - E_OV, Y_NW_EAVE],
+      [-0.757 - E_OV, Y_ROOF_TOP], [XE + E_OV, Y_ROOF_TOP]
+    ];
+    const poly3F_step = [
+      [XE + 0.10, YS - 0.10], [XW - 0.10, YS - 0.10],
+      [XW - 0.10, Y0 + 0.10], [-0.757 - 0.10, Y0 + 0.10],
+      [-0.757 - 0.10, Y_ROOF_TOP - 0.10], [XE + 0.10, Y_ROOF_TOP - 0.10]
+    ];
+    const roofPar = newPart('屋顶挑檐底部细灰金属滴水收边（10 cm 阶梯阴角）& 齐平山墙包边', 'body', '#cbd5e1', { clay: '#d5dde7' });
+    addClosedRingExtrude(roofPar, poly3F_step, 0.24, H_TOP - 0.08, H_TOP + 0.04);   // 9.18 -> 9.30 thin grey drip soffit
+    // Flush 39 deg sloped roof cross-section: meets 9.30..9.44 flat red L-step DEAD FLUSH at Y_ROOF_TOP = 4.564!
+    const gableF = [[Y_ROOF_TOP, H_TOP + 0.04], [Y_EAVE_N, Z_EAVE - 0.12], [Y_EAVE_N, Z_EAVE], [Y_ROOF_TOP, H_TOP + 0.18]];
+    addExtrudeYZ(roofPar, gableF, -0.757 - E_OV, -0.757);
+    addExtrudeYZ(roofPar, gableF, XE, XE + E_OV);
+
+    const poly3F_deck = [
+      [XE, YS], [XW, YS], [XW, Y0], [-0.757, Y0], [-0.757, Y_ROOF_TOP - 0.18], [XE, Y_ROOF_TOP - 0.18]
+    ];
+    const roofDeck = newPart('顶楼平屋面（陆屋根，9.26 m）', 'body', '#cbd5e1', { clay: '#d8e0e9' });
+    addExtrudePoly(roofDeck, poly3F_deck, H_TOP - 0.02, H_TOP + 0.01);
+
+    const roofPH = newPart('顶楼 0381 东侧楼梯间塔屋（净高 2.15 m，贴齐 0551 东墙 11.68 m）& 东南设备台', 'body', '#dfe5ec', { clay: '#d5dde7' });
+    addBox(roofPH, 7.80, 11.68, -7.90, -4.68, H_TOP, H_TOP + 2.15);
+    addBox(roofPH, 8.40, 11.55, -12.90, -8.35, H_TOP, H_TOP + 0.36);
+
+    const roofMech = newPart('顶楼金属围栏 & 三台大型空调机组', 'body', '#94a3b8', { clay: '#cbd5e1' });
+    const fZ = H_TOP + 1.05;
+    addPipe(roofMech, [
+      [XW + 0.85, Y0 - 0.82, fZ], [XE - 0.82, Y0 - 0.82, fZ],
+      [XE - 0.82, YS + 0.82, fZ], [XW + 0.85, YS + 0.82, fZ], [XW + 0.85, Y0 - 0.82, fZ]
+    ], 0.025);
+    for (let i = 0; i < 3; i++) {
+      const yc = -9.15 - i * 1.45;
+      addBox(roofMech, 8.85, 11.15, yc - 0.55, yc + 0.55, H_TOP + 0.36, H_TOP + 1.45);
+    }
+
+    // 3.2 Unified Terracotta-Red Roof System: Flush 39.0 deg Front Slope + Continuous 0.95 m Flat L-Shaped Perimeter Red Rim
+    const roofTile = newPart('整圈红瓦屋面系统（9.44 m 全平 L 型红瓦檐带 + 52 cm 平檐段 + 39° 缓坡，无凸尖无穿模）', 'roof', '#b8685c', { clay: '#cbd5e1' });
+    addExtrudeYZ(roofTile, gableF, -0.757, XE);
+    addClosedRingExtrude(roofTile, poly3F_eave, 0.95, H_TOP + 0.04, H_TOP + 0.18);  // 9.30 -> 9.44 red perimeter rim!
+
+    // 3.3 Unified 3F Red-Wood Balcony (STEPPED TRUNCATION at Y_BAL3_S = -6.670 right north of Dance Studio -> unobstructed west dance windows!)
+    const Y_BAL3_S = -6.670;
+    const bal3F = newPart('3F 红木外挑露台（正挑 2.20 m + 西扩 1.15 m，止于练舞室北墙 Y=-6.67 封头，练舞窗外零遮挡）', 'wood', '#7d4b44', { clay: '#cbd5e1' });
+    const soffit3F = [[-0.619, Y_BAL3_N], [-2.35, Y_BAL3_N], [X_BAL_W, 4.00], [X_BAL_W, Y_BAL3_S], [XW, Y_BAL3_S], [XW, Y0], [-0.619, Y0]];
+    addExtrudePoly(bal3F, soffit3F, 5.94, 6.06);
+    const wall3FPath = [[-0.619, Y0_3F - 0.10], [-0.619, Y_BAL3_N], [-2.35, Y_BAL3_N], [X_BAL_W, 4.00], [X_BAL_W, Y_BAL3_S], [XW, Y_BAL3_S]];
+    addExtrudePoly(bal3F, miterRibbonPoly(wall3FPath, 0.16), 6.06, 7.20);
+    // 2F dark corner support bracket under 3F soffit
+    addBox(bal3F, -2.95, -2.35, 3.86, 5.45, 5.40, 5.94);
+
+    const rail3F = newPart('3F 露台三层金属栏杆 & 3F 仓库南窄阳台防坠护栏（00018 / 00179 实拍）', 'wood', '#94a3b8', { clay: '#cbd5e1' });
+    const railPts = [[-0.699, Y_BAL3_N - 0.08], [-2.32, Y_BAL3_N - 0.08], [X_BAL_W + 0.08, 3.96], [X_BAL_W + 0.08, Y_BAL3_S + 0.08], [XW, Y_BAL3_S + 0.08]];
+    addPipe(rail3F, railPts.map(q => [q[0], q[1], 7.62]), 0.024);
+    addPipe(rail3F, railPts.map(q => [q[0], q[1], 7.45]), 0.020);
+    addPipe(rail3F, railPts.map(q => [q[0], q[1], 7.28]), 0.020);
+    // 3F Store South narrow maintenance balcony + 1.10 m safety railing outside 3.82 m sliding door (00179.jpg!)
+    const bal3S = newPart('3F 仓库南侧 65 cm 窄阳台板（承托 00179 落地阳台门）', 'body', '#cbd5e1', { clay: '#d5dde7' });
+    addBox(bal3S, 7.35, 11.68, YS - 0.65, YS, 6.04, 6.18);
+    const rail3SPts = [[7.40, YS], [7.40, YS - 0.60], [11.63, YS - 0.60], [11.63, YS]];
+    addPipe(rail3F, rail3SPts.map(q => [q[0], q[1], 7.28]), 0.024);
+    addPipe(rail3F, rail3SPts.map(q => [q[0], q[1], 6.75]), 0.018);
+    for (const rx of [7.40, 8.80, 10.20, 11.63]) addPipe(rail3F, [[rx, YS - 0.60, 6.18], [rx, YS - 0.60, 7.28]], 0.020);
+    // 3F NW solid wall AC outdoor unit + BS satellite dish (clearly visible in 00018.jpg / 00351.jpg!)
+    const nwEquip = newPart('3F 西北实墙空调外机 + 圆形 BS 卫星天线（00018 / 00351 实拍）', 'body', '#f8fafc', { clay: '#e2e8f0' });
+    addBox(nwEquip, -1.95, -1.05, Y0, Y0 + 0.36, 7.35, 8.15);        // white AC unit on solid NW wall
+    addBox(nwEquip, -2.55, -2.15, Y0 + 0.08, Y0 + 0.38, 7.65, 8.20); // white BS dish proxy beside AC
+
+    const planter = newPart('3F/2F 阳台转角原木花箱（带 00018 主力垂藤绿植）', 'wood', '#c27b36', { clay: '#cbd5e1' });
+    addBox(planter, X_BAL_W - 0.12, X_BAL_W + 0.18, 3.15, 3.95, 7.22, 7.60);
+    const plantLeaf = newPart('2F 西北切角主力垂藤绿植（00018 实拍）+ 3F 花箱灌木', 'wood', '#4d7c4f', { clay: '#cbd5e1' });
+    addBox(plantLeaf, X_BAL_W - 0.16, X_BAL_W + 0.22, 3.05, 4.02, 7.60, 8.05);       // 3F west chamfer bush
+    addBox(plantLeaf, -3.55, -2.05, 3.70, 4.72, 4.08, 4.58);                         // 2F NW chamfer cascading vines!
+
+    // 3.4 Unified 2F Red-Wood Balcony (CONTINUOUS across corridor X=3.85 to east wall + STEPPED TRUNCATION at Mid Pier 2 Y=-9.456!)
+    const Y_BAL2_S = -9.456;
+    const bal2F = newPart('2F 红木外挑露台（跨走廊贯通至干洗店零断口 + 西扩 1.15 m 止于中柱 2 封头）', 'wood', '#7d4b44', { clay: '#cbd5e1' });
+    const soffit2F = [[3.85, Y0], [3.85, Y_BAL2_N], [-2.40, Y_BAL2_N], [X_BAL_W, 3.42], [X_BAL_W, Y_BAL2_S], [XW, Y_BAL2_S], [XW, Y0]];
+    addExtrudePoly(bal2F, soffit2F, 2.85, 3.20);
+    const wall2FPath = [[3.85, Y0], [3.85, Y_BAL2_N], [-2.40, Y_BAL2_N], [X_BAL_W, 3.42], [X_BAL_W, Y_BAL2_S], [XW, Y_BAL2_S]];
+    addExtrudePoly(bal2F, miterRibbonPoly(wall2FPath, 0.16), 3.20, 4.118);
+    // Dry cleaner flat red wood strip seamlessly joined at X = 3.85 -> XE (ZERO bare corridor gap!) + Kutsu 20cm backing step-out
+    addBox(bal2F, 3.85, XE, Y0, Y0 + 0.05, 2.85, 4.118);
+    addBox(bal2F, X_BAL_W - 0.20, X_BAL_W, yK, yK + 3.20, 2.75, 4.55);
+
+    // 3.5 Audited Exterior Glazing (airy sky-blue-grey #7ba6c7), 2F 4 Front Sconces & West Lamps, & 1F Recessed SW Entrance
+    const glass = newPart('全楼审计门窗玻璃（3F 连排大通窗+社长室窗+练舞室低窗台双窗+露台门 / 2F 283+树后窗+0010双窗 / 1F 2.60 m 橱窗）', 'glass', '#7ba6c7', { clay: '#94a3b8' });
+    const addWinY = (y, xa, xb, za, zb) => addBox(glass, xa, xb, y - 0.02, y + 0.02, za, zb);
+    const addWinX = (x, ya, yb, za, zb) => addBox(glass, x - 0.02, x + 0.02, ya, yb, za, zb);
+    // North front windows (audited against 00319.jpg + 0010 + P2.1 + 0130!)
+    addWinY(Y0 + 0.01, -1.947, 2.154, 4.224, 5.541);       // 2F 283 big window (0010 exact locked)
+    addWinY(Y0 + 0.01, 3.55, 5.95, 4.25, 5.55);            // 2F tree-back frosted window (matches 00319.jpg glow, 0 cut into 0010 kitchen!)
+    addWinY(Y0 + 0.01, 7.15, 10.75, 4.302, 5.580);         // 2F P2.1 meeting north (exact sealed)
+    addWinY(Y0_3F + 0.01, -0.45, 5.85, 7.00, 8.08);        // 3F unified NW/North room widened continuous strip (6.30 x 1.08 m, hugging 8.20 m eave!)
+    addWinY(Y0_3F + 0.01, 7.10, 10.70, 7.00, 8.08);        // 3F northeast President's Office north window (3.60 x 1.08 m, 1.25 m pier over shared wall!)
+    // 3F NW corner north face (X in [-3.053, -0.757], Y = Y0) is SOLID WALL per user decision (public terrace entry moved to West corridor end!)
+    addWinY(Y0 + 0.01, -2.525, 2.506, 0.05, 2.65);         // 1F pet shop (2.60 m full floor-to-lintel)
+    addWinY(Y0 + 0.01, 4.46, 11.04, 0.05, 2.65);           // 1F dry cleaner unified single storefront (7.10 m bay, 2.60 m tall)
+    // East windows (CURATED 8 WINDOWS: clean Japanese stucco breathing room + 0 conflict with sealed rooms!)
+    addWinX(XE + 0.01, 0.12, 3.12, 7.00, 8.08);            // 3F President's Office 1 graceful east blinds window (3.00 x 1.08 m, north-aligned to 2F!)
+    addWinX(XE + 0.01, -1.254, 3.12, 4.302, 5.580);        // 2F P2.1 meeting east main window (sealed)
+    addWinX(XE + 0.01, -4.22, -2.08, 4.302, 5.580);        // 2F P2.1 meeting east south window (sealed)
+    addWinX(XE + 0.01, -6.85, -5.85, 2.15, 3.15);          // 0551 stairwell 1.5F half-landing frosted window (00103.jpg exact!)
+    addWinX(XE + 0.01, -6.85, -5.85, 5.15, 6.15);          // 0551 stairwell 2.5F half-landing frosted window (00103.jpg exact!)
+    addWinX(XE + 0.01, -10.590, -8.770, 4.30, 5.55);       // 2F SE office window (1.82 m, aligned 1:1 directly above 1F store window!)
+    addWinX(XE + 0.01, -10.590, -8.770, 0.950, 2.190);     // 1F store east window (store_1f exact!)
+    addWinX(XE + 0.01, -11.002, -10.442, 8.055, 8.596);    // 3F store east high window (store_3f exact!)
+    // South windows/doors (CURATED 4 OPENINGS: spacious anime composition, solid grounded 1F base & 3F dance mirror wall!)
+    addWinY(YS - 0.01, 7.520, 11.340, 6.202, 8.485);       // 3F store_3f South double sliding balcony door (3.82 x 2.28 m, 00179.jpg!)
+    addWinY(YS - 0.01, 5.10, 6.50, 7.20, 8.30);            // 3F N-S public corridor south daylight window (1.40 x 1.10 m!)
+    addWinY(YS - 0.01, -1.50, 1.10, 4.30, 5.55);           // 2F SW zone 1 spacious horizontal window (2.60 x 1.25 m!)
+    addWinY(YS - 0.01, 3.315, 3.942, 4.364, 5.105);        // 2F 0010 South corridor end frosted window (0.63 x 0.74 m, sealed!)
+    // West 3F public corridor terrace door + unobstructed Dance Studio twin windows (sill lowered to 7.05 m = +85 cm matching official bench!)
+    addWinX(XW - 0.01, -5.90, -4.50, 6.20, 8.35);          // 3F public corridor west terrace door (1.40 x 2.15 m, opens onto truncated west/NW balcony!)
+    addWinX(XW - 0.01, -12.40, -9.90, 7.05, 8.35);         // 3F dance studio 4-pane ▼ firefighter window (2.50 x 1.30 m, ZERO balcony obstruction!)
+    addWinX(XW - 0.01, -9.05, -7.45, 7.05, 8.35);          // 3F dance studio 2-pane window (1.60 x 1.30 m, ZERO balcony obstruction!)
+    // West 2F windows: Bay 1 twin windows centered dead-on official 0010 curtains; Bay 2 RESERVED; Bay 3 flush grey-white rear wing standard window!
+    addWinX(X_WIN - 0.01, 0.85, 2.25, 4.15, 5.20);         // 2F Bay 1 North window (1.40 m, dead-center on 0010 North curtain @ +1.55 m!)
+    addWinX(X_WIN - 0.01, -2.40, -1.00, 4.15, 5.20);       // 2F Bay 1 South window (1.40 m, dead-center on 0010 South curtain @ -1.70 m!)
+    addWinX(XW - 0.01, -12.40, -10.10, 4.15, 5.20);        // 2F Bay 3 rear wing standard window (no balcony outside!)
+    // West 1F storefronts (raised cleanly to lintel height!)
+    addWinX(XW - 0.01, yK + 3.25, Y0 - 0.35, 0.05, 2.65);  // Pet shop side window (2.60 m tall)
+    addWinX(XW - 0.01, yK + 0.30, yK + 2.90, 0.90, 2.35);  // Kutsu compact walk-up shoe kiosk showcase (2.6 m)
+    addWinX(XW - 0.01, yH + 0.25, yK - 0.25, 0.05, 2.50);  // Hon bookstore (2.45 m tall)
+
+    // 2F Front 4 Silver Wall Sconces (verified from 00319.jpg: 3 over Pet Shop + 1 over Corridor, equal 1.65 m spacing!) + West E-Frame Pendant Lamps
+    const sconces = newPart('2F 正面红木阳台 4 盏等距银色圆壁灯（宠物店上 3 盏 + 走廊口上 1 盏，00319 实锤）', 'body', '#e2e8f0', { clay: '#94a3b8' });
+    for (const sx of [-1.75, -0.10, 1.55, 3.20]) {
+      addBox(sconces, sx - 0.13, sx + 0.13, Y_BAL2_N, Y_BAL2_N + 0.14, 3.04, 3.28);
+    }
+    const lamps = newPart('2F 西侧 E 框内吊灯（靴屋上方 2 盏对齐原画 + 本 1 盏）', 'body', '#f59e0b', { clay: '#94a3b8' });
+    const xLamp = +((X_E_OUT + X_WIN) / 2).toFixed(3);
+    for (const ly of [-0.55, -2.55, -6.50]) {
+      addBox(lamps, xLamp - 0.11, xLamp + 0.11, ly - 0.12, ly + 0.12, 4.92, 5.15);
+    }
+
+    // 1F Recessed SW 283 Entrance Door & Vending Machine under Bay 3
+    const swEnt = newPart('1F 283 西南内收入户大门（第 3 跨下，进门左拐进走廊→穿出正面 90 cm 小门）', 'body', '#7c3aed', { clay: '#94a3b8' });
+    addBox(swEnt, XW + 1.15, XW + 1.25, -12.75, -11.25, 0.05, 2.35);
+    const vend = newPart('1F 西南门廊旁贩卖机（示意）', 'sign', '#dc2626', { clay: '#cbd5e1' });
+    addBox(vend, XW + 0.52, XW + 1.16, -10.85, -9.90, 0.05, 1.85);
+
+    // 3.6 Signs & Awnings (Unified 7.10 m Dry Cleaner with L/R pink frames + compact 3.0 m Kutsu kiosk + 5.2 m Hon)
+    const signs = newPart('商铺招牌（干洗店 7.10 m 单体大牌+左右粉框 / 靴屋 3.0 m / 本 5.2 m / Books DVD）', 'sign', '#eab308', { clay: '#cbd5e1' });
+    addBox(signs, 4.25, 11.25, Y0 + 0.06, Y0 + 0.34, 2.75, 3.685);                     // cleaning unified fascia (7.0 m)
+    addBox(signs, 4.22, 4.46, Y0 + 0.02, Y0 + 0.16, 0.15, 2.75);                       // cleaning right(west) pink pillar
+    addBox(signs, 11.04, 11.28, Y0 + 0.02, Y0 + 0.16, 0.15, 2.75);                     // cleaning left(east) pink pillar
+    addBox(signs, X_BAL_W - 0.28, X_BAL_W - 0.20, yK + 0.10, yK + 3.10, 2.75, 4.55);   // kutsu 3.0 m x 1.8 m (compact Showa kiosk!)
+    addBox(signs, X_BAL_W - 0.06, X_BAL_W, yH + 0.35, yK - 0.35, 2.95, 4.05);          // hon 5.2 m x 1.1 m
+    addBox(signs, X_BAL_W - 0.65, X_BAL_W - 0.05, yH - 0.22, yH - 0.14, 1.60, 3.70);   // Books/DVD at Hon south corner
+
+    const awn1 = newPart('靴屋 黄白条纹雨棚（宽 2.8 m 窄铺，外挑 60 cm）', 'sign', '#facc15', { clay: '#cbd5e1' });
+    function addSlopedSlab(p, x0, x1, y0, y1, z0, z1, th) {
+      const a0=[x0,y0,z0], b0=[x0,y1,z0], c0=[x1,y1,z1], d0=[x1,y0,z1];
+      const a1=[x0,y0,z0-th], b1=[x0,y1,z0-th], c1=[x1,y1,z1-th], d1=[x1,y0,z1-th];
+      pushQuad(p, a0, b0, c0, d0, true);
+      pushQuad(p, a1, d1, c1, b1, false);
+      pushQuad(p, a0, d0, d1, a1, false);
+      pushQuad(p, b0, b1, c1, c0, false);
+      pushQuad(p, c0, c1, d1, d0, false);
+      pushQuad(p, a0, a1, b1, b0, false);
+    }
+    addSlopedSlab(awn1, X_BAL_W - 0.20, X_BAL_W - 0.80, yK + 0.20, yK + 3.00, 2.68, 2.25, 0.04);
+    const awn2 = newPart('本 蓝色雨棚（宽 5.5 m，外挑 55 cm）', 'sign', '#2563eb', { clay: '#cbd5e1' });
+    addSlopedSlab(awn2, X_BAL_W, X_BAL_W - 0.55, yH + 0.20, yK - 0.20, 2.75, 2.42, 0.04);
+    const petBeam = newPart('宠物店门头横梁', 'sign', '#94a3b8', { clay: '#cbd5e1' });
+    addBox(petBeam, -2.62, 2.60, Y0, Y0 + 0.24, 2.56, 2.755);
+
+    // 3.7 Unified Rainwater Drainage System (strictly following locked 6x zoom & 00018 loft-cheek photo!)
+    // - Upper: exits under roof eave at loft-cheek/NW-wall inside corner (NO fake pipe across clean AC wall or piercing bargeboard!)
+    //   drops cleanly down loft cheek behind 3F left railing into concealed 3F terrace slab drain -> 3F underside floor-drain flange
+    // - Lower: ZERO vertical pipe on 3F wood exterior; exits 3F underside flange -> horizontal under 3F soffit to 2F E NW corner
+    //   -> jogs outside 2F chamfer -> drops straight down 1F NW corner column to ground + 1F west branch
+    const pipe = newPart('排水管路（严格复原前文：3F 阁楼侧角下水 → 露台暗管 → 3F 底板法兰穿出 → 2F E 角 → 绕 2F 斜角 → 1F 角柱落地）', 'pipe', '#2e6f56', { clay: '#64748b' });
+    const xwHug = XW - 0.04, x2fCol = X_E_OUT - 0.04, yCorner = Y0 - 0.04;
+    const xWallHug = -0.757 - 0.045;
+    const xDrain = +(XW - (P_W - 0.22)).toFixed(3), yDrain = 3.92;
+    const xChamf = +(X_BAL_W + 0.42 * (-2.40 - X_BAL_W) - 0.03).toFixed(3);
+    const yChamf = +(3.42 + 0.42 * (Y_BAL2_N - 3.42) + 0.03).toFixed(3);
+    // Upper loft-cheek vertical downspout + concealed 3F terrace floor drain to floor flange (strictly inside 3F slab & clear of bargeboard!)
+    addPipe(pipe, [
+      [xWallHug, Y0 + 0.05, H_TOP - 0.10], [xWallHug, Y0 + 0.05, 8.65],
+      [xWallHug, Y0 + 0.30, 8.40], [xWallHug, Y0 + 0.30, 6.04],
+      [xWallHug, 4.70, 6.04], [-2.35, 4.70, 6.04], [xDrain, yDrain, 6.04], [xDrain, yDrain, 5.94]
+    ], 0.034);
+    // 3F underside drain flange
+    addBox(pipe, xDrain - 0.09, xDrain + 0.09, yDrain - 0.09, yDrain + 0.09, 5.89, 5.94);
+    // Main downspout from 3F flange to ground + 1F west branch
+    addPipe(pipe, [
+      [xDrain, yDrain, 5.94], [xDrain, yDrain, 5.76], [x2fCol, yCorner, 5.76],
+      [x2fCol, yCorner, 4.18], [xChamf, yChamf, 4.12], [xChamf, yChamf, 2.85],
+      [xwHug, yCorner, 2.79], [xwHug, yCorner, 0.0]
+    ], 0.042);
+    addPipe(pipe, [[xwHug, yCorner, 2.65], [xwHug, yK + 3.25, 2.65]], 0.036);
+
+    // 3.8 Optional Interior Rooms (Restored 14.91 m sealed rooms + 3F President's Office 0130!)
+    const rooms = [
+      ['0010 大办公室（官方只读）', [-2.88, 2.64, -3.39, 3.36, 3.20, 5.92], '#f472b6'],
+      ['0010 茶水间（官方只读）', [2.64, 6.347, -0.787, 2.80, 3.20, 5.92], '#f472b6'],
+      ['0010 南走廊（官方只读 · 实测净宽 2.13 m）', [2.62, 4.75, -13.24, -0.787, 3.20, 5.92], '#f472b6'],
+      ['P2.1 会议室（已封板 · 东北主体 5.20 m）', [6.48, 11.68, -4.68, 3.664, 3.20, 5.92], '#fb7185'],
+      ['P2.1 会议室西南拐角门厅（已封板 · 1.66 × 2.54 m）', [4.82, 6.48, -3.45, -0.91, 3.20, 5.92], '#fb7185'],
+      ['2F 0010/0551 沉降玄关（FL +3.07 m · 1.73 × 4.23 m）', [4.75, 6.48, -7.90, -3.67, 3.07, 5.92], '#c084fc'],
+      ['0551 楼梯井（1F–RF 贯通 · 东贴齐 11.68 m 零空腔 · 西齐 6.48 m 轴线）', [6.48, 11.68, -7.90, -4.68, 0.05, 9.20], '#a78bfa'],
+      ['1F 仓库（已封板 · 原位 5.20 m）', [6.48, 11.68, -11.46, -7.90, 0.05, 2.65], '#38bdf8'],
+      ['1F 西南入户门厅（通进去左拐进走廊）', [XW + 1.20, 4.55, YS + 0.18, -11.55, 0.05, 2.65], '#a855f7'],
+      ['1F 楼梯前室走廊（右进 1F 仓库与楼梯间）', [4.55, 6.48, YS + 0.18, -4.68, 0.05, 2.65], '#818cf8'],
+      ['1F 贯通前段走廊（穿出正面 90 cm 小门）', [2.907, 3.807, -4.68, Y0, 0.05, 2.60], '#6366f1'],
+      ['1F 前后走廊转折连接段', [2.907, 6.48, -4.68, -3.60, 0.05, 2.60], '#6366f1'],
+      ['3F 练舞室（方案 1：移至西南跨对准中柱 2）', [XW + 0.20, XW + 7.40, YS + 0.45, YS + 6.75, 6.20, 8.86], '#34d399'],
+      ['3F 楼梯前室横廊（宽 3.27 m · 西端直通露台门 · 东端直通社长室门与 0551）', [XW + 0.20, 6.48, YS + 6.75, -3.40, 6.20, 8.86], '#818cf8'],
+      ['3F 南北公廊（接 0551 楼梯与 3F 仓库，零重叠）', [XW + 7.40, 6.48, -13.24, -6.67, 6.20, 8.86], '#818cf8'],
+      ['3F 仓库门前南段公廊', [6.48, 7.32, -13.24, -7.90, 6.20, 8.86], '#818cf8'],
+      ['3F 社长室 (0130，方案 1 东北角 5.20 × 9.69 m 全平顶 + 18 cm 薄窗墙零穿模)', [6.48, 11.68, -4.68, Y0_3F - 0.18, 6.20, 8.86], '#f59e0b'],
+      ['3F 仓库（已封板 · 原位 4.36 m）', [7.32, 11.68, -13.24, -8.02, 6.20, 8.86], '#2dd4bf'],
+      ['0010 蓝色隔断（官方）', [-2.03, -1.88, 0.59, 3.32, 3.20, 5.21], '#0ea5e9']
+    ];
+    for (const [nm, b, col] of rooms) {
+      const rp = newPart(nm, 'room', col, { clay: col, alpha: 0.45 });
+      addBox(rp, b[0], b[1], b[2], b[3], b[4], b[5]);
+    }
+    // Unified L-shaped 3F NW/North room (merged NW + North-Center, touching President's Office, south wall aligned to Mid Pier 1!)
+    const nwRoom3F = newPart('3F 西北合体大房（净宽 9.23 m · 南墙对齐中柱 1 · 北连排 6.30 m 大窗 · 西北实墙）', 'room', '#10b981', { clay: '#10b981', alpha: 0.45 });
+    addExtrudePoly(nwRoom3F, [
+      [XW + 0.18, -3.26], [6.36, -3.26], [6.36, Y0_3F - 0.18],
+      [-0.757, Y0_3F - 0.18], [-0.757, Y0 - 0.18], [XW + 0.18, Y0 - 0.18]
+    ], 6.20, 8.86);
+
+    // 3.9 Optional Neighboring Building (SNEAKERS compact alley gap matching 00018)
+    const nb = newPart('相邻 SNEAKERS 大楼（示意）', 'nb', '#94a3b8', { clay: '#cbd5e1', alpha: 0.55 });
+    addBox(nb, -3.6, 9.0, YS - 13.0, YS - 1.0, 0.0, 16.0);
+  }
+
+  buildScene();
+
+  // ==================== 4. Pure WebGL 1.0 Renderer (Hardware Z-Buffer!) ====================
+  const canvas = document.getElementById('gl');
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+  if (!gl) {
+    const er = document.getElementById('err');
+    er.style.display = 'flex';
+    er.textContent = '浏览器未启用 WebGL，请开启硬件加速后刷新。';
+    return;
+  }
+
+  function compileShader(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  function createProg(vs, fs) {
+    const p = gl.createProgram();
+    gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    return p;
+  }
+
+  const progMesh = createProg(`
+    attribute vec3 aPos;
+    attribute vec3 aNorm;
+    uniform mat4 uMVP;
+    varying vec3 vN;
+    void main() {
+      vN = aNorm;
+      gl_Position = uMVP * vec4(aPos, 1.0);
+    }
+  `, `
+    precision mediump float;
+    varying vec3 vN;
+    uniform vec3 uColor;
+    uniform float uAlpha;
+    void main() {
+      vec3 n = normalize(vN);
+      vec3 sunDir = normalize(vec3(0.45, 0.72, 0.65)); // North-East-Up daylight matching 00018
+      float ndl = max(dot(n, sunDir), 0.0);
+      float sky = 0.5 + 0.5 * n.z;
+      vec3 ambient = mix(vec3(0.48, 0.53, 0.62), vec3(0.76, 0.80, 0.86), sky);
+      vec3 lit = uColor * (ambient * 0.78 + vec3(1.0, 0.96, 0.90) * ndl * 0.52);
+      gl_FragColor = vec4(lit, uAlpha);
+    }
+  `);
+
+  const progLine = createProg(`
+    attribute vec3 aPos;
+    uniform mat4 uMVP;
+    void main() {
+      gl_Position = uMVP * vec4(aPos, 1.0);
+    }
+  `, `
+    precision mediump float;
+    uniform vec4 uColor;
+    void main() { gl_FragColor = uColor; }
+  `);
+
+  // Upload each part's static VBOs once
+  for (const p of PARTS) {
+    const pos = new Float32Array(p.tris.length * 9);
+    const nrm = new Float32Array(p.tris.length * 9);
+    let k = 0;
+    for (const [a, b, c, n] of p.tris) {
+      for (const v of [a, b, c]) {
+        pos[k] = v[0]; pos[k + 1] = v[1]; pos[k + 2] = v[2];
+        nrm[k] = n[0]; nrm[k + 1] = n[1]; nrm[k + 2] = n[2];
+        k += 3;
+      }
+    }
+    p.posBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, p.posBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, pos, gl.STATIC_DRAW);
+    p.nrmBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, p.nrmBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, nrm, gl.STATIC_DRAW);
+    p.triCount = p.tris.length * 3;
+
+    const lpos = new Float32Array(p.edges.length * 6);
+    let lk = 0;
+    for (const [a, b] of p.edges) {
+      lpos[lk++] = a[0]; lpos[lk++] = a[1]; lpos[lk++] = a[2];
+      lpos[lk++] = b[0]; lpos[lk++] = b[1]; lpos[lk++] = b[2];
+    }
+    p.edgeBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, p.edgeBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, lpos, gl.STATIC_DRAW);
+    p.edgeCount = p.edges.length * 2;
+  }
+
+  // Subtle ground grid VBO
+  const gridVerts = [];
+  for (let x = -12; x <= 20; x += 2) { gridVerts.push(x, -22, 0, x, 14, 0); }
+  for (let y = -22; y <= 14; y += 2) { gridVerts.push(-12, y, 0, 20, y, 0); }
+  const gridBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, gridBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(gridVerts), gl.STATIC_DRAW);
+  const gridCount = gridVerts.length / 3;
+
+  // Ground plane VBO
+  const gndPos = new Float32Array([-16,-26,-0.02, 24,-26,-0.02, 24,18,-0.02, -16,-26,-0.02, 24,18,-0.02, -16,18,-0.02]);
+  const gndNrm = new Float32Array([0,0,1, 0,0,1, 0,0,1, 0,0,1, 0,0,1, 0,0,1]);
+  const gndPosBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, gndPosBuf); gl.bufferData(gl.ARRAY_BUFFER, gndPos, gl.STATIC_DRAW);
+  const gndNrmBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, gndNrmBuf); gl.bufferData(gl.ARRAY_BUFFER, gndNrm, gl.STATIC_DRAW);
+
+  // ==================== 5. Matrix & Orbit Camera ====================
+  function mat4Mul(a, b) {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+      }
+    }
+    return o;
+  }
+  function mat4Persp(fov, aspect, near, far) {
+    const f = 1 / Math.tan(fov / 2), nf = 1 / (near - far);
+    return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+  }
+  function mat4LookAt(eye, tgt, up) {
+    const z = vNorm(vSub(eye, tgt));
+    const x = vNorm(vCross(up, z));
+    const y = vCross(z, x);
+    return new Float32Array([
+      x[0], y[0], z[0], 0,
+      x[1], y[1], z[1], 0,
+      x[2], y[2], z[2], 0,
+      -(x[0]*eye[0]+x[1]*eye[1]+x[2]*eye[2]),
+      -(y[0]*eye[0]+y[1]*eye[1]+y[2]*eye[2]),
+      -(z[0]*eye[0]+z[1]*eye[1]+z[2]*eye[2]), 1
+    ]);
+  }
+
+  const STATE = {
+    view: 'hero', floor: 'all',
+    clay: false, wire: true, pipe: true, sign: true, room: false, nb: false
+  };
+  const CAM = { yaw: 1.92, pitch: -0.13, dist: 18.0, fov: 42 * Math.PI / 180, t: [1.8, 1.5, 4.3] };
+  const VIEWS = {
+    hero:  () => Object.assign(CAM, { yaw: 1.92, pitch: -0.13, dist: 18.0, fov: 42 * Math.PI / 180, t: [1.8, 1.5, 4.3] }),
+    nw:    () => Object.assign(CAM, { yaw: 2.38, pitch: 0.40, dist: 38,   fov: 40 * Math.PI / 180, t: [3.2, -4.5, 4.2] }),
+    front: () => Object.assign(CAM, { yaw: Math.PI / 2, pitch: 0.04, dist: 30, fov: 40 * Math.PI / 180, t: [3.8, Y0, 4.5] }),
+    west:  () => Object.assign(CAM, { yaw: Math.PI, pitch: 0.12, dist: 32, fov: 40 * Math.PI / 180, t: [XW, -4.8, 4.5] }),
+    south: () => Object.assign(CAM, { yaw: -2.45, pitch: 0.24, dist: 20, fov: 44 * Math.PI / 180, t: [-1.2, -11.5, 2.2] }),
+    top:   () => Object.assign(CAM, { yaw: Math.PI / 2, pitch: 1.52, dist: 42, fov: 40 * Math.PI / 180, t: [3.8, -4.8, 0] })
+  };
+
+  function camEye() {
+    const cp = Math.cos(CAM.pitch);
+    return [
+      CAM.t[0] + CAM.dist * cp * Math.cos(CAM.yaw),
+      CAM.t[1] + CAM.dist * cp * Math.sin(CAM.yaw),
+      CAM.t[2] + CAM.dist * Math.sin(CAM.pitch)
+    ];
+  }
+
+  function isVisible(p) {
+    if (p.layer === 'pipe' && !STATE.pipe) return false;
+    if (p.layer === 'sign' && !STATE.sign) return false;
+    if (p.layer === 'room' && !STATE.room) return false;
+    if (p.layer === 'nb'   && !STATE.nb)   return false;
+    const [z0, z1] = FLOOR_Z[STATE.floor];
+    if (p.zMax < z0 || p.zMin > z1) return false;
+    return true;
+  }
+
+  function draw() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+    const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, w, h);
+    gl.clearColor(0.86, 0.90, 0.94, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    gl.enable(gl.POLYGON_OFFSET_FILL);
+    gl.polygonOffset(1.0, 1.0);
+
+    const eye = camEye();
+    const mvp = mat4Mul(mat4Persp(CAM.fov, w / h, 0.2, 220), mat4LookAt(eye, CAM.t, [0, 0, 1]));
+
+    // Draw subtle ground plane & grid
+    gl.useProgram(progMesh);
+    const aPos = gl.getAttribLocation(progMesh, 'aPos');
+    const aNorm = gl.getAttribLocation(progMesh, 'aNorm');
+    const uMVP = gl.getUniformLocation(progMesh, 'uMVP');
+    const uColor = gl.getUniformLocation(progMesh, 'uColor');
+    const uAlpha = gl.getUniformLocation(progMesh, 'uAlpha');
+    gl.uniformMatrix4fv(uMVP, false, mvp);
+    gl.enableVertexAttribArray(aPos);
+    gl.enableVertexAttribArray(aNorm);
+
+    gl.disable(gl.BLEND);
+    gl.depthMask(true);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gndPosBuf); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gndNrmBuf); gl.vertexAttribPointer(aNorm, 3, gl.FLOAT, false, 0, 0);
+    gl.uniform3f(uColor, 0.80, 0.84, 0.89); gl.uniform1f(uAlpha, 1.0);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+    // Opaque pass first, translucent pass second
+    const opaques = [], trans = [];
+    for (const p of PARTS) {
+      if (!isVisible(p)) continue;
+      let a = p.alpha;
+      if (STATE.room && (p.layer === 'body' || p.layer === 'wood' || p.layer === 'roof')) a = 0.22;
+      if (a >= 0.99) opaques.push([p, a]); else trans.push([p, a]);
+    }
+
+    function drawMeshList(arr, blend) {
+      if (blend) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }
+      else { gl.disable(gl.BLEND); gl.depthMask(true); }
+      for (const [p, a] of arr) {
+        const c = STATE.clay ? p.clayRgb : p.rgb;
+        gl.bindBuffer(gl.ARRAY_BUFFER, p.posBuf); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, p.nrmBuf); gl.vertexAttribPointer(aNorm, 3, gl.FLOAT, false, 0, 0);
+        gl.uniform3f(uColor, c[0], c[1], c[2]);
+        gl.uniform1f(uAlpha, a);
+        gl.drawArrays(gl.TRIANGLES, 0, p.triCount);
+      }
+    }
+
+    drawMeshList(opaques, false);
+
+    // Lines pass (ground grid + crisp architectural edges)
+    gl.useProgram(progLine);
+    const lPos = gl.getAttribLocation(progLine, 'aPos');
+    const lMVP = gl.getUniformLocation(progLine, 'uMVP');
+    const lCol = gl.getUniformLocation(progLine, 'uColor');
+    gl.uniformMatrix4fv(lMVP, false, mvp);
+    gl.enableVertexAttribArray(lPos);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(false);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, gridBuf); gl.vertexAttribPointer(lPos, 3, gl.FLOAT, false, 0, 0);
+    gl.uniform4f(lCol, 0.45, 0.52, 0.62, 0.25);
+    gl.drawArrays(gl.LINES, 0, gridCount);
+
+    if (STATE.wire) {
+      for (const p of PARTS) {
+        if (!isVisible(p) || p.edgeCount === 0) continue;
+        const a = (STATE.room && p.layer !== 'room') ? 0.18 : (p.layer === 'nb' ? 0.25 : 0.48);
+        gl.bindBuffer(gl.ARRAY_BUFFER, p.edgeBuf); gl.vertexAttribPointer(lPos, 3, gl.FLOAT, false, 0, 0);
+        gl.uniform4f(lCol, 0.12, 0.16, 0.24, a);
+        gl.drawArrays(gl.LINES, 0, p.edgeCount);
+      }
+    }
+
+    // Translucent pass on top (e.g. rooms when interior toggle is ON)
+    gl.useProgram(progMesh);
+    gl.uniformMatrix4fv(uMVP, false, mvp);
+    drawMeshList(trans, true);
+    gl.depthMask(true);
+  }
+
+  // ==================== 6. Controls & UI ====================
+  let drag = null;
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+  canvas.addEventListener('mousedown', e => {
+    drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey };
+    canvas.classList.add('dragging');
+  });
+  window.addEventListener('mouseup', () => { drag = null; canvas.classList.remove('dragging'); });
+  window.addEventListener('mousemove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    drag.x = e.clientX; drag.y = e.clientY;
+    if (drag.pan) {
+      const eye = camEye();
+      const f = vNorm(vSub(CAM.t, eye));
+      const r = vNorm(vCross(f, [0, 0, 1]));
+      const u = vCross(r, f);
+      const k = CAM.dist * 0.0014;
+      CAM.t = vAdd(CAM.t, vAdd(vMul(r, -dx * k), vMul(u, dy * k)));
+    } else {
+      CAM.yaw -= dx * 0.0075;
+      CAM.pitch = Math.max(-0.35, Math.min(1.54, CAM.pitch + dy * 0.0075));
+    }
+    draw();
+  });
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    CAM.dist = Math.max(4, Math.min(120, CAM.dist * Math.exp(e.deltaY * 0.001)));
+    draw();
+  }, { passive: false });
+  canvas.addEventListener('dblclick', () => { VIEWS[STATE.view](); draw(); });
+
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+    STATE.view = b.dataset.view;
+    document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('on', x === b));
+    VIEWS[STATE.view]();
+    draw();
+  }));
+  document.querySelectorAll('[data-floor]').forEach(b => b.addEventListener('click', () => {
+    STATE.floor = b.dataset.floor;
+    document.querySelectorAll('[data-floor]').forEach(x => x.classList.toggle('on', x === b));
+    draw();
+  }));
+  for (const [id, key] of [['optClay','clay'],['optWire','wire'],['optPipe','pipe'],['optSign','sign'],['optRoom','room'],['optNb','nb']]) {
+    document.getElementById(id).addEventListener('change', e => { STATE[key] = e.target.checked; draw(); });
+  }
+  window.addEventListener('resize', draw);
+
+  // Expose debug handle for Node verification
+  window.__WB = { parts: PARTS.length, tris: PARTS.reduce((s, p) => s + p.tris.length, 0) };
+  draw();
+})();
+</script>
+</body>
+</html>

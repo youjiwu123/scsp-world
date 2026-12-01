@@ -1,0 +1,42 @@
+{
+  "_comment": "外部只读资产与本地服务权威路径表（严禁移动或覆盖以下源目录；新工程通过本配置按需读取或导入）",
+  "prism_full_archive": {
+    "root": "D:/prism_game",
+    "heads_fbx": "D:/prism_game/01_3D_Models/01_heads",
+    "hairs_fbx": "D:/prism_game/01_3D_Models/02_hairs",
+    "dresses_fbx": "D:/prism_game/01_3D_Models/03_dresses",
+    "props_and_bgmodels_fbx": "D:/prism_game/01_3D_Models/04_accessories_props",
+    "meshes_fbx": "D:/prism_game/01_3D_Models/05_meshes",
+    "scenes_fbx": "D:/prism_game/01_3D_Models/06_scenes",
+    "audio_mp3": "D:/prism_game/02_Audio_MP3",
+    "video_mp4": "D:/prism_game/03_Video_MP4",
+    "assets_by_path": "D:/prism_game/04_Assets_By_Path",
+    "masterdata_tables": "D:/prism_game/05_Decoded_Extras/06_masterdata_tables",
+    "shader_analysis": "D:/prism_game/05_Decoded_Extras/07_shader_analysis"
+  },
+  "enza_references": {
+    "enza_bg_all_1116": "D:/DeepSeek-Workspaces/default-workspace/projects/shinycolors/output/seiseki_283_world/references/enza_bg_all",
+    "enza_bg_by_place": "D:/DeepSeek-Workspaces/default-workspace/projects/shinycolors/output/seiseki_283_world/references/enza_bg_by_place",
+    "enza_bg_hero": "D:/DeepSeek-Workspaces/default-workspace/projects/shinycolors/output/seiseki_283_world/references/enza_bg_hero",
+    "enza_bg_evidence_json": "D:/DeepSeek-Workspaces/default-workspace/projects/shinycolors/output/seiseki_283_world/docs/enza_bg_evidence.json"
+  },
+  "legacy_web_prototype_readonly": {
+    "root": "D:/DeepSeek-Workspaces/default-workspace/projects/shinycolors/output/seiseki_283_world",
+    "shared_cubemap_6faces": "D:/DeepSeek-Workspaces/default-workspace/projects/shinycolors/output/seiseki_283_world/assets/chara/shared",
+    "scsp_scenes_raw": "D:/DeepSeek-Workspaces/default-workspace/projects/shinycolors/output/seiseki_283_world/assets/scsp_scenes",
+    "custom_hd_signs": "D:/DeepSeek-Workspaces/default-workspace/projects/shinycolors/output/seiseki_283_world/assets/textures/custom"
+  },
+  "ai_soul_and_tts": {
+    "eidolon_schedules_dir": "D:/DeepSeek-Workspaces/default-workspace/eidolon-sc/eidolon-sc-main/characters/schedules",
+    "eidolon_characters_root": "D:/DeepSeek-Workspaces/default-workspace/eidolon-sc/eidolon-sc-main/characters",
+    "personas_v2_dir": "D:/DeepSeek-Workspaces/default-workspace/projects/taibon/cards_v2/personas",
+    "aizuchi_556_index": "D:/DeepSeek-Workspaces/default-workspace/projects/shinycolors/studio/data/aizuchi_index.json",
+    "corpus_all_jsonl": "D:/DeepSeek-Workspaces/default-workspace/projects/shinycolors/data/corpus_all.jsonl",
+    "irodori_tts_voices_v2": "D:/DeepSeek-Workspaces/default-workspace/amd-rocm-test/voices/voices.v2.json",
+    "irodori_tts_endpoint": "http://127.0.0.1:8088"
+  },
+  "local_tools": {
+    "blender_45_exe": "C:/Program Files/Blender Foundation/Blender 4.5/blender.exe",
+    "unitypy_python": "C:/Users/10455/AppData/Local/PRISM/tools/unitypy/Scripts/python.exe"
+  }
+}

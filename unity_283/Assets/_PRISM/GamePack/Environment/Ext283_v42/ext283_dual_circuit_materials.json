@@ -1,0 +1,286 @@
+{
+  "LightGroup_Office_2F": {
+    "description": "ON in night_on (00319), warm-low in dusk (00351), COMPLETELY OFF in day (00018) & night_off (00320).",
+    "materials": {
+      "Mat_S7_Sign_S01_283": {
+        "night_on_emit": [
+          0.918,
+          0.659,
+          0.18
+        ],
+        "night_on_strength": 0.92,
+        "night_off_strength": 0.24,
+        "day_strength": 0.64
+      },
+      "Mat_S9_Glass_2FTreeOffice": {
+        "night_on_emit": [
+          1.0,
+          0.855,
+          0.51
+        ],
+        "night_on_strength": 3.6,
+        "night_off_strength": 0.08,
+        "day_strength": 0.0
+      },
+      "Mat_S92_283_SheerCurtain": {
+        "night_on_emit": [
+          1.0,
+          0.878,
+          0.573
+        ],
+        "night_on_strength": 2.45,
+        "night_off_strength": 0.12,
+        "day_strength": 0.24
+      },
+      "Mat_S7_Back_283Office": {
+        "note": "Hidden in Blender & excluded from FBX because Unity G4 uses native 0010 interior behind 283 window."
+      },
+      "Mat_S7_Back_CurtainCream": {
+        "note": "Hidden in Blender & excluded from FBX because Unity G4 uses native 0010 interior behind West 2F windows."
+      }
+    },
+    "unity_lights_ref": [
+      {
+        "name": "Office2F_Spill_283_North",
+        "loc_blender": [
+          0.1,
+          3.96,
+          4.88
+        ],
+        "color": [
+          1.0,
+          0.85,
+          0.56
+        ],
+        "energy": 115.0
+      },
+      {
+        "name": "Office2F_Spill_TreeWin_North",
+        "loc_blender": [
+          4.35,
+          3.96,
+          4.9
+        ],
+        "color": [
+          1.0,
+          0.83,
+          0.52
+        ],
+        "energy": 80.0
+      },
+      {
+        "name": "Office2F_Spill_West0010_N",
+        "loc_blender": [
+          -3.16,
+          1.55,
+          4.75
+        ],
+        "color": [
+          1.0,
+          0.84,
+          0.54
+        ],
+        "energy": 42.0
+      },
+      {
+        "name": "Office2F_Spill_West0010_S",
+        "loc_blender": [
+          -3.16,
+          -1.7,
+          4.75
+        ],
+        "color": [
+          1.0,
+          0.84,
+          0.54
+        ],
+        "energy": 42.0
+      }
+    ]
+  },
+  "LightGroup_Street_AlwaysOn": {
+    "description": "Always ON in dusk, night_on (00319), and night_off (00320); bright lightboxes hit sRGB >= 238 in night states.",
+    "materials": {
+      "Mat_S7_Sconce_Opal": {
+        "night_emit": [
+          1.0,
+          0.89,
+          0.7
+        ],
+        "night_strength": 6.0
+      },
+      "Mat_S9_Pendant_Opal": {
+        "night_emit": [
+          1.0,
+          0.87,
+          0.6
+        ],
+        "night_strength": 6.5
+      },
+      "Mat_S9_BillboardSpot_Opal": {
+        "night_emit": [
+          1.0,
+          0.96,
+          0.89
+        ],
+        "night_strength": 4.5
+      },
+      "Mat_S9_StreetLamp_Lens": {
+        "night_emit": [
+          1.0,
+          0.95,
+          0.86
+        ],
+        "night_strength": 10.0
+      },
+      "Mat_S7_Pet_CeilingLight": {
+        "night_emit": [
+          1.0,
+          0.94,
+          0.82
+        ],
+        "night_strength": 5.0
+      },
+      "Mat_S7_Clean_LightTube": {
+        "night_emit": [
+          0.91,
+          0.96,
+          1.0
+        ],
+        "night_strength": 3.6
+      },
+      "Mat_S7_Hon_CeilingLight": {
+        "night_emit": [
+          1.0,
+          0.93,
+          0.77
+        ],
+        "night_strength": 3.2
+      },
+      "Mat_S7_Sign_S02_CleanFascia": {
+        "night_emit": [
+          0.91,
+          0.95,
+          1.0
+        ],
+        "night_strength": 3.1
+      },
+      "Mat_S7_Sign_S03_CleanPrice": {
+        "night_emit": [
+          1.0,
+          0.93,
+          0.78
+        ],
+        "night_strength": 0.55
+      },
+      "Mat_S7_Sign_S04_CleanPink": {
+        "night_emit": [
+          1.0,
+          0.92,
+          0.94
+        ],
+        "night_strength": 0.95
+      },
+      "Mat_S7_Sign_S05a_CleanShirt": {
+        "night_emit": [
+          1.0,
+          0.96,
+          0.92
+        ],
+        "night_strength": 0.75
+      },
+      "Mat_S7_Sign_S05b_CleanDiscount": {
+        "night_emit": [
+          1.0,
+          0.95,
+          0.9
+        ],
+        "night_strength": 0.55
+      },
+      "Mat_S7_Sign_S06_PetGlassText": {
+        "night_emit": [
+          0.38,
+          0.37,
+          0.53
+        ],
+        "night_strength": 0.0
+      },
+      "Mat_S92_Sign_S06_PetShopWhite": {
+        "night_emit": [
+          1.0,
+          0.98,
+          0.95
+        ],
+        "night_strength": 1.25
+      },
+      "Mat_S7_Sign_S10_BooksDVD": {
+        "night_emit": [
+          1.0,
+          0.86,
+          0.86
+        ],
+        "night_strength": 2.4
+      },
+      "Mat_S7_Sign_S11_HonStand": {
+        "night_emit": [
+          1.0,
+          0.92,
+          0.82
+        ],
+        "night_strength": 2.8
+      },
+      "Mat_S7_Sign_S14_CornerLightbox": {
+        "night_emit": [
+          1.0,
+          0.95,
+          0.85
+        ],
+        "night_strength": 3.25
+      },
+      "Mat_S8v42_VendingBacklight": {
+        "night_emit": [
+          0.96,
+          0.98,
+          1.0
+        ],
+        "night_strength": 4.2
+      },
+      "Mat_S8v42_VendingHeaderGraphic": {
+        "night_emit": [
+          0.94,
+          0.98,
+          1.0
+        ],
+        "night_strength": 1.8
+      },
+      "Mat_S8v42_VendingLEDGreen": {
+        "night_emit": [
+          0.38,
+          0.93,
+          0.57
+        ],
+        "night_strength": 2.2
+      },
+      "Mat_S8v42_VendingLEDAmber": {
+        "night_emit": [
+          1.0,
+          0.76,
+          0.31
+        ],
+        "night_strength": 2.4
+      }
+    }
+  },
+  "Glass_Transparent_Slots": [
+    "Mat_S7_Glass_283Clear",
+    "Mat_S7_Glass_CleanBlueGrey",
+    "Mat_S7_Glass_Frosted",
+    "Mat_S7_Glass_StoreClear",
+    "Mat_S7_Glass_UpperSky",
+    "Mat_S91_PetGlass_SplitFrosted",
+    "Mat_S9_Glass_2FTreeOffice",
+    "Mat_S8v42_VendingGlass",
+    "Mat_S8v42_VendingFlapTint",
+    "Mat_S92_283_SheerCurtain"
+  ]
+}

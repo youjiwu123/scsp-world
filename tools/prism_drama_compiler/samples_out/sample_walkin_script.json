@@ -1,0 +1,154 @@
+{
+  "version": "1.0",
+  "catalog": "sha256_19ac0565aa83975c63a8ac0d28032b41453c74a814cbc80745b6fd79294731ae",
+  "duration": 780,
+  "seed": 412,
+  "speechMode": "previewCadence",
+  "scene": {
+    "id": "dioramabackground_0001_0101",
+    "time": "day",
+    "light": "office_day",
+    "camera": {
+      "mode": "anchor",
+      "key": "living_window_front"
+    },
+    "props": [
+      {
+        "key": "Office_pdesk",
+        "visibility": "hidden"
+      }
+    ]
+  },
+  "cast": [
+    {
+      "id": "toru",
+      "character": "20",
+      "costume": "20032",
+      "anchor": "walk_entry_west",
+      "facing": "toward_stage_left"
+    },
+    {
+      "id": "fuyuko",
+      "character": "18",
+      "costume": "718001",
+      "anchor": "stage_left",
+      "facing": "toward_greet_stop"
+    }
+  ],
+  "tracks": [
+    {
+      "actor": "toru",
+      "move": [
+        {
+          "start": 0,
+          "end": 165,
+          "kind": "walk",
+          "to": "greet_stop"
+        },
+        {
+          "start": 165,
+          "end": 780,
+          "kind": "hold"
+        }
+      ],
+      "action": [
+        {
+          "start": 385,
+          "end": 465,
+          "key": "00_Yes"
+        }
+      ],
+      "lookAt": [
+        {
+          "start": 24,
+          "end": 780,
+          "target": {
+            "kind": "actorEyes",
+            "id": "fuyuko"
+          },
+          "follow": "eyesFirst"
+        }
+      ],
+      "expression": [
+        {
+          "start": 0,
+          "end": 495,
+          "preset": "Preset_Reset_00"
+        },
+        {
+          "start": 495,
+          "end": 620,
+          "preset": "Preset_Smile_00"
+        },
+        {
+          "start": 620,
+          "end": 780,
+          "preset": "Preset_Reset_00"
+        }
+      ],
+      "speech": [
+        {
+          "start": 410,
+          "end": 580,
+          "line": "to_walk_reply",
+          "text": "早啊，冬优子。我刚买完饮料过来。",
+          "pace": "normal"
+        }
+      ]
+    },
+    {
+      "actor": "fuyuko",
+      "move": [
+        {
+          "start": 0,
+          "end": 780,
+          "kind": "hold"
+        }
+      ],
+      "action": [
+        {
+          "start": 95,
+          "end": 405,
+          "key": "chara_initial_wavehands01"
+        }
+      ],
+      "lookAt": [
+        {
+          "start": 0,
+          "end": 780,
+          "target": {
+            "kind": "actorEyes",
+            "id": "toru"
+          },
+          "follow": "eyesFirst"
+        }
+      ],
+      "expression": [
+        {
+          "start": 0,
+          "end": 170,
+          "preset": "Preset_Reset_00"
+        },
+        {
+          "start": 170,
+          "end": 310,
+          "preset": "Preset_Smile_00"
+        },
+        {
+          "start": 310,
+          "end": 780,
+          "preset": "Preset_Reset_00"
+        }
+      ],
+      "speech": [
+        {
+          "start": 190,
+          "end": 340,
+          "line": "fu_walk_greet",
+          "text": "透，这边这边！等你一会儿了。",
+          "pace": "normal"
+        }
+      ]
+    }
+  ]
+}

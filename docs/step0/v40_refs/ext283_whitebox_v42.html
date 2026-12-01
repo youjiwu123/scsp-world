@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>283 事务所大楼 · v42 终版交互 3D 白盒（分层展开 + 同步平面图 + 动线剖切）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: #dce5ef; color: #1e293b; user-select: none; }
+  #gl { display: block; width: 100%; height: 100%; cursor: grab; }
+  #gl.dragging { cursor: grabbing; }
+
+  /* Top Control Bar */
+  .bar { position: fixed; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 11px; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border: 1px solid rgba(15,23,42,0.12); border-radius: 11px; box-shadow: 0 4px 18px rgba(15,23,42,0.09); font-size: 12px; z-index: 20; transition: opacity 0.22s, transform 0.22s; }
+  .grp { display: flex; align-items: center; gap: 4px; padding-right: 8px; border-right: 1px solid rgba(15,23,42,0.11); }
+  .grp:last-child { border-right: none; padding-right: 0; }
+  .lbl { color: #64748b; font-weight: 600; font-size: 11.5px; margin-right: 1px; }
+  button.btn { border: 1px solid #cbd5e1; background: #fff; color: #334155; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 11.5px; transition: all 0.12s; white-space: nowrap; }
+  button.btn:hover { border-color: #2563eb; color: #1d4ed8; }
+  button.btn.on { background: #2563eb; color: #fff; border-color: #2563eb; font-weight: 600; }
+  button.btn.frost-on { background: #7c3aed; color: #fff; border-color: #7c3aed; font-weight: 600; }
+  button.btn.teal-on { background: #0f766e; color: #fff; border-color: #0f766e; font-weight: 600; }
+  button.btn.amber-on { background: #d97706; color: #fff; border-color: #d97706; font-weight: 600; }
+  input[type=range] { accent-color: #2563eb; cursor: pointer; vertical-align: middle; }
+  .sl-mini { width: 76px; }
+  .val-tag { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: #475569; min-width: 34px; text-align: right; }
+
+  /* Collapsible More Features Drawer */
+  .drawer { position: fixed; top: 58px; left: 10px; width: 320px; max-height: calc(100vh - 80px); overflow-y: auto; padding: 12px 14px; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); border: 1px solid rgba(15,23,42,0.13); border-radius: 11px; box-shadow: 0 10px 28px rgba(15,23,42,0.14); font-size: 12px; z-index: 25; display: none; }
+  .drawer.open { display: block; }
+  .sec { padding-bottom: 9px; margin-bottom: 9px; border-bottom: 1px solid rgba(15,23,42,0.09); }
+  .sec:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .sec-hd { font-weight: 700; color: #0f172a; font-size: 12px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+  .btn-grid { display: flex; flex-wrap: wrap; gap: 4px; }
+  .clip-row { display: grid; grid-template-columns: 54px 1fr 44px; align-items: center; gap: 6px; margin: 4px 0; font-size: 11.5px; }
+  .chk { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; padding: 2px 5px; border-radius: 5px; font-size: 11.5px; }
+  .chk:hover { background: rgba(37,99,235,0.08); }
+  .chk input { accent-color: #2563eb; cursor: pointer; }
+
+  /* Right Synchronized 2D Floorplan Dock (with 3 architectural themes) */
+  .plan-dock { position: fixed; top: 58px; right: 10px; bottom: 10px; width: 326px; display: flex; flex-direction: column; background: rgba(250,246,238,0.96); backdrop-filter: blur(12px); border: 1px solid rgba(120,103,88,0.22); border-radius: 11px; box-shadow: 0 8px 24px rgba(15,23,42,0.12); z-index: 18; overflow: hidden; transition: opacity 0.22s, transform 0.22s, background 0.2s; }
+  .plan-dock.hidden { opacity: 0; pointer-events: none; transform: translateX(24px); }
+  .plan-dock.dock-blueprint { background: rgba(11,25,44,0.95); border-color: rgba(56,189,248,0.30); color: #e0f2fe; }
+  .plan-dock.dock-editorial { background: rgba(255,255,255,0.96); border-color: rgba(24,24,27,0.16); color: #18181b; }
+  .plan-hd { padding: 7px 10px 5px; border-bottom: 1px solid rgba(128,128,128,0.16); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .plan-hd b { font-size: 11.8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plan-mode-tag { font-size: 10.5px; padding: 2px 7px; border-radius: 99px; background: rgba(128,128,128,0.14); font-weight: 600; flex-shrink: 0; }
+  .plan-tabs { display: flex; gap: 3px; padding: 5px 10px 4px; background: rgba(128,128,128,0.06); border-bottom: 1px solid rgba(128,128,128,0.12); }
+  .plan-tabs button { flex: 1; padding: 3px 0; font-size: 11.5px; }
+  .plan-dock.dock-blueprint button.btn { background: rgba(30,58,95,0.65); border-color: rgba(56,189,248,0.32); color: #bae6fd; }
+  .plan-dock.dock-blueprint button.btn.on { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .plan-svg-wrap { flex: 1; min-height: 220px; padding: 5px 7px; display: flex; align-items: center; justify-content: center; position: relative; }
+  .plan-svg-wrap svg { width: 100%; height: 100%; max-height: 100%; display: block; }
+  .plan-room { cursor: pointer; transition: opacity 0.14s, stroke-width 0.14s; }
+  .plan-room:hover { opacity: 0.90; }
+  .plan-room.active polygon { stroke: #1d4ed8 !important; stroke-width: 0.32 !important; filter: drop-shadow(0 0 2px rgba(37,99,235,0.5)); }
+  .plan-foot { padding: 7px 10px; border-top: 1px solid rgba(128,128,128,0.15); background: rgba(128,128,128,0.05); font-size: 11px; opacity: 0.88; line-height: 1.5; max-height: 120px; overflow-y: auto; }
+
+  /* Bottom-left Info & Hotspot Card */
+  .info-box { position: fixed; left: 10px; bottom: 10px; max-width: 360px; padding: 9px 12px; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border: 1px solid rgba(15,23,42,0.12); border-radius: 10px; box-shadow: 0 4px 16px rgba(15,23,42,0.08); font-size: 11.5px; color: #334155; line-height: 1.55; z-index: 15; transition: opacity 0.22s; }
+  .info-box b { color: #0f172a; }
+  .tour-banner { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.82); color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; z-index: 30; display: none; pointer-events: none; backdrop-filter: blur(6px); }
+
+  /* 3D Projected Hotspot Pins */
+  #pins { position: fixed; inset: 0; pointer-events: none; z-index: 12; overflow: hidden; }
+  .pin { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: rgba(37,99,235,0.92); color: #fff; border: 2px solid #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; pointer-events: auto; box-shadow: 0 2px 8px rgba(15,23,42,0.35); transition: transform 0.14s, background 0.14s; }
+  .pin:hover, .pin.active { transform: scale(1.22); background: #dc2626; z-index: 14; }
+  .pin-card { position: fixed; left: 10px; bottom: 92px; width: 320px; padding: 10px 12px; background: rgba(15,23,42,0.92); color: #f1f5f9; border-radius: 10px; font-size: 12px; line-height: 1.55; z-index: 22; display: none; box-shadow: 0 8px 24px rgba(15,23,42,0.28); }
+  .pin-card .pc-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-weight: 700; color: #93c5fd; }
+  .pin-card .pc-x { cursor: pointer; color: #94a3b8; font-size: 14px; padding: 0 4px; }
+  .pin-card .pc-x:hover { color: #fff; }
+
+  /* Clean Recording Modes (H key cycles: normal -> clean-pip -> clean-pure) */
+  body.clean-pip .bar, body.clean-pip .drawer, body.clean-pip .info-box, body.clean-pip #pins, body.clean-pip .pin-card, body.clean-pip .poster-modal { opacity: 0 !important; pointer-events: none !important; }
+  body.clean-pip .plan-dock { top: auto; bottom: 12px; right: 12px; width: 248px; height: 295px; opacity: 0.90; }
+  body.clean-pip .plan-dock .plan-foot, body.clean-pip .plan-dock .plan-tabs, body.clean-pip .plan-dock .plan-mode-tag, body.clean-pip .detail-fine { display: none; }
+  body.clean-pure .bar, body.clean-pure .drawer, body.clean-pure .info-box, body.clean-pure .plan-dock, body.clean-pure #pins, body.clean-pure .pin-card, body.clean-pure .poster-modal { opacity: 0 !important; pointer-events: none !important; }
+
+  /* Floating Restore Bar (visible ONLY in clean modes, unobtrusive until hovered) */
+  .restore-bar { position: fixed; top: 12px; left: 12px; display: none; align-items: center; gap: 6px; padding: 5px 9px; background: rgba(15,23,42,0.72); color: #f8fafc; border-radius: 99px; font-size: 11.5px; z-index: 50; backdrop-filter: blur(6px); opacity: 0.36; transition: opacity 0.18s; }
+  .restore-bar:hover { opacity: 1.0; }
+  body.clean-pip .restore-bar, body.clean-pure .restore-bar { display: flex; }
+  .restore-bar button { border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); color: #fff; padding: 3px 9px; border-radius: 99px; cursor: pointer; font-size: 11.5px; }
+  .restore-bar button:hover { background: #2563eb; border-color: #60a5fa; }
+  body.clean-pure #btnToPure { display: none; }
+
+  /* Fullscreen 4-in-1 Architectural Poster Modal */
+  .poster-modal { position: fixed; inset: 0; background: rgba(15,23,42,0.68); backdrop-filter: blur(8px); z-index: 60; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .poster-modal.open { display: flex; }
+  .pm-box { width: min(1480px, 96vw); max-height: 92vh; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,0.42); border: 1px solid rgba(128,128,128,0.28); background: #fff; color: #18181b; }
+  .pm-box.dock-anime { background: #f2eadb; color: #2b231e; }
+  .pm-box.dock-blueprint { background: #071220; color: #f0f9ff; border-color: rgba(56,189,248,0.35); }
+  .pm-hd { padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(128,128,128,0.2); gap: 10px; flex-wrap: wrap; }
+  .pm-hd b { font-size: 16px; }
+  .pm-hd .pm-ctrl { display: flex; align-items: center; gap: 6px; }
+  .pm-box.dock-blueprint button.btn { background: rgba(30,58,95,0.65); border-color: rgba(56,189,248,0.35); color: #bae6fd; }
+  .pm-box.dock-blueprint button.btn.on { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .pm-grid { flex: 1; padding: 14px 16px 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; overflow: auto; }
+  .pm-card { border-radius: 10px; border: 1px solid rgba(128,128,128,0.22); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.14s, border-color 0.14s; background: rgba(255,255,255,0.65); }
+  .pm-box.dock-anime .pm-card { background: #faf6ee; }
+  .pm-box.dock-blueprint .pm-card { background: #0b192c; border-color: rgba(56,189,248,0.28); }
+  .pm-card:hover { transform: translateY(-2px); border-color: #2563eb; }
+  .pm-card-hd { padding: 7px 10px; font-size: 12.5px; font-weight: 700; display: flex; justify-content: space-between; border-bottom: 1px solid rgba(128,128,128,0.14); }
+  .pm-card-svg { flex: 1; padding: 6px; }
+  .pm-card-svg svg { width: 100%; height: auto; display: block; }
+
+  .err { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: #f1f5f9; color: #b91c1c; font-size: 14px; padding: 24px; z-index: 99; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="pins"></div>
+<div id="pinCard" class="pin-card"><div class="pc-hd"><span id="pcTitle"></span><span class="pc-x" id="pcClose">×</span></div><div id="pcBody"></div></div>
+<div id="err" class="err"></div>
+<div id="tourBanner" class="tour-banner"></div>
+<div class="restore-bar" id="restoreBar">
+  <button id="btnToPure">切全净</button>
+  <button id="btnRestoreUI">恢复界面 (H)</button>
+</div>
+
+<div class="bar">
+  <div class="grp">
+    <span class="lbl">外壳</span>
+    <button class="btn frost-on" data-mode="frost">磨砂盒</button>
+    <button class="btn" data-mode="color">实心外观</button>
+    <button class="btn" data-mode="clay">纯白模</button>
+    <button class="btn" data-mode="rooms">仅室内</button>
+  </div>
+  <div class="grp">
+    <span class="lbl">分层展开</span>
+    <button class="btn" id="btnExplode">展开</button>
+    <input type="range" class="sl-mini" id="rngExplode" min="0" max="50" value="0">
+    <span class="val-tag" id="lblExplode">0.0m</span>
+  </div>
+  <div class="grp">
+    <button class="btn on" data-floor="all">全</button>
+    <button class="btn" data-floor="0">1F</button>
+    <button class="btn" data-floor="1">2F</button>
+    <button class="btn" data-floor="2">3F</button>
+    <button class="btn" data-floor="3">天台</button>
+  </div>
+  <div class="grp">
+    <span class="lbl">氛围</span>
+    <button class="btn on" data-tod="day">昼</button>
+    <button class="btn" data-tod="dusk">昏</button>
+    <button class="btn" data-tod="night_on">夜亮</button>
+    <button class="btn" data-tod="night_off">夜灭</button>
+  </div>
+  <div class="grp">
+    <button class="btn on" id="btnPlan">同步平面图</button>
+    <button class="btn" id="btnTour">一键演示</button>
+    <button class="btn" id="btnSpin">旋转:关</button>
+    <button class="btn" id="btnClean">纯净(H)</button>
+    <button class="btn" id="btnMore">更多玩法 ▾</button>
+  </div>
+</div>
+
+<!-- Collapsible More Features Drawer -->
+<div class="drawer" id="moreDrawer">
+  <div class="sec">
+    <div class="sec-hd"><span>视角 & 人眼 1.65m 打卡机位</span></div>
+    <div class="btn-grid">
+      <button class="btn on" data-view="nw">西北45°</button>
+      <button class="btn" data-view="sw">西南退台</button>
+      <button class="btn" data-view="se">东南45°</button>
+      <button class="btn" data-view="west">西立面</button>
+      <button class="btn" data-view="south">南立面</button>
+      <button class="btn" data-view="top">正顶视</button>
+      <button class="btn" data-view="eye_street">人眼:街口00018</button>
+      <button class="btn" data-view="eye_2f">人眼:2F西南露台</button>
+      <button class="btn" data-view="eye_3f">人眼:3F红木阳台</button>
+      <button class="btn" data-view="eye_roof">人眼:天台实拍角</button>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-hd"><span>制作人一日动线（3D + 2D 同步光点）</span></div>
+    <div class="btn-grid">
+      <button class="btn on" data-route="off">关闭</button>
+      <button class="btn" data-route="commute">① 进社上班 (1F→2F)</button>
+      <button class="btn" data-route="meeting">② 2F 去会议室</button>
+      <button class="btn" data-route="dance_roof">③ 练舞→阳台→天台</button>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-hd"><span>三轴建筑剖切（切蛋糕）</span><button class="btn" id="btnClipReset" style="padding:2px 6px;font-size:11px;">重置</button></div>
+    <div class="clip-row"><span>东西 X</span><input type="range" id="clipX" min="0" max="100" value="100"><span class="val-tag" id="vClipX">100%</span></div>
+    <div class="clip-row"><span>南北 Y</span><input type="range" id="clipY" min="0" max="100" value="100"><span class="val-tag" id="vClipY">100%</span></div>
+    <div class="clip-row"><span>高度 Z</span><input type="range" id="clipZ" min="0" max="100" value="100"><span class="val-tag" id="vClipZ">100%</span></div>
+  </div>
+  <div class="sec">
+    <div class="sec-hd"><span>考据气泡 & 显示开关</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:4px;">
+      <label class="chk"><input type="checkbox" id="optPins">考据气泡(6)</label>
+      <label class="chk"><input type="checkbox" id="optWire" checked>轮廓线</label>
+      <label class="chk"><input type="checkbox" id="optSign" checked>招牌雨棚</label>
+      <label class="chk"><input type="checkbox" id="optPipe" checked>雨水管</label>
+      <label class="chk"><input type="checkbox" id="optNb">南邻楼S13</label>
+    </div>
+  </div>
+</div>
+
+<!-- Right Synchronized 2D Floorplan Panel -->
+<div class="plan-dock dock-editorial" id="planDock">
+  <div class="plan-hd">
+    <b id="planTitle">平面图 · 2F 283 主办公层</b>
+    <span class="plan-mode-tag" id="planModeTag">昼 · 期刊</span>
+  </div>
+  <div class="plan-tabs">
+    <button class="btn" data-ptab="0">1F</button>
+    <button class="btn on" data-ptab="1">2F</button>
+    <button class="btn" data-ptab="2">3F</button>
+    <button class="btn" data-ptab="3">天台</button>
+    <button class="btn" id="btnPoster" style="flex:1.45;font-weight:600;">四层总览</button>
+  </div>
+  <div class="plan-svg-wrap" id="planSvgWrap"></div>
+  <div class="plan-foot" id="planFoot">
+    <b>实时同步</b>：蓝色视锥随 3D 镜头转动；点击平面图任意房间可高亮并飞镜观察。<br>
+    <span style="color:#64748b;">当前外包络 14.913 × 17.264 × 9.260 m · 5 室内 Dual BVH = 0</span>
+  </div>
+</div>
+
+<div class="info-box" id="infoBox">
+  <b>283 事务所大楼 v42 · 交互建筑白盒</b>（离线单文件 · 零依赖）<br>
+  • 左键旋转 · 右键/Shift平移 · 滚轮缩放 · 空格启停旋转 · <b>H 键切纯净录屏（画中画 / 全净）</b>
+</div>
+
+<!-- Fullscreen 4-in-1 Architectural Poster Modal -->
+<div class="poster-modal" id="posterModal">
+  <div class="pm-box dock-editorial" id="pmBox">
+    <div class="pm-hd">
+      <div><b>283 事务所大楼 v42 · 全四层建筑平面图总览</b> <span style="font-size:12px;opacity:0.7;margin-left:8px;">随 昼/昏/夜 光线自动配色 · 点击任意楼层跳转 3D</span></div>
+      <div class="pm-ctrl">
+        <span class="plan-mode-tag" id="pmModeTag">昼 · 建筑期刊风</span>
+        <button class="btn" id="btnPosterClose" style="margin-left:6px;">关闭 (ESC)</button>
+      </div>
+    </div>
+    <div class="pm-grid" id="pmGrid"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ==================== 1. v42 Locked World Coordinates (Blender: +X East, +Y North, +Z Up) ====================
+  const Y0 = 3.844, XW = -3.053, XE = 11.860, D = 17.264, YS = +(Y0 - D).toFixed(3); // -13.420
+  const Y0_3F = +(Y0 + 0.90).toFixed(3);      // +4.744
+  const Y_BAL2_N = +(Y0 + 1.15).toFixed(3);   // +4.994
+  const Y_BAL3_N = +(Y0 + 1.85).toFixed(3);   // +5.694
+  const Y_CLEAN_BELT = +(Y0 + 0.50).toFixed(3);// +4.344
+  const P_W = 1.15, X_BAL_W = +(XW - P_W).toFixed(3); // -4.203
+  const X_E_OUT = +(XW - 0.45).toFixed(3);    // -3.503
+  const X_WIN = +(XW + 0.15).toFixed(3);      // -2.903
+  const H_TOP = 9.26;
+  const SET_X = +(XW + 5.10).toFixed(3);      // +2.047
+  const SET2_Y = +(YS + 1.13).toFixed(3);     // -12.290
+  const SET3_Y = +(YS + 2.83).toFixed(3);     // -10.590
+  const yK = -3.556, yH = -9.456;
+
+  // ==================== 2. Vector & Polygon Helpers ====================
+  function signedArea2D(pts) { let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i+1)%pts.length]; a += p[0]*q[1] - q[0]*p[1]; } return a * 0.5; }
+  function ptInTri2D(p, a, b, c) {
+    const d1 = (p[0]-b[0])*(a[1]-b[1]) - (a[0]-b[0])*(p[1]-b[1]);
+    const d2 = (p[0]-c[0])*(b[1]-c[1]) - (b[0]-c[0])*(p[1]-c[1]);
+    const d3 = (p[0]-a[0])*(c[1]-a[1]) - (c[0]-a[0])*(p[1]-a[1]);
+    return !(((d1<-1e-9)||(d2<-1e-9)||(d3<-1e-9)) && ((d1>1e-9)||(d2>1e-9)||(d3>1e-9)));
+  }
+  function earcut2D(rawPts) {
+    const pts = signedArea2D(rawPts) < 0 ? rawPts.slice().reverse() : rawPts.slice();
+    const idx = pts.map((_, i) => i), tris = [];
+    let guard = 0;
+    while (idx.length > 3 && guard++ < 500) {
+      let clipped = false;
+      for (let i = 0; i < idx.length; i++) {
+        const i0 = idx[(i-1+idx.length)%idx.length], i1 = idx[i], i2 = idx[(i+1)%idx.length];
+        const a = pts[i0], b = pts[i1], c = pts[i2];
+        if ((b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0]) <= 1e-9) continue;
+        let has = false;
+        for (const ij of idx) { if (ij!==i0 && ij!==i1 && ij!==i2 && ptInTri2D(pts[ij],a,b,c)) { has = true; break; } }
+        if (!has) { tris.push([a,b,c]); idx.splice(i,1); clipped = true; break; }
+      }
+      if (!clipped) break;
+    }
+    if (idx.length === 3) tris.push([pts[idx[0]], pts[idx[1]], pts[idx[2]]]);
+    return tris;
+  }
+  function miterRibbonPoly(path, t) {
+    const n = path.length;
+    const leftNorm = (a,b) => { const dx=b[0]-a[0], dy=b[1]-a[1], l=Math.hypot(dx,dy)||1; return [-dy/l, dx/l]; };
+    const inner = [];
+    for (let i = 0; i < n; i++) {
+      if (i === 0) { const m = leftNorm(path[0], path[1]); inner.push([path[0][0]+m[0]*t, path[0][1]+m[1]*t]); }
+      else if (i === n - 1) { const m = leftNorm(path[n-2], path[n-1]); inner.push([path[n-1][0]+m[0]*t, path[n-1][1]+m[1]*t]); }
+      else {
+        const n1 = leftNorm(path[i-1], path[i]), n2 = leftNorm(path[i], path[i+1]);
+        let bx = n1[0]+n2[0], by = n1[1]+n2[1]; const bl = Math.hypot(bx,by)||1; bx/=bl; by/=bl;
+        const d = t / Math.max(0.25, bx*n1[0] + by*n1[1]);
+        inner.push([path[i][0]+bx*d, path[i][1]+by*d]);
+      }
+    }
+    return path.concat(inner.reverse());
+  }
+  const vSub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], vAdd=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+  const vMul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s], vCross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const vNorm=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l];};
+  const hexToRgb=hex=>{const h=hex.replace('#','');return[parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255];};
+
+  // ==================== 3. Floor-Tagged Geometry Builder (for Clean Explode!) ====================
+  let PARTS = [];
+  function newPart(name, layer, floorIdx, color, opts = {}) {
+    const p = {
+      name, layer, floorIdx, roomId: opts.roomId || null,
+      emissive: opts.emissive || null, // 'office' | 'street' | null
+      rgb: hexToRgb(color), clayRgb: hexToRgb(opts.clay || '#e2e8f0'),
+      frostRgb: hexToRgb(opts.frost || '#eef2f7'),
+      alpha: opts.alpha ?? 1.0, tris: [], edges: []
+    };
+    PARTS.push(p);
+    return p;
+  }
+  function pushTri(p, a, b, c) { p.tris.push([a, b, c, vNorm(vCross(vSub(b,a), vSub(c,a)))]); }
+  function pushQuad(p, a, b, c, d, withEdges = true) { pushTri(p,a,b,c); pushTri(p,a,c,d); if (withEdges) p.edges.push([a,b],[b,c],[c,d],[d,a]); }
+  function addBox(p, x0, x1, y0, y1, z0, z1, skipEdges = false) {
+    const xa=Math.min(x0,x1), xb=Math.max(x0,x1), ya=Math.min(y0,y1), yb=Math.max(y0,y1), za=Math.min(z0,z1), zb=Math.max(z0,z1);
+    if (xb-xa<1e-4 || yb-ya<1e-4 || zb-za<1e-4) return;
+    const v000=[xa,ya,za],v100=[xb,ya,za],v110=[xb,yb,za],v010=[xa,yb,za];
+    const v001=[xa,ya,zb],v101=[xb,ya,zb],v111=[xb,yb,zb],v011=[xa,yb,zb];
+    pushQuad(p,v001,v101,v111,v011,false); pushQuad(p,v000,v010,v110,v100,false);
+    pushQuad(p,v010,v011,v111,v110,false); pushQuad(p,v100,v101,v001,v000,false);
+    pushQuad(p,v110,v111,v101,v100,false); pushQuad(p,v000,v001,v011,v010,false);
+    if (!skipEdges) p.edges.push([v000,v100],[v100,v110],[v110,v010],[v010,v000],[v001,v101],[v101,v111],[v111,v011],[v011,v001],[v000,v001],[v100,v101],[v110,v111],[v010,v011]);
+  }
+  function addExtrudePoly(p, rawPts, z0, z1) {
+    const pts = signedArea2D(rawPts) < 0 ? rawPts.slice().reverse() : rawPts.slice();
+    for (const [a,b,c] of earcut2D(pts)) { pushTri(p,[a[0],a[1],z1],[b[0],b[1],z1],[c[0],c[1],z1]); pushTri(p,[a[0],a[1],z0],[c[0],c[1],z0],[b[0],b[1],z0]); }
+    for (let i=0;i<pts.length;i++) {
+      const a=pts[i], b=pts[(i+1)%pts.length], a0=[a[0],a[1],z0], b0=[b[0],b[1],z0], b1=[b[0],b[1],z1], a1=[a[0],a[1],z1];
+      pushQuad(p,a0,b0,b1,a1,false); p.edges.push([a0,b0],[a1,b1],[a0,a1]);
+    }
+  }
+  function addExtrudeYZ(p, yzPts, xa, xb) {
+    const pts = signedArea2D(yzPts) < 0 ? yzPts.slice().reverse() : yzPts.slice();
+    for (const [a,b,c] of earcut2D(pts)) { pushTri(p,[xb,a[0],a[1]],[xb,b[0],b[1]],[xb,c[0],c[1]]); pushTri(p,[xa,a[0],a[1]],[xa,c[0],c[1]],[xa,b[0],b[1]]); }
+    for (let i=0;i<pts.length;i++) {
+      const a=pts[i], b=pts[(i+1)%pts.length], a0=[xa,a[0],a[1]], b0=[xa,b[0],b[1]], b1=[xb,b[0],b[1]], a1=[xb,a[0],a[1]];
+      pushQuad(p,a0,b0,b1,a1,false); p.edges.push([a0,b0],[a1,b1],[a0,a1]);
+    }
+  }
+  function addPipe(p, pts, r) {
+    for (let i=0;i<pts.length-1;i++) {
+      const a=pts[i], b=pts[i+1], d=vSub(b,a), l=Math.hypot(d[0],d[1],d[2]); if (l<1e-4) continue;
+      const dn=vMul(d,1/l), ref=Math.abs(dn[2])>0.9?[1,0,0]:[0,0,1];
+      const u=vMul(vNorm(vCross(dn,ref)),r), v=vMul(vNorm(vCross(dn,u)),r);
+      const ring=q=>[vAdd(vAdd(q,u),v),vAdd(vSub(q,u),v),vSub(vSub(q,u),v),vSub(vAdd(q,u),v)];
+      const A=ring(a), B=ring(b);
+      for (let k=0;k<4;k++) { const nk=(k+1)%4; pushQuad(p,A[k],A[nk],B[nk],B[k],false); p.edges.push([A[k],B[k]]); }
+      pushQuad(p,A[0],A[3],A[2],A[1],false); pushQuad(p,B[0],B[1],B[2],B[3],false);
+    }
+  }
+
+  function buildScene() {
+    PARTS = [];
+
+    // ===== FLOOR 0: 1F (Z = 0.00 .. 3.20) =====
+    const body1F = newPart('1F 主体', 'body', 0, '#ebe7df');
+    addExtrudePoly(body1F, [[XE,YS],[SET_X,YS],[SET_X,SET3_Y],[XW,SET3_Y],[XW,Y0],[XE,Y0]], 0.0, 3.20);
+    addBox(body1F, XW, SET_X, YS, SET3_Y, 2.94, 3.20);
+
+    const trim1F = newPart('1F 柱与门廊地台', 'body', 0, '#cbd5e1');
+    addBox(trim1F, XW, XW+0.50, YS, YS+0.50, 0.0, 3.20);
+    addBox(trim1F, 2.507, 2.907, Y0-0.02, Y0+0.06, 0.0, 2.85);
+    addBox(trim1F, 3.807, 4.207, Y0-0.02, Y0+0.06, 0.0, 2.85);
+    addBox(trim1F, 11.307, XE+0.01, Y0-0.02, Y0+0.04, 0.0, 2.85);
+    addBox(trim1F, XW, SET_X, YS, SET3_Y, 0.0, 0.06);
+
+    const swDoor = newPart('1F 西南正门', 'door', 0, '#dc2626', { emissive: 'street' });
+    addBox(swDoor, SET_X-0.06, SET_X+0.06, YS+0.65, YS+2.15, 0.06, 2.35);
+
+    const glass1F = newPart('1F 商铺玻璃', 'glass', 0, '#7ba6c7', { emissive: 'street' });
+    const addWinY = (p,y,xa,xb,za,zb) => addBox(p,xa,xb,y-0.03,y+0.03,za,zb);
+    const addWinX = (p,x,ya,yb,za,zb) => addBox(p,x-0.03,x+0.03,ya,yb,za,zb);
+    addWinY(glass1F, Y0+0.01, -2.52, 2.50, 0.05, 2.65);
+    addWinY(glass1F, Y0+0.01, 4.46, 11.04, 0.05, 2.65);
+    for (const dy of [13.0, 14.3, 15.6]) addWinX(glass1F, XW-0.01, YS+dy, YS+dy+1.12, 0.05, 2.65);
+    addWinY(glass1F, YS-0.01, 7.52, 11.34, 1.40, 2.30);
+    addWinY(glass1F, YS-0.01, 5.10, 6.50, 1.10, 2.20);
+    addWinX(glass1F, XE+0.01, -6.85, -5.85, 2.15, 3.15);
+    addWinX(glass1F, XE+0.01, -10.59, -8.77, 0.95, 2.19);
+
+    const signs1F = newPart('1F 看板雨棚', 'sign', 0, '#eab308', { emissive: 'street' });
+    addBox(signs1F, -4.18, -3.78, yH-0.20, yH-0.12, 1.15, 3.05);
+    const awn1F = newPart('本 蓝色雨棚', 'sign', 0, '#2563eb');
+    addBox(awn1F, -4.18, -3.48, yH+0.20, yK-0.20, 2.48, 2.64);
+    const pipe1F = newPart('1F 排水管', 'pipe', 0, '#2e6f56');
+    addPipe(pipe1F, [[XW-0.05, Y0+0.05, 3.15], [XW-0.05, Y0+0.05, 0.0]], 0.042);
+
+    // ===== FLOOR 1: 2F (Z = 3.20 .. 6.00) =====
+    const body2F = newPart('2F 主体', 'body', 1, '#ebe7df');
+    addExtrudePoly(body2F, [[XE,YS],[SET_X,YS],[SET_X,SET2_Y],[X_WIN,SET2_Y],[X_WIN,Y0],[XE,Y0]], 3.20, 6.00);
+    const frameE = newPart('2F 西侧倒 E 框架', 'body', 1, '#e2e8f0');
+    addBox(frameE, X_E_OUT, X_WIN, SET2_Y, Y0, 5.25, 5.94);
+    addBox(frameE, X_E_OUT, X_WIN, 3.244, Y0, 3.20, 5.25);
+    addBox(frameE, X_E_OUT, X_WIN, -3.756, -3.256, 3.20, 5.25);
+    addBox(frameE, X_E_OUT, X_WIN, -9.756, -9.256, 3.20, 5.25);
+    const walk2F = newPart('2F 西外廊 + 西南露台', 'body', 1, '#d8dee9');
+    addExtrudePoly(walk2F, [[XW-1.05,YS],[SET_X,YS],[SET_X,SET2_Y],[XW,SET2_Y],[XW,Y0],[XW-1.05,Y0]], 3.04, 3.20);
+    addBox(walk2F, 7.35, 11.68, YS-0.65, YS, 3.04, 3.18);
+
+    const bal2F = newPart('2F 北红木阳台 + 干洗店腰带', 'wood', 1, '#8a5248');
+    addExtrudePoly(bal2F, [[3.85,Y0],[3.85,Y_BAL2_N],[-3.053,Y_BAL2_N],[X_BAL_W+0.08,Y0],[XW,Y0]], 2.85, 3.20);
+    addExtrudePoly(bal2F, miterRibbonPoly([[3.85,Y0],[3.85,Y_BAL2_N],[-3.053,Y_BAL2_N],[X_BAL_W+0.08,Y0]], 0.14), 3.20, 4.12);
+    addBox(bal2F, 3.85, XE, Y0, Y_CLEAN_BELT, 2.85, 4.12);
+
+    const rail2F = newPart('2F 护栏', 'metal', 1, '#64748b');
+    const r2Pts = [[X_BAL_W+0.12, Y0], [X_BAL_W+0.12, YS+0.08], [SET_X-0.06, YS+0.08], [SET_X-0.06, SET2_Y]];
+    addPipe(rail2F, r2Pts.map(q=>[q[0],q[1],4.28]), 0.024);
+    addPipe(rail2F, r2Pts.map(q=>[q[0],q[1],3.78]), 0.018);
+    // 4 Wall Sconces (emissive street group!)
+    const sconces = newPart('2F 正面 4 壁灯', 'sign', 1, '#fde047', { emissive: 'street' });
+    for (const sx of [1.760, 0.505, -0.750, -2.005]) addBox(sconces, sx-0.13, sx+0.13, Y_BAL2_N-0.02, Y_BAL2_N+0.16, 3.32, 3.58, true);
+
+    const signs2F = newPart('2F 商铺看板 (S02/S08/S09)', 'sign', 1, '#eab308', { emissive: 'street' });
+    addBox(signs2F, 4.25, 11.25, Y_CLEAN_BELT+0.01, Y_CLEAN_BELT+0.28, 2.75, 3.98);
+    addBox(signs2F, X_BAL_W-0.08, X_BAL_W+0.04, yK+0.10, yK+3.10, 2.75, 4.70);
+    addBox(signs2F, X_BAL_W-0.04, X_BAL_W+0.04, yH+0.35, yK-0.35, 2.65, 4.05);
+
+    const glass2F_off = newPart('2F 283大窗与西双帘窗', 'glass', 1, '#6ba4cc', { emissive: 'office' });
+    addWinY(glass2F_off, Y0+0.01, -1.95, 2.15, 4.22, 5.54);
+    addWinY(glass2F_off, Y0+0.01, 3.45, 5.25, 4.25, 5.55);
+    addWinX(glass2F_off, X_WIN-0.01, -2.88, -0.52, 4.22, 5.54);
+    addWinX(glass2F_off, X_WIN-0.01, 0.37, 2.72, 4.22, 5.54);
+
+    const glass2F_oth = newPart('2F 其余门窗', 'glass', 1, '#7ba6c7');
+    addWinY(glass2F_oth, Y0+0.01, 7.15, 10.75, 4.30, 5.58);
+    addWinX(glass2F_oth, X_WIN-0.01, YS+4.65, YS+6.45, 4.22, 5.54);
+    addWinX(glass2F_oth, X_WIN-0.01, YS+7.05, YS+8.85, 4.22, 5.54);
+    addWinX(glass2F_oth, XW-0.01, YS+2.35, YS+3.45, 3.20, 5.35);
+    addWinY(glass2F_oth, SET2_Y-0.01, -1.50, 1.10, 4.30, 5.55);
+    addWinY(glass2F_oth, YS-0.01, 7.52, 11.34, 3.20, 5.48);
+    addWinY(glass2F_oth, YS-0.01, 5.10, 6.50, 4.30, 5.40);
+    addWinX(glass2F_oth, XE+0.01, -1.25, 3.12, 4.30, 5.58);
+    addWinX(glass2F_oth, XE+0.01, -4.22, -2.08, 4.30, 5.58);
+    addWinX(glass2F_oth, XE+0.01, -6.85, -5.85, 5.15, 6.15);
+    addWinX(glass2F_oth, XE+0.01, -10.59, -8.77, 4.30, 5.55);
+
+    const pipe2F = newPart('2F 排水管', 'pipe', 1, '#2e6f56');
+    addPipe(pipe2F, [[X_E_OUT-0.05, Y0+0.05, 5.94], [X_E_OUT-0.05, Y0+0.05, 4.18], [XW-0.05, Y0+0.05, 3.20]], 0.042);
+
+    // ===== FLOOR 2: 3F (Z = 6.00 .. 9.26) =====
+    const body3F = newPart('3F 主体 + 北阁楼', 'body', 2, '#f2eee6');
+    addExtrudePoly(body3F, [[XE,YS],[SET_X,YS],[SET_X,SET3_Y],[XW,SET3_Y],[XW,Y0],[XE,Y0]], 6.00, H_TOP);
+    addBox(body3F, -0.757, XE, Y0, Y0_3F, 6.38, H_TOP);
+    const beam3F = newPart('3F 悬挑梁', 'body', 2, '#cbd5e1');
+    addBox(beam3F, -0.757, XE, Y0, Y0_3F, 5.94, 6.38);
+
+    const bal3F = newPart('3F 全通红木阳台 + 3F 西南露台', 'wood', 2, '#8a5248');
+    const c3x1 = -2.853, c3y2 = 4.344;
+    addExtrudePoly(bal3F, [[-0.62,Y_BAL3_N],[c3x1,Y_BAL3_N],[X_BAL_W,c3y2],[X_BAL_W,SET2_Y],[SET_X,SET2_Y],[SET_X,SET3_Y],[XW,SET3_Y],[XW,Y0],[-0.62,Y0]], 5.94, 6.18);
+    const w3Path = [[-0.62,Y0_3F-0.05],[-0.62,Y_BAL3_N],[c3x1,Y_BAL3_N],[X_BAL_W,c3y2],[X_BAL_W,SET2_Y],[SET_X,SET2_Y],[SET_X,SET3_Y]];
+    addExtrudePoly(bal3F, miterRibbonPoly(w3Path, 0.16), 6.18, 7.20);
+    const walk3F_SE = newPart('3F 仓库南阳台', 'body', 2, '#d8dee9');
+    addBox(walk3F_SE, 7.35, 11.68, YS-0.65, YS, 6.04, 6.18);
+
+    const rail3F = newPart('3F 阳台三道护栏', 'metal', 2, '#64748b');
+    const r3Pts = [[-0.70,Y_BAL3_N-0.08],[c3x1+0.04,Y_BAL3_N-0.08],[X_BAL_W+0.08,c3y2-0.04],[X_BAL_W+0.08,SET2_Y+0.08],[SET_X-0.08,SET2_Y+0.08],[SET_X-0.08,SET3_Y]];
+    addPipe(rail3F, r3Pts.map(q=>[q[0],q[1],7.62]), 0.024);
+    addPipe(rail3F, r3Pts.map(q=>[q[0],q[1],7.45]), 0.018);
+    addPipe(rail3F, r3Pts.map(q=>[q[0],q[1],7.28]), 0.018);
+
+    const poster3F = newPart('3F 南 16:9 剧情海报框', 'sign', 2, '#f97316', { emissive: 'street' });
+    addBox(poster3F, -2.13, 1.13, SET3_Y-0.14, SET3_Y, 7.26, 9.15);
+
+    const glass3F = newPart('3F 门窗玻璃', 'glass', 2, '#7ba6c7');
+    addWinY(glass3F, Y0_3F+0.01, -0.45, 5.85, 7.00, 8.32);
+    addWinY(glass3F, Y0_3F+0.01, 7.10, 10.70, 7.00, 8.32);
+    addWinX(glass3F, XW-0.01, YS+3.60, YS+5.75, 7.05, 8.35);
+    addWinX(glass3F, XW-0.01, YS+6.65, YS+8.80, 7.05, 8.35);
+    addWinX(glass3F, XW-0.01, YS+10.30, YS+11.45, 6.20, 8.35);
+    addWinX(glass3F, XW-0.01, YS+12.25, YS+13.90, 7.05, 8.35);
+    addWinX(glass3F, XW-0.01, YS+14.55, YS+16.20, 7.05, 8.35);
+    addWinY(glass3F, YS-0.01, 7.52, 11.34, 6.20, 8.48);
+    addWinY(glass3F, YS-0.01, 5.10, 6.50, 7.20, 8.30);
+    addWinX(glass3F, XE+0.01, 0.12, 3.12, 7.00, 8.32);
+    addWinX(glass3F, XE+0.01, -11.00, -10.44, 8.05, 8.60);
+
+    const pipe3F = newPart('3F 排水管', 'pipe', 2, '#2e6f56');
+    addPipe(pipe3F, [[-0.82, Y0+0.05, H_TOP], [-0.82, Y0+0.05, 6.20]], 0.036);
+
+    // ===== FLOOR 3: RF Rooftop (Z >= 9.26) =====
+    const roofTile = newPart('北红瓦斜坡帽檐 (+30cm)', 'roof', 3, '#b8685c');
+    addExtrudeYZ(roofTile, [[Y0+0.35, H_TOP+0.36],[Y0_3F+0.68, 8.96],[Y0_3F+0.68, 9.10],[Y0+0.35, H_TOP+0.48]], -0.757, XE+0.18);
+    const rfDeck = newPart('天台 L 形橙色地砖', 'roof', 3, '#e89d58');
+    addExtrudePoly(rfDeck, [[XE-0.90,YS+0.90],[SET_X+0.90,YS+0.90],[SET_X+0.90,SET3_Y+0.90],[XW+0.90,SET3_Y+0.90],[XW+0.90,Y0-0.90],[XE-0.90,Y0-0.90]], H_TOP, H_TOP+0.08);
+    const rfParapet = newPart('天台白女儿墙 & 0551 塔屋', 'body', 3, '#eef2f6');
+    const parLoop = [[XE,YS],[SET_X,YS],[SET_X,SET3_Y],[XW,SET3_Y],[XW,Y0],[XE,Y0]];
+    addExtrudePoly(rfParapet, miterRibbonPoly(parLoop.concat([parLoop[0]]), 0.32), H_TOP, H_TOP+0.52);
+    addBox(rfParapet, 6.48, 11.68, -7.90, -4.68, H_TOP, H_TOP+2.15);
+    const railRF = newPart('天台安全护栏', 'metal', 3, '#64748b');
+    const rfR = [[XE-0.95,YS+0.95],[SET_X+0.95,YS+0.95],[SET_X+0.95,SET3_Y+0.95],[XW+0.95,SET3_Y+0.95],[XW+0.95,Y0-0.95],[8.85,Y0-0.95]];
+    addPipe(railRF, rfR.map(q=>[q[0],q[1],H_TOP+1.15]), 0.028);
+    const chillers = newPart('天台 3 冷机 + 西 2 外机', 'metal', 3, '#64748b');
+    addBox(chillers, 7.10, 10.65, -11.07, -8.27, H_TOP, H_TOP+0.22);
+    for (let i=0;i<3;i++) addBox(chillers, 7.30+i*1.12, 8.22+i*1.12, -10.80, -8.55, H_TOP+0.22, H_TOP+1.85);
+    addBox(chillers, -2.74, -2.16, YS+4.15, YS+5.60, H_TOP, H_TOP+1.15);
+    addBox(chillers, -2.74, -2.16, YS+12.2, YS+13.65, H_TOP, H_TOP+1.15);
+
+    // ===== INTERIOR ROOMS (floor-tagged & roomId-tagged for 2D<->3D Sync!) =====
+    const roomSpecs = [
+      // 1F Shops + Reserved Room + Sealed 1F Store + 0551 Stairwell (keeping 1.7m N-S public arcade completely open!)
+      ['s_pet',   '1F 宠物店',            0, [-2.87, 2.51, 0.80, 3.66, 0.08, 2.95],    '#7dd3fc', null],
+      ['s_clean', '1F 干洗店',            0, [4.21, 11.68, -4.68, 3.66, 0.08, 2.95],   '#f9a8d4', null],
+      ['s_shoe',  '1F 靴屋',              0, [-2.87, 2.51, -3.72, -0.80, 0.08, 2.95],  '#fde68a', null],
+      ['s_book',  '1F 本 书店',           0, [-2.87, 2.51, -9.72, -3.72, 0.08, 2.95],  '#86efac', null],
+      ['r_s1f',   '1F 仓库 (已封板)',     0, [6.48, 11.68, -11.46, -7.90, 0.08, 2.65], '#38bdf8', null],
+      ['s_se1',   '1F 东南预留间 (待定)', 0, [6.48, 11.68, -13.24, -11.46, 0.08, 2.95],'#99f6e4', null],
+      ['r_0551',  '0551 楼梯 1F段',       0, [6.48, 11.68, -7.90, -4.68, 0.08, 3.18],  '#a78bfa', null],
+      ['r_0551',  '0551 楼梯 2F段',       1, [6.48, 11.68, -7.90, -4.68, 3.22, 5.98],  '#a78bfa', null],
+      ['r_0551',  '0551 楼梯 3F段',       2, [6.48, 11.68, -7.90, -4.68, 6.04, 9.18],  '#a78bfa', null],
+      ['r_0010',  '0010 大办公室',        1, [-2.88, 2.62, -3.39, 3.66, 3.22, 5.90],   '#f472b6', 'office'],
+      ['r_0010',  '0010 茶水间',          1, [2.62, 6.35, -0.787, 2.80, 3.22, 5.90],   '#f472b6', 'office'],
+      ['r_0010',  '0010 南走廊',          1, [2.62, 4.75, -13.24, -0.787, 3.22, 5.90], '#f472b6', 'office'],
+      ['r_foyer', '2F 沉降玄关',          1, [4.75, 6.48, -7.90, -3.67, 3.08, 5.90],   '#c084fc', null],
+      ['r_2f_sw', '2F 西南区 (48㎡)',     1, [XW+0.18, 2.60, SET2_Y+0.18, -3.40, 3.22, 5.88], '#fde68a', null],
+      ['r_2f_se', '2F 东南区 (37㎡)',     1, [4.76, 11.68, -13.24, -7.92, 3.22, 5.88], '#a7f3d0', null],
+      ['r_s3f',   '3F 仓库 (已封板)',     2, [7.32, 11.68, -13.24, -8.02, 6.22, 8.86], '#2dd4bf', null],
+      ['r_dance', '3F 练舞室 (7.2×6.3m)', 2, [XW+0.20, XW+7.40, YS+3.05, YS+9.35, 6.22, 8.86], '#34d399', null],
+      ['r_pres',  '3F 社长室 (0130)',     2, [6.48, 11.68, -4.68, Y0_3F-0.18, 6.22, 8.86], '#facc15', null],
+      ['r_3f_st', '3F 附房 (6.1㎡)',      2, [SET_X+0.18, XW+7.40, -13.24, YS+3.05, 6.22, 8.86], '#fef08a', null],
+    ];
+    for (const [rid, nm, fl, b, col, em] of roomSpecs) {
+      const rp = newPart(nm, 'room', fl, col, { clay: col, frost: col, alpha: 1.0, roomId: rid, emissive: em });
+      addBox(rp, b[0], b[1], b[2], b[3], b[4], b[5]);
+    }
+    // Unified L-shaped P2.1 Meeting Room (seamlessly merges main room + SW vestibule with zero internal wall!)
+    const p21Room = newPart('P2.1 会议室 (一体L形)', 'room', 1, '#fb923c', { clay: '#fb923c', frost: '#fb923c', alpha: 1.0, roomId: 'r_p21' });
+    addExtrudePoly(p21Room, [[6.48,-4.68],[11.68,-4.68],[11.68,3.66],[6.48,3.66],[6.48,-0.79],[4.75,-0.79],[4.75,-3.67],[6.48,-3.67]], 3.22, 5.90);
+    const nwRoom3F = newPart('3F 西北大房 (60㎡)', 'room', 2, '#86efac', { clay: '#86efac', frost: '#86efac', alpha: 1.0, roomId: 'r_3f_nw' });
+    addExtrudePoly(nwRoom3F, [[XW+0.18,YS+11.60],[6.46,YS+11.60],[6.46,Y0_3F-0.18],[-0.757,Y0_3F-0.18],[-0.757,Y0-0.18],[XW+0.18,Y0-0.18]], 6.22, 8.86);
+
+    const nb = newPart('南邻楼 S13', 'nb', -1, '#94a3b8', { alpha: 0.50 });
+    addBox(nb, -3.4, 11.8, YS-15.8, YS-3.8, 0.0, 16.5);
+  }
+
+  // ==================== 4. Producer Routes & Architectural Hotspots ====================
+  const ROUTES = {
+    commute: {
+      name: '① 进社上班：1F北暗廊 → 0551楼梯 → 2F玄关 → 0010大办公室',
+      pts: [
+        [3.35, 4.30, 0.90, 0], [3.35, -6.20, 0.90, 0], [5.40, -6.20, 0.90, 0],
+        [7.20, -6.20, 1.10, 0], [10.60, -5.40, 2.20, 0], [10.60, -7.10, 3.20, 1],
+        [7.20, -7.10, 3.90, 1], [5.60, -6.00, 3.90, 1], [3.68, -4.50, 4.10, 1],
+        [3.68, 0.60, 4.10, 1], [0.20, 0.60, 4.10, 1]
+      ]
+    },
+    meeting: {
+      name: '② 2F开会：0010大办公室 → 南走廊 → 西南拐角门厅 → P2.1会议室',
+      pts: [
+        [-0.40, 1.20, 4.10, 1], [3.68, 1.20, 4.10, 1], [3.68, -2.90, 4.10, 1],
+        [5.60, -2.60, 4.10, 1], [8.80, -2.20, 4.10, 1], [9.20, 1.20, 4.10, 1]
+      ]
+    },
+    dance_roof: {
+      name: '③ 排练与上天台：0551 → 3F练舞室 → 西露台门/红木阳台 → 西南露台 → RF天台',
+      pts: [
+        [7.00, -6.30, 7.10, 2], [5.40, -4.20, 7.10, 2], [2.40, -4.20, 7.10, 2],
+        [1.00, -7.00, 7.10, 2], [2.40, -3.00, 7.10, 2], [-3.65, -2.55, 7.10, 2],
+        [-3.65, -11.40, 7.10, 2], [-0.40, -11.40, 7.10, 2],
+        [-3.65, -2.55, 7.10, 2], [5.50, -3.00, 7.10, 2], [7.20, -6.30, 7.20, 2],
+        [10.40, -5.60, 8.60, 2], [6.20, -6.30, 10.10, 3], [0.50, -8.50, 10.10, 3]
+      ]
+    }
+  };
+
+  const HOTSPOTS = [
+    { id: 1, pos: [0.1, 3.9, 4.9], fl: 1, title: '① 0010 大办公室 & 283 窗', body: '完全锁定官方只读 3D 室内坐标，北面 2 8 3 窗贴精确水平镜像对外，西墙双宽廊窗严格对齐室内两幅官方窗帘。', cam: { yaw: 1.92, pitch: 0.08, dist: 19, t: [0.5, 2.2, 4.6] } },
+    { id: 2, pos: [-0.8, -11.5, 6.6], fl: 2, title: '② 西南三级阶梯退台 + 双露台', body: '对标官方 BgModel_0384：1F 敞开避雨廊 + 2F 退 1.13m 露台 + 3F 退 2.83m 露台，3F 红木阳台全长贯通直连西南露台。', cam: { yaw: -2.42, pitch: 0.34, dist: 24, t: [-0.4, -10.5, 5.2] } },
+    { id: 3, pos: [-3.1, -7.2, 7.7], fl: 2, title: '③ 3F 练舞室北移保原尺寸', body: '7.20 × 6.30m 完整保留、整面南镜墙零缺角；西墙重排对称等大双 4 格窗 (2.15m×2) 与居中主梁柱。', cam: { yaw: -2.85, pitch: 0.22, dist: 23, t: [0.6, -7.2, 7.4] } },
+    { id: 4, pos: [9.0, -6.2, 4.6], fl: 1, title: '④ 0551 双跑楼梯贯通三层', body: '贴齐东墙零空腔，1F 仓库北顶斜板紧贴楼梯底，2F 西接沉降玄关，顶楼出屋面塔屋在街面人眼视高 100% 隐藏。', cam: { yaw: -0.68, pitch: 0.32, dist: 27, t: [8.4, -6.4, 4.8] } },
+    { id: 5, pos: [4.2, -5.0, 10.2], fl: 3, title: '⑤ L 形橙砖天台 & 3 台立式冷机', body: '100% 对标游戏实拍：L 形橙色防滑地砖、白色女儿墙、斜撑护栏、西 2 外机与塔屋南侧 3 台立式冷机全部落位。', cam: { yaw: -2.18, pitch: 0.48, dist: 20, t: [4.0, -6.0, 9.8] } },
+    { id: 6, pos: [9.2, -10.6, 7.6], fl: 2, title: '⑥ 1F/3F 仓库 & P2.1 会议室零穿模', body: '全部 5 个已封板真实室内 (415,025 三角面) 与 v42 外壳经 Dual BVH 实测严格 0 碰撞。', cam: { yaw: -0.78, pitch: 0.36, dist: 28, t: [8.2, -9.2, 5.0] } }
+  ];
+
+  // ==================== 5. WebGL Renderer (with Explode + 3-Axis Clip + 4-TOD Lighting!) ====================
+  const canvas = document.getElementById('gl');
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true });
+  if (!gl) { document.getElementById('err').style.display = 'flex'; document.getElementById('err').textContent = 'WebGL 未启用'; return; }
+
+  function compileSh(t, s) { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); return sh; }
+  function createProg(vs, fs) { const p = gl.createProgram(); gl.attachShader(p, compileSh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, compileSh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); return p; }
+
+  const progMesh = createProg(`
+    attribute vec3 aPos; attribute vec3 aNorm;
+    uniform mat4 uMVP; uniform float uZOff;
+    varying vec3 vN; varying vec3 vOrigW;
+    void main() {
+      vN = aNorm; vOrigW = aPos;
+      gl_Position = uMVP * vec4(aPos.x, aPos.y, aPos.z + uZOff, 1.0);
+    }
+  `, `
+    precision mediump float;
+    varying vec3 vN; varying vec3 vOrigW;
+    uniform vec3 uColor; uniform float uAlpha; uniform float uSoft;
+    uniform vec3 uSunDir; uniform vec3 uSunCol; uniform vec3 uAmbLo; uniform vec3 uAmbHi;
+    uniform float uEmit; uniform float uHighlight;
+    uniform vec3 uClipMax; uniform float uUseClip;
+    void main() {
+      if (uUseClip > 0.5 && (vOrigW.x > uClipMax.x || vOrigW.y > uClipMax.y || vOrigW.z > uClipMax.z)) discard;
+      vec3 n = normalize(vN);
+      float ndl = max(dot(n, normalize(uSunDir)), 0.0);
+      float rim = pow(1.0 - abs(n.z), 1.4) * 0.14;
+      float sky = 0.5 + 0.5 * n.z;
+      vec3 amb = mix(uAmbLo, uAmbHi, sky);
+      vec3 lit = uColor * mix(amb * 0.78 + uSunCol * ndl * 0.48, amb * 0.90 + uSunCol * ndl * 0.25 + vec3(rim), uSoft);
+      if (uEmit > 0.01) lit = mix(lit, vec3(1.0, 0.90, 0.62), uEmit);
+      if (uHighlight > 0.5) lit = mix(lit, vec3(1.0, 1.0, 0.88), 0.28);
+      gl_FragColor = vec4(lit, uAlpha);
+    }
+  `);
+
+  const progLine = createProg(`
+    attribute vec3 aPos; uniform mat4 uMVP; uniform float uZOff;
+    varying vec3 vOrigW;
+    void main() { vOrigW = aPos; gl_Position = uMVP * vec4(aPos.x, aPos.y, aPos.z + uZOff, 1.0); }
+  `, `
+    precision mediump float; varying vec3 vOrigW;
+    uniform vec4 uColor; uniform vec3 uClipMax; uniform float uUseClip;
+    void main() {
+      if (uUseClip > 0.5 && (vOrigW.x > uClipMax.x || vOrigW.y > uClipMax.y || vOrigW.z > uClipMax.z)) discard;
+      gl_FragColor = uColor;
+    }
+  `);
+
+  function uploadParts() {
+    for (const p of PARTS) {
+      const pos = new Float32Array(p.tris.length * 9), nrm = new Float32Array(p.tris.length * 9);
+      let k = 0;
+      for (const [a,b,c,n] of p.tris) for (const v of [a,b,c]) { pos[k]=v[0]; pos[k+1]=v[1]; pos[k+2]=v[2]; nrm[k]=n[0]; nrm[k+1]=n[1]; nrm[k+2]=n[2]; k+=3; }
+      p.posBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, p.posBuf); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.STATIC_DRAW);
+      p.nrmBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, p.nrmBuf); gl.bufferData(gl.ARRAY_BUFFER, nrm, gl.STATIC_DRAW);
+      p.triCount = p.tris.length * 3;
+      const lpos = new Float32Array(p.edges.length * 6); let lk = 0;
+      for (const [a,b] of p.edges) { lpos[lk++]=a[0]; lpos[lk++]=a[1]; lpos[lk++]=a[2]; lpos[lk++]=b[0]; lpos[lk++]=b[1]; lpos[lk++]=b[2]; }
+      p.edgeBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, p.edgeBuf); gl.bufferData(gl.ARRAY_BUFFER, lpos, gl.STATIC_DRAW);
+      p.edgeCount = p.edges.length * 2;
+    }
+  }
+
+  // Ground + Dynamic Route Buffer
+  const gndPosBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, gndPosBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-32,-38,-0.02, 40,-38,-0.02, 40,30,-0.02, -32,-38,-0.02, 40,30,-0.02, -32,30,-0.02]), gl.STATIC_DRAW);
+  const gndNrmBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, gndNrmBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0,0,1, 0,0,1, 0,0,1, 0,0,1, 0,0,1, 0,0,1]), gl.STATIC_DRAW);
+  const routeLineBuf = gl.createBuffer();
+  const beaconPosBuf = gl.createBuffer(), beaconNrmBuf = gl.createBuffer();
+  // Unit octahedron for glowing route beacon
+  {
+    const oV = [[0,0,1],[1,0,0],[0,1,0],[-1,0,0],[0,-1,0],[0,0,-1]];
+    const oF = [[0,1,2],[0,2,3],[0,3,4],[0,4,1],[5,2,1],[5,3,2],[5,4,3],[5,1,4]];
+    const bp = [], bn = [];
+    for (const [i,j,k] of oF) {
+      const a=oV[i], b=oV[j], c=oV[k], n=vNorm(vCross(vSub(b,a), vSub(c,a)));
+      for (const v of [a,b,c]) { bp.push(v[0],v[1],v[2]); bn.push(n[0],n[1],n[2]); }
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, beaconPosBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(bp), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, beaconNrmBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(bn), gl.STATIC_DRAW);
+  }
+
+  const m4Mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o;};
+  const m4Persp=(fov,asp,n,f)=>{const k=1/Math.tan(fov/2),nf=1/(n-f);return new Float32Array([k/asp,0,0,0, 0,k,0,0, 0,0,(f+n)*nf,-1, 0,0,2*f*n*nf,0]);};
+  const m4Look=(e,t,u)=>{const z=vNorm(vSub(e,t)),x=vNorm(vCross(u,z)),y=vCross(z,x);return new Float32Array([x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0, -(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]), -(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]), -(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]), 1]);};
+  function proj3D(pt, mvp, cw, ch) {
+    const x=pt[0], y=pt[1], z=pt[2];
+    const cx = mvp[0]*x + mvp[4]*y + mvp[8]*z + mvp[12];
+    const cy = mvp[1]*x + mvp[5]*y + mvp[9]*z + mvp[13];
+    const cw4 = mvp[3]*x + mvp[7]*y + mvp[11]*z + mvp[15];
+    if (cw4 <= 0.1) return null;
+    return [(cx/cw4*0.5 + 0.5)*cw, (0.5 - cy/cw4*0.5)*ch];
+  }
+
+  const TODS = {
+    day:       { bg:[0.85,0.88,0.92], gnd:[0.90,0.92,0.95], sun:[0.42,0.68,0.72], sunCol:[1.00,0.98,0.94], ambLo:[0.62,0.66,0.72], ambHi:[0.90,0.93,0.97], eOff:0.0, eStr:0.0 },
+    dusk:      { bg:[0.84,0.64,0.56], gnd:[0.72,0.60,0.56], sun:[-0.85,0.28,0.34], sunCol:[1.00,0.74,0.48], ambLo:[0.48,0.36,0.44], ambHi:[0.88,0.66,0.58], eOff:0.35, eStr:0.45 },
+    night_on:  { bg:[0.10,0.14,0.23], gnd:[0.13,0.16,0.22], sun:[-0.35,0.50,0.80], sunCol:[0.38,0.48,0.72], ambLo:[0.16,0.20,0.30], ambHi:[0.28,0.34,0.48], eOff:0.86, eStr:0.85 },
+    night_off: { bg:[0.07,0.10,0.18], gnd:[0.10,0.12,0.18], sun:[-0.35,0.50,0.80], sunCol:[0.30,0.38,0.58], ambLo:[0.13,0.16,0.24], ambHi:[0.22,0.27,0.39], eOff:0.0,  eStr:0.78 }
+  };
+
+  const STATE = {
+    mode: 'frost', floor: 'all', tod: 'day', wire: true, sign: true, pipe: true, nb: false,
+    spin: false, explode: 0.0, targetExplode: 0.0, planOpen: true, planFloor: 1,
+    planTheme: 'editorial',
+    activeRoom: null, route: 'off', routeT: 0, pins: false, tour: false, tourT: 0,
+    cleanState: 0, // 0=full, 1=pip, 2=pure
+    clip: [100, 100, 100]
+  };
+  const CAM = { yaw: 2.38, pitch: 0.36, dist: 34, fov: 38*Math.PI/180, t: [4.4, -4.8, 4.4] };
+  let FLY = null;
+  function flyTo(dst) { FLY = { yaw: dst.yaw, pitch: dst.pitch, dist: dst.dist, fov: (dst.fov || 38*Math.PI/180), t: dst.t.slice() }; }
+
+  const VIEWS = {
+    nw:         { yaw: 2.38, pitch: 0.36, dist: 34, t: [4.4, -4.8, 4.4] },
+    sw:         { yaw: -2.42, pitch: 0.38, dist: 32, t: [3.2, -5.8, 4.4] },
+    se:         { yaw: -0.78, pitch: 0.36, dist: 34, t: [4.4, -4.8, 4.4] },
+    west:       { yaw: Math.PI, pitch: 0.10, dist: 32, t: [XW, -4.8, 4.6] },
+    south:      { yaw: -Math.PI/2, pitch: 0.12, dist: 30, t: [4.4, YS, 4.6] },
+    top:        { yaw: Math.PI/2, pitch: 1.52, dist: 42, t: [4.4, -4.8, 0] },
+    eye_street: { yaw: 2.02, pitch: -0.10, dist: 16.5, fov: 44*Math.PI/180, t: [1.5, 2.2, 4.2] },
+    eye_2f:     { yaw: -2.35, pitch: 0.06, dist: 9.5,  fov: 48*Math.PI/180, t: [0.2, -11.5, 4.8] },
+    eye_3f:     { yaw: 2.85,  pitch: 0.04, dist: 8.5,  fov: 50*Math.PI/180, t: [-3.5, -3.5, 7.6] },
+    eye_roof:   { yaw: 1.32,  pitch: 0.08, dist: 11.0, fov: 50*Math.PI/180, t: [1.8, -10.8, 10.6] }
+  };
+  function camEye() { const cp=Math.cos(CAM.pitch); return [CAM.t[0]+CAM.dist*cp*Math.cos(CAM.yaw), CAM.t[1]+CAM.dist*cp*Math.sin(CAM.yaw), CAM.t[2]+CAM.dist*Math.sin(CAM.pitch)]; }
+
+  // ==================== 6. Synchronized Vector 2D SVG Floorplan ====================
+
+  // ==================== Architectural Stylized SVG Floorplan Engine (v42) ====================
+  const FP_THEMES = {
+    anime: {
+      id: 'anime', name: '设定集', fullName: '风格 A · 日系设定集 / 动漫手账风',
+      paperBg: '#faf6ee', cardBg: '#f6efe2', gridMinor: 'rgba(139,115,85,0.10)', gridMajor: 'rgba(139,115,85,0.19)',
+      shadowCol: 'rgba(68,52,38,0.12)', bodyFill: '#fffdf9',
+      wallExt: '#3b312b', wallInt: '#5c4d43', winBg: '#fffdf9', winGlass: '#5b9ec4',
+      doorStroke: '#8c6244', doorArc: 'rgba(140,98,68,0.48)',
+      balFill: '#d8a58e', balStroke: '#7d4d3e', balWood: 'rgba(125,77,62,0.28)',
+      terraceFill: '#efe3cf', terraceStroke: '#8d7964',
+      eaveFill: '#d88473', eaveLine: 'rgba(122,49,38,0.35)',
+      furnStroke: 'rgba(71,56,46,0.42)', furnFill: 'rgba(255,252,245,0.58)',
+      stairStroke: '#5b4b7a', stairArrow: '#6d28d9',
+      mirrorCol: '#0284c7', textMain: '#2b231e', textSub: '#6b5c50',
+      dimCol: '#786758', northCol: '#c2410c', accentCol: '#d9534f',
+      camCol: '#2563eb', camCone: 'rgba(37,99,235,0.16)', routeCol: '#ea580c',
+      badgeBg: 'rgba(194,65,12,0.14)', badgeTxt: '#9a3412',
+      dockBg: 'rgba(250,246,238,0.96)', dockBorder: 'rgba(120,103,88,0.22)', dockTabBg: '#f2eadb',
+      rooms: {
+        s_pet:'#d6ecfa', s_clean:'#f9dbe7', s_book:'#d8f1dc', s_shoe:'#fcf0c2', s_sw:'#f3e6cf', s_wc1:'#d4f2ed',
+        r_0551:'#e4dcf9', r_s1f:'#cce8fa',
+        r_0010:'#f9d5e5', r_0010_p:'#f6c7dc', r_0010_c:'#f1d9f7', r_p21:'#fde1c4', r_p21_v:'#fde9d4',
+        r_foyer:'#e9dbfa', r_2f_sw:'#fbf0c4', r_2f_se:'#d6f3e4', t_2f_sw:'#efe1ca',
+        r_3f_nw:'#d8f3de', r_pres:'#fcedb5', r_dance:'#cef2e1', r_s3f:'#cbeee7', r_3f_st:'#faf0c8', t_3f_sw:'#efe1ca',
+        rf_deck:'#f6c99b', rf_ac:'#d8dfe6', rf_eave:'#e49584'
+      }
+    },
+    blueprint: {
+      id: 'blueprint', name: '蓝图', fullName: '风格 B · 建筑蓝图 / 夜间 HUD 科技风',
+      paperBg: '#0b192c', cardBg: '#081322', gridMinor: 'rgba(56,189,248,0.09)', gridMajor: 'rgba(56,189,248,0.20)',
+      shadowCol: 'rgba(2,6,14,0.55)', bodyFill: '#10243e',
+      wallExt: '#e0f2fe', wallInt: '#7dd3fc', winBg: '#0b192c', winGlass: '#38bdf8',
+      doorStroke: '#7dd3fc', doorArc: 'rgba(125,211,252,0.45)',
+      balFill: 'rgba(244,114,182,0.16)', balStroke: '#93c5fd', balWood: 'rgba(147,197,253,0.22)',
+      terraceFill: 'rgba(56,189,248,0.12)', terraceStroke: '#7dd3fc',
+      eaveFill: 'rgba(251,113,133,0.24)', eaveLine: 'rgba(253,164,175,0.42)',
+      furnStroke: 'rgba(186,230,253,0.48)', furnFill: 'rgba(14,116,144,0.22)',
+      stairStroke: '#c4b5fd', stairArrow: '#a78bfa',
+      mirrorCol: '#38bdf8', textMain: '#f0f9ff', textSub: '#93c5fd',
+      dimCol: '#60a5fa', northCol: '#38bdf8', accentCol: '#38bdf8',
+      camCol: '#38bdf8', camCone: 'rgba(56,189,248,0.24)', routeCol: '#fb923c',
+      badgeBg: 'rgba(56,189,248,0.22)', badgeTxt: '#bae6fd',
+      dockBg: 'rgba(11,25,44,0.95)', dockBorder: 'rgba(56,189,248,0.28)', dockTabBg: '#0f223b',
+      rooms: {
+        s_pet:'rgba(56,189,248,0.18)', s_clean:'rgba(244,114,182,0.18)', s_book:'rgba(52,211,153,0.18)',
+        s_shoe:'rgba(250,204,21,0.16)', s_sw:'rgba(148,163,184,0.16)', s_wc1:'rgba(45,212,191,0.18)',
+        r_0551:'rgba(167,139,250,0.28)', r_s1f:'rgba(56,189,248,0.28)',
+        r_0010:'rgba(244,114,182,0.28)', r_0010_p:'rgba(236,72,153,0.24)', r_0010_c:'rgba(217,70,239,0.22)',
+        r_p21:'rgba(251,146,60,0.28)', r_p21_v:'rgba(251,146,60,0.20)',
+        r_foyer:'rgba(192,132,252,0.22)', r_2f_sw:'rgba(250,204,21,0.14)', r_2f_se:'rgba(52,211,153,0.15)', t_2f_sw:'rgba(56,189,248,0.14)',
+        r_3f_nw:'rgba(74,222,128,0.15)', r_pres:'rgba(250,204,21,0.18)', r_dance:'rgba(52,211,153,0.24)',
+        r_s3f:'rgba(45,212,191,0.28)', r_3f_st:'rgba(148,163,184,0.16)', t_3f_sw:'rgba(56,189,248,0.14)',
+        rf_deck:'rgba(251,146,60,0.22)', rf_ac:'rgba(148,163,184,0.28)', rf_eave:'rgba(248,113,113,0.25)'
+      }
+    },
+    editorial: {
+      id: 'editorial', name: '期刊', fullName: '风格 C · 建筑杂志极简风（官方实景分级）',
+      paperBg: '#ffffff', cardBg: '#f8fafc', gridMinor: 'rgba(15,23,42,0.04)', gridMajor: 'rgba(15,23,42,0.09)',
+      shadowCol: 'rgba(15,23,42,0.08)', bodyFill: '#ffffff',
+      wallExt: '#18181b', wallInt: '#52525b', winBg: '#ffffff', winGlass: '#0f172a',
+      doorStroke: '#52525b', doorArc: 'rgba(82,82,91,0.40)',
+      balFill: '#e4e4e7', balStroke: '#3f3f46', balWood: 'rgba(63,63,70,0.20)',
+      terraceFill: '#f4f4f5', terraceStroke: '#71717a',
+      eaveFill: '#e4d8d5', eaveLine: 'rgba(82,82,91,0.26)',
+      furnStroke: 'rgba(39,39,42,0.36)', furnFill: 'rgba(255,255,255,0.65)',
+      stairStroke: '#3f3f46', stairArrow: '#18181b',
+      mirrorCol: '#18181b', textMain: '#18181b', textSub: '#71717a',
+      dimCol: '#52525b', northCol: '#dc2626', accentCol: '#dc2626',
+      camCol: '#2563eb', camCone: 'rgba(37,99,235,0.15)', routeCol: '#ea580c',
+      badgeBg: 'rgba(24,24,27,0.09)', badgeTxt: '#27272a',
+      dockBg: 'rgba(255,255,255,0.96)', dockBorder: 'rgba(24,24,27,0.14)', dockTabBg: '#f4f4f5',
+      rooms: {
+        // Restrained editorial hierarchy: ONLY 5 sealed official 3D rooms get muted Morandi color washes!
+        s_pet:'#f4f4f5', s_clean:'#f4f4f5', s_book:'#f4f4f5', s_shoe:'#f4f4f5', s_sw:'#fafafa', s_wc1:'#f4f4f5',
+        r_0551:'#e2dcf0', r_s1f:'#d6e6f0',
+        r_0010:'#f0d4df', r_0010_p:'#ebd0db', r_0010_c:'#f4dfea', r_p21:'#f2dac6', r_p21_v:'#f6e4d5',
+        r_foyer:'#f1eff7', r_2f_sw:'#f4f4f5', r_2f_se:'#f4f4f5', t_2f_sw:'#fafafa',
+        r_3f_nw:'#f4f4f5', r_pres:'#f7f5ee', r_dance:'#e4efe9', r_s3f:'#d2e8e4', r_3f_st:'#f4f4f5', t_3f_sw:'#fafafa',
+        rf_deck:'#f2e2d2', rf_ac:'#e4e4e7', rf_eave:'#e5dbd8'
+      }
+    }
+  };
+
+  // Rooms per floor with exact v42 geometry + sealed flag + sub-labels + camera targets
+  const FP_ROOMS = {
+    0: [
+      { id:'s_pet',   ck:'s_pet',   nm:'宠物店',     sub:'1F 西北',   poly:[[-2.87,0.8],[2.51,0.8],[2.51,3.66],[-2.87,3.66]], cam:{yaw:2.0,pitch:0.25,dist:24,t:[0,2.2,1.6]} },
+      { id:'s_clean', ck:'s_clean', nm:'干洗店',     sub:'1F 东北',   poly:[[4.21,-4.68],[11.68,-4.68],[11.68,3.66],[4.21,3.66]], cam:{yaw:1.3,pitch:0.28,dist:26,t:[8,0.5,1.6]} },
+      { id:'s_shoe',  ck:'s_shoe',  nm:'靴屋',       sub:'1F 西中',   poly:[[-2.87,-3.72],[2.51,-3.72],[2.51,-0.80],[-2.87,-0.80]], cam:{yaw:2.7,pitch:0.25,dist:22,t:[-0.5,-2.2,1.6]} },
+      { id:'s_book',  ck:'s_book',  nm:'本 书店',    sub:'1F 西南',   poly:[[-2.87,-9.72],[2.51,-9.72],[2.51,-3.72],[-2.87,-3.72]], cam:{yaw:2.8,pitch:0.25,dist:24,t:[-0.2,-6.5,1.6]} },
+      { id:'s_sw',    ck:'s_sw',    nm:'1F 避雨门廊', sub:'敞开入口',  poly:[[-3.05,-13.42],[2.05,-13.42],[2.05,-10.59],[-3.05,-10.59]], cam:{yaw:-2.4,pitch:0.26,dist:20,t:[-0.5,-12.0,1.6]} },
+      { id:'r_0551',  ck:'r_0551',  nm:'0551 楼梯',  sub:'官方3D', sealed:true, poly:[[6.48,-7.90],[11.68,-7.90],[11.68,-4.68],[6.48,-4.68]], cam:{yaw:-0.7,pitch:0.35,dist:25,t:[9,-6.3,2.0]} },
+      { id:'r_s1f',   ck:'r_s1f',   nm:'1F 仓库',      sub:'官方封板', sealed:true, poly:[[6.48,-11.46],[11.68,-11.46],[11.68,-7.90],[6.48,-7.90]], cam:{yaw:-0.75,pitch:0.32,dist:24,t:[9,-9.6,1.6]} },
+      { id:'s_se1',   ck:'s_wc1',   nm:'1F 东南预留间', sub:'待定', poly:[[6.48,-13.24],[11.68,-13.24],[11.68,-11.46],[6.48,-11.46]], cam:{yaw:-0.9,pitch:0.30,dist:22,t:[9.0,-12.3,1.6]} }
+    ],
+    1: [
+      { id:'r_0010',  ck:'r_0010',   nm:'0010 大办公室', sub:'官方3D · 283窗', sealed:true, poly:[[-2.88,-3.39],[2.62,-3.39],[2.62,3.66],[-2.88,3.66]], cam:{yaw:2.2,pitch:0.32,dist:24,t:[0,0.2,4.5]} },
+      { id:'r_0010',  ck:'r_0010_p', nm:'茶水间',        sub:'官方3D', sealed:true, poly:[[2.62,-0.79],[6.35,-0.79],[6.35,2.80],[2.62,2.80]], cam:{yaw:1.6,pitch:0.35,dist:22,t:[4.4,1.0,4.5]} },
+      { id:'r_0010',  ck:'r_0010_c', nm:'0010 南走廊',   sub:'', rot:true, sealed:true, poly:[[2.62,-13.24],[4.75,-13.24],[4.75,-0.79],[2.62,-0.79]], cam:{yaw:-1.6,pitch:0.42,dist:26,t:[3.7,-7.0,4.5]} },
+      { id:'r_p21',   ck:'r_p21',    nm:'P2.1 会议室',   sub:'官方封板3D', sealed:true, poly:[[6.48,-4.68],[11.68,-4.68],[11.68,3.66],[6.48,3.66],[6.48,-0.79],[4.75,-0.79],[4.75,-3.67],[6.48,-3.67]], cx:9.08, cy:-0.51, cam:{yaw:0.85,pitch:0.34,dist:25,t:[9.0,-0.5,4.5]} },
+      { id:'r_foyer', ck:'r_foyer',  nm:'沉降玄关',      sub:'', rot:true, poly:[[4.75,-7.90],[6.48,-7.90],[6.48,-3.67],[4.75,-3.67]], cam:{yaw:-0.9,pitch:0.40,dist:22,t:[5.6,-5.8,4.5]} },
+      { id:'r_0551',  ck:'r_0551',   nm:'0551 楼梯',     sub:'官方3D', sealed:true, poly:[[6.48,-7.90],[11.68,-7.90],[11.68,-4.68],[6.48,-4.68]], cam:{yaw:-0.7,pitch:0.35,dist:24,t:[9.0,-6.3,4.5]} },
+      { id:'r_2f_sw', ck:'r_2f_sw',  nm:'2F 西南区',     sub:'48 ㎡', poly:[[-2.87,-12.11],[2.60,-12.11],[2.60,-3.40],[-2.87,-3.40]], cam:{yaw:-2.5,pitch:0.34,dist:25,t:[-0.2,-7.8,4.5]} },
+      { id:'r_2f_se', ck:'r_2f_se',  nm:'2F 东南区',     sub:'37 ㎡', poly:[[4.76,-13.24],[11.68,-13.24],[11.68,-7.92],[4.76,-7.92]], cam:{yaw:-0.8,pitch:0.34,dist:24,t:[8.2,-10.5,4.5]} },
+      { id:'t_2f_sw', ck:'t_2f_sw',  nm:'2F 西南露台',   sub:'', small:true, poly:[[-3.05,-13.42],[2.05,-13.42],[2.05,-12.29],[-3.05,-12.29]], cam:{yaw:-2.35,pitch:0.28,dist:18,t:[-0.5,-12.8,4.0]} }
+    ],
+    2: [
+      { id:'r_3f_nw', ck:'r_3f_nw',  nm:'3F 西北大房',   sub:'60 ㎡', poly:[[-2.87,-1.82],[6.46,-1.82],[6.46,4.56],[-0.76,4.56],[-0.76,3.66],[-2.87,3.66]], cam:{yaw:2.2,pitch:0.36,dist:25,t:[2.0,1.2,7.5]} },
+      { id:'r_pres',  ck:'r_pres',   nm:'3F 社长室',     sub:'0130', poly:[[6.48,-4.68],[11.68,-4.68],[11.68,4.56],[6.48,4.56]], cam:{yaw:0.85,pitch:0.35,dist:25,t:[9.0,0.0,7.5]} },
+      { id:'r_dance', ck:'r_dance',  nm:'3F 练舞室',     sub:'7.2×6.3m · 南镜墙', poly:[[-2.85,-10.37],[4.35,-10.37],[4.35,-4.07],[-2.85,-4.07]], cam:{yaw:-2.6,pitch:0.34,dist:24,t:[0.8,-7.2,7.5]} },
+      { id:'r_0551',  ck:'r_0551',   nm:'0551 楼梯',     sub:'官方3D', sealed:true, poly:[[6.48,-7.90],[11.68,-7.90],[11.68,-4.68],[6.48,-4.68]], cam:{yaw:-0.7,pitch:0.36,dist:24,t:[9.0,-6.3,7.5]} },
+      { id:'r_s3f',   ck:'r_s3f',    nm:'3F 仓库',       sub:'官方封板', sealed:true, poly:[[7.32,-13.24],[11.68,-13.24],[11.68,-8.02],[7.32,-8.02]], cam:{yaw:-0.75,pitch:0.34,dist:24,t:[9.5,-10.6,7.5]} },
+      { id:'r_3f_st', ck:'r_3f_st',  nm:'3F 附房',       sub:'', rot:true, poly:[[2.23,-13.24],[4.35,-13.24],[4.35,-10.37],[2.23,-10.37]], cam:{yaw:-1.4,pitch:0.36,dist:20,t:[3.3,-11.8,7.5]} },
+      { id:'t_3f_sw', ck:'t_3f_sw',  nm:'3F 西南露台',   sub:'', small:true, poly:[[-3.05,-12.29],[2.05,-12.29],[2.05,-10.59],[-3.05,-10.59]], cam:{yaw:-2.4,pitch:0.34,dist:19,t:[-0.5,-11.4,7.2]} }
+    ],
+    3: [
+      { id:'rf_deck', ck:'rf_deck',  nm:'L 形橙砖天台',  sub:'100% 对标游戏实拍', poly:[[-2.15,-9.69],[2.95,-9.69],[2.95,-12.52],[10.96,-12.52],[10.96,2.94],[-2.15,2.94]], cx:2.4, cy:-2.8, cam:{yaw:-2.15,pitch:0.52,dist:22,t:[4.0,-5.0,10.0]} },
+      { id:'r_0551',  ck:'r_0551',   nm:'0551 塔屋',     sub:'楼梯出屋面', sealed:true, poly:[[6.48,-7.90],[11.68,-7.90],[11.68,-4.68],[6.48,-4.68]], cam:{yaw:-0.8,pitch:0.45,dist:20,t:[9.0,-6.3,10.5]} },
+      { id:'rf_ac',   ck:'rf_ac',    nm:'3 台立式冷机',  sub:'', small:true, poly:[[7.10,-11.07],[10.65,-11.07],[10.65,-8.27],[7.10,-8.27]], cy:-11.65, cam:{yaw:-1.2,pitch:0.45,dist:18,t:[8.8,-9.6,10.2]} },
+      { id:'rf_eave', ck:'rf_eave',  nm:'北红瓦斜帽檐',  sub:'', small:true, poly:[[-0.76,3.96],[11.98,3.96],[11.98,5.32],[-0.76,5.32]], cam:{yaw:1.5,pitch:0.35,dist:24,t:[5.5,4.6,9.8]} }
+    ]
+  };
+
+  // Exact v42 exterior windows: [axis('h'|'v'), fixedCoord, spanA, spanB, highlight?]
+  const FP_WINDOWS = {
+    0: [
+      ['h', 3.844, -2.52, 2.50], ['h', 3.844, 4.46, 11.04],
+      ['v', -3.053, -0.42, 0.70], ['v', -3.053, 0.88, 2.00], ['v', -3.053, 2.18, 3.30],
+      ['h', -13.420, 5.10, 6.50], ['h', -13.420, 7.52, 11.34],
+      ['v', 11.860, -10.59, -8.77], ['v', 11.860, -6.85, -5.85]
+    ],
+    1: [
+      ['h', 3.844, -1.95, 2.15, true], ['h', 3.844, 3.45, 5.25], ['h', 3.844, 7.15, 10.75],
+      ['v', -3.053, 0.37, 2.72, true], ['v', -3.053, -2.88, -0.52, true],
+      ['v', -3.053, -6.37, -4.57], ['v', -3.053, -8.77, -6.97],
+      ['h', -12.290, -1.50, 1.10], ['h', -13.420, 5.10, 6.50], ['h', -13.420, 7.52, 11.34],
+      ['v', 11.860, -1.25, 3.12], ['v', 11.860, -4.22, -2.08], ['v', 11.860, -6.85, -5.85], ['v', 11.860, -10.59, -8.77]
+    ],
+    2: [
+      ['h', 4.744, -0.45, 5.85], ['h', 4.744, 7.10, 10.70],
+      ['v', -3.053, 1.13, 2.78], ['v', -3.053, -1.17, 0.48],
+      ['v', -3.053, -6.77, -4.62, true], ['v', -3.053, -9.82, -7.67, true],
+      ['h', -13.420, 5.10, 6.50], ['h', -13.420, 7.52, 11.34],
+      ['v', 11.860, 0.12, 3.12], ['v', 11.860, -11.00, -10.44]
+    ],
+    3: []
+  };
+
+  // Architectural door swings: [hx, hy, radius, startDeg, endDeg] (world coords, +X east, +Y north)
+  const FP_DOORS = {
+    0: [
+      [2.05, -12.60, 1.15, 0, 90],      // 1F SW main red entrance door
+      [2.85, 3.84, 0.90, -90, 0],       // 1F north dark arcade entry
+      [6.48, -6.80, 0.95, 90, 180],     // 0551 1F stairwell door
+      [6.48, -9.20, 0.90, -90, 0],      // 1F store door
+      [6.48, -12.75, 0.84, 0, 90]       // 1F SE reserved room door (opens from corridor, clear of sealed store!)
+    ],
+    1: [
+      [2.62, 1.10, 0.92, 90, 180],      // 0010 office <-> pantry
+      [2.62, -2.10, 0.90, -90, 0],      // 0010 office <-> south corridor
+      [4.75, -5.60, 0.92, 0, 90],       // corridor <-> sunken foyer
+      [6.48, -6.80, 0.95, 90, 180],     // foyer <-> 0551 stairwell
+      [4.75, -2.75, 0.92, 0, 90],       // 0010 south corridor -> P2.1 L-shaped vestibule
+      [-3.05, -10.95, 0.95, 0, 90]      // 2F SW terrace door
+    ],
+    2: [
+      [-3.05, -3.05, 1.00, 0, 90],      // 3F west mahogany balcony door
+      [4.35, -4.85, 0.92, 90, 180],     // 3F dance studio door
+      [6.48, -6.80, 0.95, 90, 180],     // 0551 3F landing door
+      [6.48, -1.80, 0.92, 0, 90],       // 3F president room door
+      [7.32, -9.20, 0.88, 0, 90]        // 3F store door
+    ],
+    3: [
+      [6.48, -6.80, 0.95, 90, 180]      // RF penthouse exit door
+    ]
+  };
+
+  const FP_FL_NAMES = ['1F 商铺与入口', '2F 283 主办公层', '3F 练舞室与社长室', 'RF 屋顶 L 形天台'];
+  const FP_FL_TAGS  = ['1F · GROUND FLOOR', '2F · 283 PRODUCTION', '3F · DANCE & PRESIDENT', 'RF · ROOFTOP DECK'];
+
+  // World -> SVG transform: World X[-6.0..13.8] (19.8m), World Y[-15.4..7.6] (23.0m)
+  const fpX = x => +(x + 6.0).toFixed(2);
+  const fpY = y => +(7.6 - y).toFixed(2);
+
+  function buildFloorplanSVG(fl, themeKey, opts) {
+    const T = FP_THEMES[themeKey] || FP_THEMES.anime;
+    const o = opts || {};
+    const uid = `fp_${fl}_${themeKey}_${o.uid || 'live'}`;
+    const XW = -3.053, XE = 11.860, Y0 = 3.844, YS = -13.420, Y0_3F = 4.744;
+    const SET_X = 2.047, SET2_Y = -12.290, SET3_Y = -10.590;
+    const X_BAL_W = -4.203, Y_BAL2_N = 4.994, Y_BAL3_N = 5.694;
+
+    const polyStr = pts => pts.map(p => `${fpX(p[0])},${fpY(p[1])}`).join(' ');
+
+    let outline;
+    if (fl === 0) outline = [[XW,YS],[XE,YS],[XE,Y0],[XW,Y0]];
+    else if (fl === 1) outline = [[SET_X,YS],[XE,YS],[XE,Y0],[XW,Y0],[XW,SET2_Y],[SET_X,SET2_Y]];
+    else if (fl === 2) outline = [[SET_X,YS],[XE,YS],[XE,Y0_3F],[-0.76,Y0_3F],[-0.76,Y0],[XW,Y0],[XW,SET3_Y],[SET_X,SET3_Y]];
+    else outline = [[SET_X,YS],[XE,YS],[XE,Y0],[XW,Y0],[XW,SET3_Y],[SET_X,SET3_Y]];
+
+    let s = `<svg viewBox="0 0 19.8 23.2" xmlns="http://www.w3.org/2000/svg" class="fp-svg fp-theme-${T.id}">`;
+
+    // Defs: subtle grid pattern + orange rooftop tile pattern + wood plank hatch + blueprint glow
+    s += `<defs>`;
+    s += `<pattern id="${uid}_grid" width="1" height="1" patternUnits="userSpaceOnUse">
+            <path d="M 1 0 L 0 0 0 1" fill="none" stroke="${T.gridMinor}" stroke-width="0.045"/>
+          </pattern>`;
+    s += `<pattern id="${uid}_grid5" width="5" height="5" patternUnits="userSpaceOnUse">
+            <rect width="5" height="5" fill="url(#${uid}_grid)"/>
+            <path d="M 5 0 L 0 0 0 5" fill="none" stroke="${T.gridMajor}" stroke-width="0.065"/>
+          </pattern>`;
+    s += `<pattern id="${uid}_rftile" width="0.85" height="0.85" patternUnits="userSpaceOnUse">
+            <path d="M 0.85 0 L 0 0 0 0.85" fill="none" stroke="${T.id==='blueprint'?'rgba(251,146,60,0.28)':'rgba(154,78,34,0.18)'}" stroke-width="0.045"/>
+          </pattern>`;
+    s += `<pattern id="${uid}_wood" width="0.45" height="0.45" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="0.45" stroke="${T.balWood}" stroke-width="0.07"/>
+          </pattern>`;
+    s += `<pattern id="${uid}_eave" width="0.55" height="0.55" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="0.55" stroke="${T.eaveLine}" stroke-width="0.08"/>
+          </pattern>`;
+    s += `</defs>`;
+
+    // Background paper & architectural grid
+    s += `<rect x="0" y="0" width="19.8" height="23.2" fill="${T.paperBg}" rx="0.35"/>`;
+    s += `<rect x="0.35" y="0.35" width="19.1" height="22.5" fill="url(#${uid}_grid5)" stroke="${T.gridMajor}" stroke-width="0.06" rx="0.25"/>`;
+
+    // Street / orientation captions
+    s += `<text x="${fpX(4.4)}" y="1.05" text-anchor="middle" font-size="0.58" font-weight="700" letter-spacing="0.08" fill="${T.northCol}">▲ 北 · 正面主街（00018 街口视角）</text>`;
+    s += `<text x="0.90" y="${fpY(-4.8)}" text-anchor="middle" font-size="0.52" font-weight="600" letter-spacing="0.06" fill="${T.textSub}" transform="rotate(-90 0.90 ${fpY(-4.8)})">← 西侧商业街</text>`;
+
+    // Dimension lines (top width 14.913m, right depth 17.264m) - architectural detail
+    s += `<g class="detail-fine" stroke="${T.dimCol}" stroke-width="0.055" fill="${T.dimCol}" opacity="0.82">`;
+    const dimY = fpY(6.15);
+    s += `<line x1="${fpX(XW)}" y1="${dimY}" x2="${fpX(XE)}" y2="${dimY}"/>`;
+    s += `<line x1="${fpX(XW)}" y1="${dimY-0.25}" x2="${fpX(XW)}" y2="${dimY+0.25}"/>`;
+    s += `<line x1="${fpX(XE)}" y1="${dimY-0.25}" x2="${fpX(XE)}" y2="${dimY+0.25}"/>`;
+    s += `<rect x="${fpX(4.4)-1.55}" y="${dimY-0.28}" width="3.10" height="0.52" fill="${T.paperBg}" stroke="none"/>`;
+    s += `<text x="${fpX(4.4)}" y="${dimY+0.15}" text-anchor="middle" font-size="0.46" font-family="ui-monospace,Consolas,monospace" stroke="none">14.913 m</text>`;
+    const dimX = fpX(12.95);
+    s += `<line x1="${dimX}" y1="${fpY(Y0)}" x2="${dimX}" y2="${fpY(YS)}"/>`;
+    s += `<line x1="${dimX-0.25}" y1="${fpY(Y0)}" x2="${dimX+0.25}" y2="${fpY(Y0)}"/>`;
+    s += `<line x1="${dimX-0.25}" y1="${fpY(YS)}" x2="${dimX+0.25}" y2="${fpY(YS)}"/>`;
+    s += `<rect x="${dimX-0.30}" y="${fpY(-4.8)-1.45}" width="0.60" height="2.90" fill="${T.paperBg}" stroke="none"/>`;
+    s += `<text x="${dimX+0.14}" y="${fpY(-4.8)}" text-anchor="middle" font-size="0.46" font-family="ui-monospace,Consolas,monospace" stroke="none" transform="rotate(90 ${dimX} ${fpY(-4.8)})">17.264 m</text>`;
+    s += `</g>`;
+
+    // Exterior Balconies & Overhangs (drawn under main walls)
+    if (fl === 1) {
+      // 2F North mahogany balcony + NW chamfer + West walkway + Cleaning belt + SE balcony
+      const bal2N = [[3.85,Y0],[3.85,Y_BAL2_N],[-3.053,Y_BAL2_N],[X_BAL_W+0.08,Y0],[XW,Y0]];
+      const walk2W = [[X_BAL_W+0.10,YS],[XW,YS],[XW,Y0],[X_BAL_W+0.10,Y0]];
+      s += `<polygon points="${polyStr(walk2W)}" fill="${T.terraceFill}" stroke="${T.terraceStroke}" stroke-width="0.09" stroke-dasharray="0.28 0.16"/>`;
+      s += `<polygon points="${polyStr(bal2N)}" fill="${T.balFill}" stroke="${T.balStroke}" stroke-width="0.11"/>`;
+      s += `<polygon points="${polyStr(bal2N)}" fill="url(#${uid}_wood)" pointer-events="none"/>`;
+      // 4 wall sconces on north edge
+      s += `<g class="detail-fine">`;
+      for (const lx of [1.76, 0.505, -0.75, -2.005]) {
+        s += `<circle cx="${fpX(lx)}" cy="${fpY(Y_BAL2_N+0.12)}" r="0.15" fill="${T.id==='blueprint'?'#fde047':'#f59e0b'}" stroke="${T.wallExt}" stroke-width="0.05"/>`;
+      }
+      s += `</g>`;
+      // SE narrow balcony
+      s += `<rect x="${fpX(7.35)}" y="${fpY(YS)}" width="${(11.68-7.35).toFixed(2)}" height="0.65" fill="${T.terraceFill}" stroke="${T.terraceStroke}" stroke-width="0.08"/>`;
+    } else if (fl === 2) {
+      // 3F Full wraparound mahogany balcony + SW terrace + SE balcony
+      const bal3 = [[-0.62,Y_BAL3_N],[-2.853,Y_BAL3_N],[X_BAL_W,4.344],[X_BAL_W,SET2_Y],[SET_X,SET2_Y],[SET_X,SET3_Y],[XW,SET3_Y],[XW,Y0],[-0.62,Y0]];
+      s += `<polygon points="${polyStr(bal3)}" fill="${T.balFill}" stroke="${T.balStroke}" stroke-width="0.11"/>`;
+      s += `<polygon points="${polyStr(bal3)}" fill="url(#${uid}_wood)" pointer-events="none"/>`;
+      s += `<rect x="${fpX(7.35)}" y="${fpY(YS)}" width="${(11.68-7.35).toFixed(2)}" height="0.65" fill="${T.terraceFill}" stroke="${T.terraceStroke}" stroke-width="0.08"/>`;
+    }
+
+    // Subtle soft drop shadow under main building footprint
+    s += `<polygon points="${polyStr(outline)}" transform="translate(0.22,0.24)" fill="${T.shadowCol}"/>`;
+    // Building interior base plate
+    s += `<polygon points="${polyStr(outline)}" fill="${T.bodyFill}" stroke="none"/>`;
+
+    // Room clickable polygons
+    const rooms = FP_ROOMS[fl];
+    for (const r of rooms) {
+      const fillCol = T.rooms[r.ck] || T.bodyFill;
+      const act = o.activeRoom && o.activeRoom === r.id ? ' active' : '';
+      s += `<g class="plan-room${act}" data-rid="${r.id}">`;
+      s += `<polygon points="${polyStr(r.poly)}" fill="${fillCol}" stroke="${T.wallInt}" stroke-width="0.11"/>`;
+      if (r.id === 'rf_deck') {
+        s += `<polygon points="${polyStr(r.poly)}" fill="url(#${uid}_rftile)" pointer-events="none"/>`;
+      } else if (r.id === 'rf_eave') {
+        s += `<polygon points="${polyStr(r.poly)}" fill="url(#${uid}_eave)" pointer-events="none"/>`;
+      }
+      s += `</g>`;
+    }
+
+    // ==================== Canonical Architectural Details Layer (.detail-fine) ====================
+    s += `<g class="detail-fine" pointer-events="none">`;
+
+    // 0551 Double-Flight Stairwell (1F / 2F / 3F)
+    if (fl <= 2) {
+      const stX0 = 6.55, stX1 = 10.15, stXm = 11.60, stY0 = -7.84, stYm = -6.29, stY1 = -4.74;
+      s += `<g stroke="${T.stairStroke}" stroke-width="0.055" fill="none">`;
+      // Mid divider wall
+      s += `<line x1="${fpX(stX0)}" y1="${fpY(stYm)}" x2="${fpX(stX1)}" y2="${fpY(stYm)}" stroke-width="0.11"/>`;
+      // 10 parallel treads on both flights
+      for (let i = 0; i <= 9; i++) {
+        const tx = fpX(stX0 + i * ((stX1 - stX0) / 9));
+        s += `<line x1="${tx}" y1="${fpY(stY1)}" x2="${tx}" y2="${fpY(stYm)}"/>`;
+        s += `<line x1="${tx}" y1="${fpY(stYm)}" x2="${tx}" y2="${fpY(stY0)}"/>`;
+      }
+      // Directional U-turn arrow
+      s += `<path d="M ${fpX(6.9)} ${fpY(-5.52)} L ${fpX(10.85)} ${fpY(-5.52)} Q ${fpX(11.2)} ${fpY(-5.52)} ${fpX(11.2)} ${fpY(-6.29)} Q ${fpX(11.2)} ${fpY(-7.06)} ${fpX(10.85)} ${fpY(-7.06)} L ${fpX(7.0)} ${fpY(-7.06)}" stroke="${T.stairArrow}" stroke-width="0.09" opacity="0.82"/>`;
+      s += `<polygon points="${fpX(6.85)},${fpY(-7.06)} ${fpX(7.25)},${fpY(-7.26)} ${fpX(7.25)},${fpY(-6.86)}" fill="${T.stairArrow}" stroke="none" opacity="0.85"/>`;
+      s += `</g>`;
+    }
+
+    // 1F specific details: SW corner column, continuous N-S public arcade centerline + branch to 0551, 1F store shelving ticks
+    if (fl === 0) {
+      s += `<rect x="${fpX(XW)}" y="${fpY(YS+0.55)}" width="0.55" height="0.55" fill="${T.wallExt}"/>`;
+      // Continuous N-S public passage centerline (North Street <-> SW Porch <-> 0551 Stairwell)
+      s += `<path d="M ${fpX(3.36)} ${fpY(3.84)} L ${fpX(3.36)} ${fpY(-11.80)} L ${fpX(2.05)} ${fpY(-11.80)}" fill="none" stroke="${T.dimCol}" stroke-width="0.075" stroke-dasharray="0.30 0.22" opacity="0.72"/>`;
+      s += `<path d="M ${fpX(3.36)} ${fpY(-6.29)} L ${fpX(6.48)} ${fpY(-6.29)}" fill="none" stroke="${T.dimCol}" stroke-width="0.075" stroke-dasharray="0.30 0.22" opacity="0.72"/>`;
+      s += `<text x="${fpX(3.36)}" y="${fpY(-2.0)}" text-anchor="middle" font-size="0.44" font-weight="600" fill="${T.textSub}" opacity="0.88" transform="rotate(-90 ${fpX(3.36)} ${fpY(-2.0)})">贯通公共内廊 (1.7m)</text>`;
+      // 1F Store shelving strips along north & south walls
+      s += `<rect x="${fpX(7.2)}" y="${fpY(-8.05)}" width="3.8" height="0.48" fill="${T.furnFill}" stroke="${T.furnStroke}" stroke-width="0.055"/>`;
+      s += `<rect x="${fpX(7.2)}" y="${fpY(-10.85)}" width="3.8" height="0.48" fill="${T.furnFill}" stroke="${T.furnStroke}" stroke-width="0.055"/>`;
+    }
+
+    // 2F canonical interior furniture (0010 Office + Pantry + P2.1 Meeting Room)
+    if (fl === 1) {
+      s += `<g stroke="${T.furnStroke}" fill="${T.furnFill}" stroke-width="0.06">`;
+      // 0010 North window counter / desk + central producer desk & visitor sofa zone
+      s += `<rect x="${fpX(-2.25)}" y="${fpY(3.45)}" width="4.40" height="0.62" rx="0.08"/>`;
+      s += `<rect x="${fpX(-2.05)}" y="${fpY(1.30)}" width="2.10" height="1.15" rx="0.08"/>`;
+      s += `<rect x="${fpX(-2.10)}" y="${fpY(-1.25)}" width="2.55" height="0.72" rx="0.14"/>`; // sofa
+      s += `<rect x="${fpX(-1.60)}" y="${fpY(-2.35)}" width="1.55" height="0.65" rx="0.08"/>`; // low table
+      // 0010 Pantry counter along north wall
+      s += `<rect x="${fpX(2.90)}" y="${fpY(2.65)}" width="3.15" height="0.55" rx="0.06"/>`;
+      s += `<circle cx="${fpX(3.55)}" cy="${fpY(2.38)}" r="0.18"/>`; // sink
+      // P2.1 Long conference table + 8 chairs + north whiteboard strip
+      s += `<rect x="${fpX(8.05)}" y="${fpY(2.35)}" width="2.05" height="5.15" rx="0.22"/>`;
+      for (let i = 0; i < 4; i++) {
+        const cy = fpY(1.65 - i * 1.22);
+        s += `<rect x="${fpX(7.45)}" y="${cy-0.25}" width="0.42" height="0.50" rx="0.10"/>`;
+        s += `<rect x="${fpX(10.28)}" y="${cy-0.25}" width="0.42" height="0.50" rx="0.10"/>`;
+      }
+      // North whiteboard line
+      s += `<line x1="${fpX(7.5)}" y1="${fpY(3.48)}" x2="${fpX(10.6)}" y2="${fpY(3.48)}" stroke-width="0.12"/>`;
+      s += `</g>`;
+    }
+
+    // 3F canonical details: Dance Studio Full South Mirror Wall + 3F Store shelves + President desk
+    if (fl === 2) {
+      // Full-length south mirror wall (Y = -10.37) with cyan double reflection line
+      const my = fpY(-10.24);
+      s += `<line x1="${fpX(-2.78)}" y1="${my}" x2="${fpX(4.28)}" y2="${my}" stroke="${T.mirrorCol}" stroke-width="0.18"/>`;
+      s += `<line x1="${fpX(-2.78)}" y1="${my-0.20}" x2="${fpX(4.28)}" y2="${my-0.20}" stroke="${T.mirrorCol}" stroke-width="0.05" stroke-dasharray="0.35 0.25"/>`;
+      // Centered west pier marker between twin 4-pane dance windows
+      s += `<rect x="${fpX(-3.05)}" y="${fpY(-6.77)}" width="0.32" height="0.90" fill="${T.wallExt}"/>`;
+      // President desk (minimalist)
+      s += `<g stroke="${T.furnStroke}" fill="${T.furnFill}" stroke-width="0.06">`;
+      s += `<rect x="${fpX(8.10)}" y="${fpY(2.60)}" width="2.10" height="0.95" rx="0.10"/>`;
+      s += `<rect x="${fpX(7.55)}" y="${fpY(-1.50)}" width="3.10" height="0.72" rx="0.12"/>`;
+      // 3F Store shelving
+      s += `<rect x="${fpX(7.65)}" y="${fpY(-8.20)}" width="3.55" height="0.46"/>`;
+      s += `<rect x="${fpX(7.65)}" y="${fpY(-12.60)}" width="3.55" height="0.46"/>`;
+      s += `</g>`;
+    }
+
+    // RF Rooftop details: safety railing loop, 3 chiller fans, 2 west AC units
+    if (fl === 3) {
+      const rfRail = [[XE-0.95,YS+0.95],[SET_X+0.95,YS+0.95],[SET_X+0.95,SET3_Y+0.95],[XW+0.95,SET3_Y+0.95],[XW+0.95,Y0-0.95],[8.85,Y0-0.95]];
+      s += `<polyline points="${polyStr(rfRail)}" fill="none" stroke="${T.wallInt}" stroke-width="0.09" stroke-dasharray="0.32 0.18"/>`;
+      // 3 vertical chillers with top fan circles
+      s += `<g stroke="${T.wallInt}" fill="${T.furnFill}" stroke-width="0.07">`;
+      for (let i = 0; i < 3; i++) {
+        const cx = 7.30 + i * 1.12;
+        s += `<rect x="${fpX(cx)}" y="${fpY(-8.55)}" width="0.92" height="2.25" rx="0.08"/>`;
+        s += `<circle cx="${fpX(cx+0.46)}" cy="${fpY(-9.67)}" r="0.34" fill="none"/>`;
+        s += `<line x1="${fpX(cx+0.22)}" y1="${fpY(-9.43)}" x2="${fpX(cx+0.70)}" y2="${fpY(-9.91)}" stroke-width="0.05"/>`;
+        s += `<line x1="${fpX(cx+0.22)}" y1="${fpY(-9.91)}" x2="${fpX(cx+0.70)}" y2="${fpY(-9.43)}" stroke-width="0.05"/>`;
+      }
+      // 2 west AC outdoor units
+      for (const ay of [-9.27, -1.22]) {
+        s += `<rect x="${fpX(-2.74)}" y="${fpY(ay+1.45)}" width="0.58" height="1.45" rx="0.06"/>`;
+        s += `<circle cx="${fpX(-2.45)}" cy="${fpY(ay+0.72)}" r="0.20" fill="none"/>`;
+      }
+      s += `</g>`;
+    }
+
+    // Architectural door swings (arc + leaf)
+    for (const [hx, hy, rad, a0, a1] of (FP_DOORS[fl] || [])) {
+      const r0 = a0 * Math.PI / 180, r1 = a1 * Math.PI / 180;
+      const x0 = fpX(hx + Math.cos(r0) * rad), y0 = fpY(hy + Math.sin(r0) * rad);
+      const x1 = fpX(hx + Math.cos(r1) * rad), y1 = fpY(hy + Math.sin(r1) * rad);
+      const sweep = (a1 > a0) ? 0 : 1; // inverted SVG Y
+      s += `<path d="M ${x0} ${y0} A ${rad} ${rad} 0 0 ${sweep} ${x1} ${y1}" fill="none" stroke="${T.doorArc}" stroke-width="0.06" stroke-dasharray="0.16 0.12"/>`;
+      s += `<line x1="${fpX(hx)}" y1="${fpY(hy)}" x2="${x1}" y2="${y1}" stroke="${T.doorStroke}" stroke-width="0.09"/>`;
+    }
+    s += `</g>`; // end .detail-fine
+
+    // Thick Exterior Structural Wall Envelope
+    s += `<polygon points="${polyStr(outline)}" fill="none" stroke="${T.wallExt}" stroke-width="0.25" stroke-linejoin="miter" pointer-events="none"/>`;
+
+    // Crisp Double-Glazed Window Openings stamped cleanly over exterior wall
+    for (const w of (FP_WINDOWS[fl] || [])) {
+      const [axis, fc, a, b, hi] = w;
+      const gCol = hi ? (T.id === 'blueprint' ? '#fde047' : T.winGlass) : T.winGlass;
+      if (axis === 'h') {
+        const y = fpY(fc), xa = fpX(a), xb = fpX(b);
+        s += `<line x1="${xa}" y1="${y}" x2="${xb}" y2="${y}" stroke="${T.winBg}" stroke-width="0.27" pointer-events="none"/>`;
+        s += `<line x1="${xa}" y1="${y-0.06}" x2="${xb}" y2="${y-0.06}" stroke="${gCol}" stroke-width="0.06" pointer-events="none"/>`;
+        s += `<line x1="${xa}" y1="${y+0.06}" x2="${xb}" y2="${y+0.06}" stroke="${gCol}" stroke-width="0.06" pointer-events="none"/>`;
+      } else {
+        const x = fpX(fc), ya = fpY(b), yb = fpY(a);
+        s += `<line x1="${x}" y1="${ya}" x2="${x}" y2="${yb}" stroke="${T.winBg}" stroke-width="0.27" pointer-events="none"/>`;
+        s += `<line x1="${x-0.06}" y1="${ya}" x2="${x-0.06}" y2="${yb}" stroke="${gCol}" stroke-width="0.06" pointer-events="none"/>`;
+        s += `<line x1="${x+0.06}" y1="${ya}" x2="${x+0.06}" y2="${yb}" stroke="${gCol}" stroke-width="0.06" pointer-events="none"/>`;
+      }
+    }
+
+    // Room Labels (rendered on top of furniture & walls so always 100% legible!)
+    for (const r of rooms) {
+      let cx = r.cx, cy = r.cy;
+      if (cx === undefined || cy === undefined) {
+        let ax = 0, ay = 0;
+        for (const p of r.poly) { ax += p[0]; ay += p[1]; }
+        if (cx === undefined) cx = ax / r.poly.length;
+        if (cy === undefined) cy = ay / r.poly.length;
+      }
+      const tx = fpX(cx), ty = fpY(cy);
+      const rotAttr = r.rot ? ` transform="rotate(-90 ${tx} ${ty})"` : '';
+      const fSize = r.small ? '0.50' : (r.rot ? '0.56' : '0.62');
+      // Subtle translucent text halo so labels stay razor-sharp over furniture linework
+      const halo = T.id === 'blueprint' ? 'rgba(11,25,44,0.72)' : 'rgba(255,255,255,0.68)';
+      s += `<g pointer-events="none"${rotAttr}>`;
+      s += `<text x="${tx}" y="${ty+(r.sub?0.02:0.18)}" text-anchor="middle" font-size="${fSize}" font-weight="700" fill="${T.textMain}" stroke="${halo}" stroke-width="0.18" paint-order="stroke">${r.nm}</text>`;
+      if (r.sub) {
+        s += `<text class="detail-fine" x="${tx}" y="${ty+0.64}" text-anchor="middle" font-size="0.42" font-weight="600" fill="${r.sealed ? T.badgeTxt : T.textSub}" stroke="${halo}" stroke-width="0.14" paint-order="stroke">${r.sealed ? '★ ' : ''}${r.sub}</text>`;
+      }
+      s += `</g>`;
+    }
+
+    // Bottom architectural footer: Compass Rose (bottom-left) + Metric Scale Bar (bottom-right)
+    s += `<g class="detail-fine" pointer-events="none">`;
+    // Mini Compass
+    const ccx = 1.55, ccy = 21.85;
+    s += `<circle cx="${ccx}" cy="${ccy}" r="0.62" fill="${T.paperBg}" stroke="${T.dimCol}" stroke-width="0.06"/>`;
+    s += `<polygon points="${ccx},${ccy-0.52} ${ccx+0.18},${ccy+0.05} ${ccx},${ccy-0.06}" fill="${T.northCol}"/>`;
+    s += `<polygon points="${ccx},${ccy-0.52} ${ccx-0.18},${ccy+0.05} ${ccx},${ccy-0.06}" fill="${T.dimCol}" opacity="0.55"/>`;
+    s += `<text x="${ccx}" y="${ccy+0.44}" text-anchor="middle" font-size="0.38" font-weight="700" fill="${T.dimCol}">N</text>`;
+    // Scale bar: 0..5m (exact 5.0 SVG units = 5.0 m!)
+    const sbx = 13.4, sby = 22.05;
+    s += `<rect x="${sbx}" y="${sby-0.16}" width="2.5" height="0.16" fill="${T.wallExt}"/>`;
+    s += `<rect x="${sbx+2.5}" y="${sby-0.16}" width="2.5" height="0.16" fill="none" stroke="${T.wallExt}" stroke-width="0.055"/>`;
+    s += `<text x="${sbx}" y="${sby+0.36}" text-anchor="middle" font-size="0.38" font-family="ui-monospace,Consolas,monospace" fill="${T.dimCol}">0</text>`;
+    s += `<text x="${sbx+2.5}" y="${sby+0.36}" text-anchor="middle" font-size="0.38" font-family="ui-monospace,Consolas,monospace" fill="${T.dimCol}">2.5</text>`;
+    s += `<text x="${sbx+5.0}" y="${sby+0.36}" text-anchor="middle" font-size="0.38" font-family="ui-monospace,Consolas,monospace" fill="${T.dimCol}">5m</text>`;
+    s += `</g>`;
+
+    // Live Producer Route Overlay (only in interactive 3D HTML mode)
+    if (o.routePts && o.routePts.length) {
+      const seg = o.routePts.map(p => `${fpX(p[0])},${fpY(p[1])}`).join(' ');
+      s += `<polyline points="${seg}" fill="none" stroke="${T.routeCol}" stroke-width="0.24" stroke-dasharray="0.45 0.25" opacity="0.92" pointer-events="none"/>`;
+      s += `<circle id="svgBeacon" cx="0" cy="0" r="0.42" fill="${T.routeCol}" stroke="#fff" stroke-width="0.14" pointer-events="none"/>`;
+    }
+
+    // Live 3D Camera Frustum Cone & Dot (only in interactive 3D HTML mode)
+    if (o.withCam) {
+      s += `<polygon id="svgCamCone" points="0,0 0,0 0,0" fill="${T.camCone}" pointer-events="none"/>`;
+      s += `<line id="svgCamRay" x1="0" y1="0" x2="0" y2="0" stroke="${T.camCol}" stroke-width="0.12" stroke-dasharray="0.30 0.20" pointer-events="none"/>`;
+      s += `<circle id="svgCamDot" cx="0" cy="0" r="0.38" fill="${T.camCol}" stroke="#fff" stroke-width="0.14" pointer-events="none"/>`;
+    }
+
+    s += `</svg>`;
+    return s;
+  }
+
+
+  function renderFloorplanSVG() {
+    const fl = STATE.planFloor;
+    const dock = document.getElementById('planDock');
+    dock.classList.remove('dock-anime', 'dock-blueprint', 'dock-editorial');
+    dock.classList.add('dock-' + STATE.planTheme);
+    document.getElementById('planTitle').textContent = '平面图 · ' + FP_FL_NAMES[fl];
+    const modeLabel = STATE.planTheme === 'editorial' ? '昼 · 期刊' : (STATE.planTheme === 'anime' ? '昏 · 设定集' : '夜 · 蓝图');
+    const tagEl = document.getElementById('planModeTag'); if (tagEl) tagEl.textContent = modeLabel;
+    document.querySelectorAll('[data-ptab]').forEach(b => b.classList.toggle('on', parseInt(b.dataset.ptab,10) === fl));
+
+    const rooms = FP_ROOMS[fl];
+    const svg = buildFloorplanSVG(fl, STATE.planTheme, {
+      uid: 'live',
+      activeRoom: STATE.activeRoom,
+      routePts: STATE.route !== 'off' ? ROUTES[STATE.route].pts : null,
+      withCam: true
+    });
+
+    const wrap = document.getElementById('planSvgWrap');
+    wrap.innerHTML = svg;
+    wrap.querySelectorAll('.plan-room').forEach(el => {
+      el.addEventListener('click', () => {
+        const rid = el.dataset.rid;
+        const found = rooms.find(x => x.id === rid);
+        STATE.activeRoom = (STATE.activeRoom === rid) ? null : rid;
+        STATE.spin = false; updateSpinBtn();
+        if (found && found.cam && STATE.activeRoom) {
+          const zOff = fl * STATE.explode;
+          flyTo({ yaw: found.cam.yaw, pitch: found.cam.pitch, dist: found.cam.dist, t: [found.cam.t[0], found.cam.t[1], found.cam.t[2] + zOff] });
+          document.getElementById('planFoot').innerHTML = `<b>已聚焦：${found.nm}</b>（再次点击取消高亮）`;
+        } else {
+          document.getElementById('planFoot').innerHTML = `<b>实时同步</b>：蓝色视锥随 3D 镜头转动；点击平面图任意房间可高亮并飞镜观察。`;
+        }
+        renderFloorplanSVG();
+        draw();
+      });
+    });
+    updatePlanCameraMarker();
+  }
+
+  function updatePlanCameraMarker() {
+    const dot = document.getElementById('svgCamDot');
+    if (!dot) return;
+    const eye = camEye();
+    const ex = Math.max(-5.3, Math.min(13.1, eye[0])), ey = Math.max(-14.7, Math.min(6.9, eye[1]));
+    const tx = CAM.t[0], ty = CAM.t[1];
+    const ang = Math.atan2(ty - eye[1], tx - eye[0]);
+    const coneLen = 3.4, halfFov = 0.42;
+    const p0 = `${fpX(ex)},${fpY(ey)}`;
+    const p1 = `${fpX(ex + Math.cos(ang - halfFov)*coneLen)},${fpY(ey + Math.sin(ang - halfFov)*coneLen)}`;
+    const p2 = `${fpX(ex + Math.cos(ang + halfFov)*coneLen)},${fpY(ey + Math.sin(ang + halfFov)*coneLen)}`;
+    dot.setAttribute('cx', fpX(ex)); dot.setAttribute('cy', fpY(ey));
+    const cone = document.getElementById('svgCamCone');
+    if (cone) cone.setAttribute('points', `${p0} ${p1} ${p2}`);
+    const ray = document.getElementById('svgCamRay');
+    if (ray) { ray.setAttribute('x1', fpX(ex)); ray.setAttribute('y1', fpY(ey)); ray.setAttribute('x2', fpX(tx)); ray.setAttribute('y2', fpY(ty)); }
+  }
+
+  // ==================== 7. Route Interpolation & Drawing ====================
+  function sampleRoute(routeKey, tNorm) {
+    const pts = ROUTES[routeKey].pts;
+    let total = 0; const lens = [];
+    for (let i=0;i<pts.length-1;i++) {
+      const a=pts[i], b=pts[i+1];
+      const d = Math.hypot(b[0]-a[0], b[1]-a[1], (b[2]+b[3]*STATE.explode)-(a[2]+a[3]*STATE.explode));
+      lens.push(d); total += d;
+    }
+    let dist = (tNorm % 1) * total;
+    for (let i=0;i<lens.length;i++) {
+      if (dist <= lens[i] || i === lens.length-1) {
+        const f = lens[i] > 1e-4 ? dist / lens[i] : 0;
+        const a=pts[i], b=pts[i+1];
+        const za = a[2] + a[3]*STATE.explode, zb = b[2] + b[3]*STATE.explode;
+        return { x: a[0]+(b[0]-a[0])*f, y: a[1]+(b[1]-a[1])*f, z: za+(zb-za)*f, fl: f < 0.5 ? a[3] : b[3] };
+      }
+      dist -= lens[i];
+    }
+    return { x: pts[0][0], y: pts[0][1], z: pts[0][2], fl: pts[0][3] };
+  }
+
+  // ==================== 8. Hotspot DOM Pins ====================
+  const pinsWrap = document.getElementById('pins');
+  const pinEls = HOTSPOTS.map(h => {
+    const el = document.createElement('div');
+    el.className = 'pin'; el.textContent = h.id;
+    el.addEventListener('click', () => {
+      STATE.spin = false; updateSpinBtn();
+      pinEls.forEach(x => x.classList.remove('active'));
+      el.classList.add('active');
+      const zOff = h.fl * STATE.explode;
+      flyTo({ yaw: h.cam.yaw, pitch: h.cam.pitch, dist: h.cam.dist, t: [h.cam.t[0], h.cam.t[1], h.cam.t[2] + zOff] });
+      STATE.planFloor = h.fl; renderFloorplanSVG();
+      document.getElementById('pcTitle').textContent = h.title;
+      document.getElementById('pcBody').textContent = h.body;
+      document.getElementById('pinCard').style.display = 'block';
+    });
+    pinsWrap.appendChild(el);
+    return el;
+  });
+  document.getElementById('pcClose').addEventListener('click', () => {
+    document.getElementById('pinCard').style.display = 'none';
+    pinEls.forEach(x => x.classList.remove('active'));
+  });
+
+  // ==================== 9. Render Frame ====================
+  function isVisible(p) {
+    if (p.layer === 'pipe' && !STATE.pipe) return false;
+    if (p.layer === 'sign' && !STATE.sign) return false;
+    if (p.layer === 'nb'   && !STATE.nb)   return false;
+    if (STATE.mode === 'rooms' && p.layer !== 'room') return false;
+    if (p.layer === 'room' && (STATE.mode === 'color' || STATE.mode === 'clay')) return false;
+    if (STATE.floor !== 'all' && p.floorIdx >= 0 && p.floorIdx !== parseInt(STATE.floor, 10)) return false;
+    return true;
+  }
+
+  function draw() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.floor(canvas.clientWidth * dpr)), h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, w, h);
+
+    const tod = TODS[STATE.tod];
+    const isFrost = STATE.mode === 'frost';
+    gl.clearColor(tod.bg[0], tod.bg[1], tod.bg[2], 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+    gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.0, 1.0);
+
+    const eye = camEye();
+    const mvp = m4Mul(m4Persp(CAM.fov, w / h, 0.2, 260), m4Look(eye, CAM.t, [0, 0, 1]));
+
+    const useClip = (STATE.clip[0] < 100 || STATE.clip[1] < 100 || STATE.clip[2] < 100) ? 1.0 : 0.0;
+    const clipX = X_BAL_W + (XE - X_BAL_W + 0.5) * (STATE.clip[0] / 100);
+    const clipY = (YS - 0.8) + (Y_BAL3_N - YS + 1.2) * (STATE.clip[1] / 100);
+    const clipZ = -0.1 + 12.2 * (STATE.clip[2] / 100);
+
+    gl.useProgram(progMesh);
+    const aPos = gl.getAttribLocation(progMesh, 'aPos'), aNorm = gl.getAttribLocation(progMesh, 'aNorm');
+    const uMVP = gl.getUniformLocation(progMesh, 'uMVP'), uZOff = gl.getUniformLocation(progMesh, 'uZOff');
+    const uColor = gl.getUniformLocation(progMesh, 'uColor'), uAlpha = gl.getUniformLocation(progMesh, 'uAlpha'), uSoft = gl.getUniformLocation(progMesh, 'uSoft');
+    const uSunDir = gl.getUniformLocation(progMesh, 'uSunDir'), uSunCol = gl.getUniformLocation(progMesh, 'uSunCol');
+    const uAmbLo = gl.getUniformLocation(progMesh, 'uAmbLo'), uAmbHi = gl.getUniformLocation(progMesh, 'uAmbHi');
+    const uEmit = gl.getUniformLocation(progMesh, 'uEmit'), uHighlight = gl.getUniformLocation(progMesh, 'uHighlight');
+    const uClipMax = gl.getUniformLocation(progMesh, 'uClipMax'), uUseClip = gl.getUniformLocation(progMesh, 'uUseClip');
+
+    gl.uniformMatrix4fv(uMVP, false, mvp);
+    gl.uniform3fv(uSunDir, tod.sun); gl.uniform3fv(uSunCol, tod.sunCol);
+    gl.uniform3fv(uAmbLo, tod.ambLo); gl.uniform3fv(uAmbHi, tod.ambHi);
+    gl.uniform3f(uClipMax, clipX, clipY, clipZ);
+    gl.enableVertexAttribArray(aPos); gl.enableVertexAttribArray(aNorm);
+
+    // Studio ground
+    gl.disable(gl.BLEND); gl.depthMask(true);
+    gl.uniform1f(uZOff, 0.0); gl.uniform1f(uUseClip, 0.0); gl.uniform1f(uEmit, 0.0); gl.uniform1f(uHighlight, 0.0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gndPosBuf); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gndNrmBuf); gl.vertexAttribPointer(aNorm, 3, gl.FLOAT, false, 0, 0);
+    gl.uniform3fv(uColor, tod.gnd); gl.uniform1f(uAlpha, 1.0); gl.uniform1f(uSoft, isFrost ? 0.9 : 0.0);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+    gl.uniform1f(uUseClip, useClip);
+    const opaques = [], trans = [];
+    for (const p of PARTS) {
+      if (!isVisible(p)) continue;
+      let a = p.alpha;
+      if (isFrost && p.layer !== 'room') a = (p.layer === 'nb') ? 0.14 : 0.24;
+      if (a >= 0.99) opaques.push([p, a]); else trans.push([p, a]);
+    }
+    // Sort translucent parts by floor according to camera pitch for cleaner exploded blending
+    trans.sort((A, B) => (CAM.pitch >= 0 ? 1 : -1) * (A[0].floorIdx - B[0].floorIdx));
+
+    function drawList(arr, blend) {
+      if (blend) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }
+      else { gl.disable(gl.BLEND); gl.depthMask(true); }
+      for (const [p, a] of arr) {
+        const zOff = p.floorIdx > 0 ? p.floorIdx * STATE.explode : 0.0;
+        const c = (STATE.mode === 'clay') ? p.clayRgb : (isFrost ? p.frostRgb : p.rgb);
+        const em = p.emissive === 'office' ? tod.eOff : (p.emissive === 'street' ? tod.eStr : 0.0);
+        const hi = (STATE.activeRoom && p.roomId === STATE.activeRoom) ? 1.0 : 0.0;
+        gl.uniform1f(uZOff, zOff);
+        gl.uniform3f(uColor, c[0], c[1], c[2]); gl.uniform1f(uAlpha, hi > 0.5 ? 1.0 : a);
+        gl.uniform1f(uSoft, isFrost ? 0.82 : 0.0); gl.uniform1f(uEmit, em); gl.uniform1f(uHighlight, hi);
+        gl.bindBuffer(gl.ARRAY_BUFFER, p.posBuf); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, p.nrmBuf); gl.vertexAttribPointer(aNorm, 3, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(gl.TRIANGLES, 0, p.triCount);
+      }
+    }
+
+    drawList(opaques, false);
+
+    if (STATE.wire) {
+      gl.useProgram(progLine);
+      const lPos = gl.getAttribLocation(progLine, 'aPos');
+      gl.uniformMatrix4fv(gl.getUniformLocation(progLine, 'uMVP'), false, mvp);
+      const lZOff = gl.getUniformLocation(progLine, 'uZOff');
+      const lCol = gl.getUniformLocation(progLine, 'uColor');
+      gl.uniform3f(gl.getUniformLocation(progLine, 'uClipMax'), clipX, clipY, clipZ);
+      gl.uniform1f(gl.getUniformLocation(progLine, 'uUseClip'), useClip);
+      gl.enableVertexAttribArray(lPos);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+      for (const p of PARTS) {
+        if (!isVisible(p) || p.edgeCount === 0) continue;
+        const zOff = p.floorIdx > 0 ? p.floorIdx * STATE.explode : 0.0;
+        const a = isFrost ? (p.layer === 'room' ? 0.34 : 0.16) : 0.38;
+        gl.uniform1f(lZOff, zOff);
+        gl.bindBuffer(gl.ARRAY_BUFFER, p.edgeBuf); gl.vertexAttribPointer(lPos, 3, gl.FLOAT, false, 0, 0);
+        gl.uniform4f(lCol, 0.15, 0.22, 0.32, a);
+        gl.drawArrays(gl.LINES, 0, p.edgeCount);
+      }
+    }
+
+    gl.useProgram(progMesh);
+    gl.uniformMatrix4fv(uMVP, false, mvp);
+    drawList(trans, true);
+
+    // Animated 3D Producer Route Path + Glowing Beacon
+    if (STATE.route !== 'off') {
+      const rpts = ROUTES[STATE.route].pts;
+      const lineArr = new Float32Array(rpts.length * 3);
+      for (let i=0;i<rpts.length;i++) {
+        lineArr[i*3] = rpts[i][0]; lineArr[i*3+1] = rpts[i][1]; lineArr[i*3+2] = rpts[i][2] + rpts[i][3]*STATE.explode;
+      }
+      gl.useProgram(progLine);
+      gl.uniformMatrix4fv(gl.getUniformLocation(progLine, 'uMVP'), false, mvp);
+      gl.uniform1f(gl.getUniformLocation(progLine, 'uZOff'), 0.0);
+      gl.uniform1f(gl.getUniformLocation(progLine, 'uUseClip'), 0.0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, routeLineBuf); gl.bufferData(gl.ARRAY_BUFFER, lineArr, gl.DYNAMIC_DRAW);
+      const lPos = gl.getAttribLocation(progLine, 'aPos'); gl.enableVertexAttribArray(lPos);
+      gl.vertexAttribPointer(lPos, 3, gl.FLOAT, false, 0, 0);
+      gl.disable(gl.DEPTH_TEST);
+      gl.uniform4f(gl.getUniformLocation(progLine, 'uColor'), 0.98, 0.45, 0.08, 0.95);
+      gl.drawArrays(gl.LINE_STRIP, 0, rpts.length);
+
+      // Beacon octahedron
+      const bk = sampleRoute(STATE.route, STATE.routeT);
+      const s = 0.42;
+      const mModel = new Float32Array([s,0,0,0, 0,s,0,0, 0,0,s,0, bk.x,bk.y,bk.z,1]);
+      gl.useProgram(progMesh);
+      gl.uniformMatrix4fv(uMVP, false, m4Mul(mvp, mModel));
+      gl.uniform1f(uZOff, 0.0); gl.uniform1f(uUseClip, 0.0);
+      gl.uniform3f(uColor, 1.0, 0.45, 0.08); gl.uniform1f(uAlpha, 1.0); gl.uniform1f(uEmit, 0.75); gl.uniform1f(uHighlight, 0.0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, beaconPosBuf); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, beaconNrmBuf); gl.vertexAttribPointer(aNorm, 3, gl.FLOAT, false, 0, 0);
+      gl.disable(gl.BLEND); gl.depthMask(true);
+      gl.drawArrays(gl.TRIANGLES, 0, 24);
+      gl.enable(gl.DEPTH_TEST);
+
+      // Sync SVG beacon & floor tab!
+      if (bk.fl !== STATE.planFloor) { STATE.planFloor = bk.fl; renderFloorplanSVG(); }
+      const sb = document.getElementById('svgBeacon');
+      if (sb) { sb.setAttribute('cx', fpX(bk.x)); sb.setAttribute('cy', fpY(bk.y)); }
+    }
+    gl.depthMask(true);
+
+    // Update 2D Camera Marker & 3D Hotspot Pins
+    updatePlanCameraMarker();
+    if (STATE.pins) {
+      const cw = canvas.clientWidth, ch = canvas.clientHeight;
+      for (let i=0;i<HOTSPOTS.length;i++) {
+        const h = HOTSPOTS[i], el = pinEls[i];
+        const sc = proj3D([h.pos[0], h.pos[1], h.pos[2] + h.fl*STATE.explode], mvp, cw, ch);
+        if (!sc || sc[0] < 10 || sc[0] > cw-10 || sc[1] < 50 || sc[1] > ch-10) { el.style.display = 'none'; }
+        else { el.style.display = 'flex'; el.style.left = sc[0]+'px'; el.style.top = sc[1]+'px'; }
+      }
+    } else {
+      for (const el of pinEls) el.style.display = 'none';
+    }
+  }
+
+  // ==================== 10. Auto-Tour Director & Animation Loop ====================
+  let drag = null, lastT = performance.now();
+  function setModeUI(m) {
+    STATE.mode = m;
+    document.querySelectorAll('[data-mode]').forEach(x => { x.classList.remove('on','frost-on'); if (x.dataset.mode === m) x.classList.add(m==='frost'?'frost-on':'on'); });
+  }
+  function renderPosterModal() {
+    const box = document.getElementById('pmBox');
+    box.classList.remove('dock-anime', 'dock-blueprint', 'dock-editorial');
+    box.classList.add('dock-' + STATE.planTheme);
+    const pmTag = document.getElementById('pmModeTag');
+    if (pmTag) pmTag.textContent = STATE.planTheme === 'editorial' ? '昼 · 建筑期刊风' : (STATE.planTheme === 'anime' ? '昏 · 日系设定集风' : '夜 · 建筑蓝图风');
+    const grid = document.getElementById('pmGrid');
+    grid.innerHTML = '';
+    for (let fl = 0; fl < 4; fl++) {
+      const card = document.createElement('div');
+      card.className = 'pm-card';
+      card.innerHTML = `<div class="pm-card-hd"><span>${FP_FL_NAMES[fl]}</span><span style="opacity:0.6;font-size:10.5px;">${FP_FL_TAGS[fl]}</span></div><div class="pm-card-svg">${buildFloorplanSVG(fl, STATE.planTheme, { uid: 'pm' + fl })}</div>`;
+      card.addEventListener('click', () => {
+        STATE.planFloor = fl;
+        STATE.floor = String(fl);
+        document.querySelectorAll('[data-floor]').forEach(x => x.classList.toggle('on', x.dataset.floor === String(fl)));
+        renderFloorplanSVG();
+        document.getElementById('posterModal').classList.remove('open');
+        draw();
+      });
+      grid.appendChild(card);
+    }
+  }
+
+  function setTodUI(t) {
+    const changed = STATE.tod !== t;
+    STATE.tod = t;
+    document.querySelectorAll('[data-tod]').forEach(x => x.classList.toggle('on', x.dataset.tod === t));
+    if (changed) {
+      const autoTh = (t === 'dusk') ? 'anime' : ((t === 'night_on' || t === 'night_off') ? 'blueprint' : 'editorial');
+      if (STATE.planTheme !== autoTh) {
+        STATE.planTheme = autoTh;
+        renderFloorplanSVG();
+        if (document.getElementById('posterModal').classList.contains('open')) renderPosterModal();
+      }
+    }
+  }
+  function updateExplodeUI() {
+    document.getElementById('rngExplode').value = Math.round(STATE.targetExplode * 10);
+    document.getElementById('lblExplode').textContent = STATE.explode.toFixed(1) + 'm';
+    const b = document.getElementById('btnExplode');
+    const exp = STATE.targetExplode > 0.1;
+    b.textContent = exp ? '合拢' : '展开';
+    b.classList.toggle('amber-on', exp);
+  }
+  function updateSpinBtn() {
+    const b = document.getElementById('btnSpin');
+    b.textContent = STATE.spin ? '旋转:开' : '旋转:关';
+    b.classList.toggle('teal-on', STATE.spin);
+  }
+
+  function stepAutoTour(dt) {
+    STATE.tourT += dt;
+    const t = STATE.tourT % 24.0;
+    const banner = document.getElementById('tourBanner');
+    banner.style.display = 'block';
+    if (t < 5.0) {
+      banner.textContent = '自动演示 (1/5)：283 事务所 v42 实心外观环绕';
+      setModeUI('color'); setTodUI('day'); STATE.targetExplode = 0.0;
+      CAM.yaw = 2.1 + t * 0.42; CAM.pitch = 0.30; CAM.dist = 34; CAM.t = [4.4, -4.8, 4.5];
+    } else if (t < 10.0) {
+      banner.textContent = '自动演示 (2/5)：磨砂透明亚克力外壳 + 5 室内透视';
+      setModeUI('frost'); setTodUI('day'); STATE.targetExplode = 0.0;
+      CAM.yaw = 4.2 + (t-5)*0.44; CAM.pitch = 0.36; CAM.dist = 33; CAM.t = [4.4, -4.8, 4.6];
+    } else if (t < 15.5) {
+      banner.textContent = '自动演示 (3/5)：1F / 2F / 3F / 天台 垂直分层展开';
+      setModeUI('frost'); STATE.targetExplode = 3.2;
+      CAM.yaw = 6.4 + (t-10)*0.36; CAM.pitch = 0.32; CAM.dist = 44; CAM.t = [4.4, -4.8, 9.2];
+      const pf = Math.min(3, Math.floor((t-10)/1.35));
+      if (STATE.planFloor !== pf) { STATE.planFloor = pf; renderFloorplanSVG(); }
+    } else if (t < 20.0) {
+      banner.textContent = '自动演示 (4/5)：合拢切换黄昏 / 夜晚 283 亮灯氛围';
+      setModeUI('color'); STATE.targetExplode = 0.0;
+      setTodUI(t < 17.6 ? 'dusk' : 'night_on');
+      CAM.yaw = 2.05 + (t-15.5)*0.12; CAM.pitch = 0.14; CAM.dist = 27; CAM.t = [3.6, -2.2, 4.5];
+    } else {
+      banner.textContent = '自动演示 (5/5)：L 形橙砖天台 & 西南三级退台收尾';
+      setModeUI('color'); setTodUI('dusk'); STATE.targetExplode = 0.0;
+      CAM.yaw = -2.35 + (t-20)*0.22; CAM.pitch = 0.44; CAM.dist = 25; CAM.t = [3.4, -6.5, 8.2];
+      if (STATE.planFloor !== 3) { STATE.planFloor = 3; renderFloorplanSVG(); }
+    }
+    updateExplodeUI();
+  }
+
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+    let dirty = false;
+    if (Math.abs(STATE.explode - STATE.targetExplode) > 0.005) {
+      STATE.explode += (STATE.targetExplode - STATE.explode) * Math.min(1, dt * 8.5);
+      document.getElementById('lblExplode').textContent = STATE.explode.toFixed(1) + 'm';
+      dirty = true;
+    }
+    if (STATE.tour) { stepAutoTour(dt); dirty = true; }
+    else if (FLY) {
+      const k = Math.min(1, dt * 7.0);
+      let dy = FLY.yaw - CAM.yaw; while (dy > Math.PI) dy -= Math.PI*2; while (dy < -Math.PI) dy += Math.PI*2;
+      CAM.yaw += dy * k; CAM.pitch += (FLY.pitch - CAM.pitch) * k; CAM.dist += (FLY.dist - CAM.dist) * k; CAM.fov += (FLY.fov - CAM.fov) * k;
+      for (let i=0;i<3;i++) CAM.t[i] += (FLY.t[i] - CAM.t[i]) * k;
+      if (Math.abs(dy)<0.005 && Math.abs(FLY.dist-CAM.dist)<0.05) FLY = null;
+      dirty = true;
+    } else if (STATE.spin && !drag) { CAM.yaw += dt * 0.30; dirty = true; }
+    if (STATE.route !== 'off') { STATE.routeT = (STATE.routeT + dt * 0.085) % 1.0; dirty = true; }
+    if (dirty) draw();
+    requestAnimationFrame(tick);
+  }
+
+  // ==================== 11. Event Listeners ====================
+  function stopTour() { if (STATE.tour) { STATE.tour = false; document.getElementById('btnTour').classList.remove('amber-on'); document.getElementById('tourBanner').style.display = 'none'; } }
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+  canvas.addEventListener('mousedown', e => { stopTour(); FLY = null; drag = { x: e.clientX, y: e.clientY, pan: e.button===2||e.shiftKey }; canvas.classList.add('dragging'); });
+  window.addEventListener('mouseup', () => { drag = null; canvas.classList.remove('dragging'); });
+  window.addEventListener('mousemove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
+    if (drag.pan) {
+      const f=vNorm(vSub(CAM.t,camEye())), r=vNorm(vCross(f,[0,0,1])), u=vCross(r,f), k=CAM.dist*0.0014;
+      CAM.t = vAdd(CAM.t, vAdd(vMul(r, -dx*k), vMul(u, dy*k)));
+    } else { CAM.yaw -= dx * 0.0072; CAM.pitch = Math.max(-0.35, Math.min(1.54, CAM.pitch + dy * 0.0072)); }
+    draw();
+  });
+  canvas.addEventListener('wheel', e => { e.preventDefault(); stopTour(); FLY = null; CAM.dist = Math.max(4, Math.min(120, CAM.dist * Math.exp(e.deltaY*0.001))); draw(); }, { passive: false });
+
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { stopTour(); setModeUI(b.dataset.mode); draw(); }));
+  document.querySelectorAll('[data-tod]').forEach(b => b.addEventListener('click', () => { stopTour(); setTodUI(b.dataset.tod); draw(); }));
+  document.querySelectorAll('[data-floor]').forEach(b => b.addEventListener('click', () => {
+    stopTour(); STATE.floor = b.dataset.floor;
+    document.querySelectorAll('[data-floor]').forEach(x => x.classList.toggle('on', x === b));
+    if (STATE.floor !== 'all') { STATE.planFloor = parseInt(STATE.floor, 10); renderFloorplanSVG(); }
+    draw();
+  }));
+  document.querySelectorAll('[data-ptab]').forEach(b => b.addEventListener('click', () => { STATE.planFloor = parseInt(b.dataset.ptab, 10); renderFloorplanSVG(); }));
+  document.getElementById('btnPoster').addEventListener('click', () => { renderPosterModal(); document.getElementById('posterModal').classList.add('open'); });
+  document.getElementById('btnPosterClose').addEventListener('click', () => document.getElementById('posterModal').classList.remove('open'));
+  document.getElementById('posterModal').addEventListener('click', e => { if (e.target.id === 'posterModal') e.target.classList.remove('open'); });
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+    stopTour(); document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('on', x === b));
+    flyTo(VIEWS[b.dataset.view]); draw();
+  }));
+  document.getElementById('btnExplode').addEventListener('click', () => {
+    stopTour(); STATE.targetExplode = STATE.targetExplode > 0.1 ? 0.0 : 3.2;
+    if (STATE.targetExplode > 0.1 && CAM.dist < 40) flyTo({ yaw: CAM.yaw, pitch: 0.34, dist: 44, t: [4.4, -4.8, 9.2] });
+    else if (STATE.targetExplode === 0.0) flyTo({ yaw: CAM.yaw, pitch: CAM.pitch, dist: 34, t: [4.4, -4.8, 4.4] });
+    updateExplodeUI();
+  });
+  document.getElementById('rngExplode').addEventListener('input', e => {
+    stopTour(); STATE.targetExplode = parseInt(e.target.value, 10) / 10.0; updateExplodeUI();
+  });
+  document.getElementById('btnPlan').addEventListener('click', () => {
+    STATE.planOpen = !STATE.planOpen;
+    document.getElementById('btnPlan').classList.toggle('on', STATE.planOpen);
+    document.getElementById('planDock').classList.toggle('hidden', !STATE.planOpen);
+  });
+  document.getElementById('btnTour').addEventListener('click', () => {
+    STATE.tour = !STATE.tour; STATE.tourT = 0;
+    document.getElementById('btnTour').classList.toggle('amber-on', STATE.tour);
+    if (!STATE.tour) document.getElementById('tourBanner').style.display = 'none';
+  });
+  document.getElementById('btnSpin').addEventListener('click', () => { stopTour(); STATE.spin = !STATE.spin; updateSpinBtn(); });
+  document.getElementById('btnMore').addEventListener('click', () => {
+    const d = document.getElementById('moreDrawer'); d.classList.toggle('open');
+    document.getElementById('btnMore').classList.toggle('on', d.classList.contains('open'));
+  });
+  document.querySelectorAll('[data-route]').forEach(b => b.addEventListener('click', () => {
+    stopTour(); STATE.route = b.dataset.route; STATE.routeT = 0;
+    document.querySelectorAll('[data-route]').forEach(x => x.classList.toggle('on', x === b));
+    if (STATE.route !== 'off') { setModeUI('frost'); document.getElementById('planFoot').innerHTML = `<b>动线演示</b>：${ROUTES[STATE.route].name}`; }
+    renderFloorplanSVG(); draw();
+  }));
+  for (const [id, idx, lid] of [['clipX',0,'vClipX'],['clipY',1,'vClipY'],['clipZ',2,'vClipZ']]) {
+    document.getElementById(id).addEventListener('input', e => { STATE.clip[idx] = parseInt(e.target.value,10); document.getElementById(lid).textContent = STATE.clip[idx]+'%'; draw(); });
+  }
+  document.getElementById('btnClipReset').addEventListener('click', () => {
+    STATE.clip = [100,100,100];
+    for (const [id, lid] of [['clipX','vClipX'],['clipY','vClipY'],['clipZ','vClipZ']]) { document.getElementById(id).value = 100; document.getElementById(lid).textContent = '100%'; }
+    draw();
+  });
+  for (const [id, key] of [['optPins','pins'],['optWire','wire'],['optSign','sign'],['optPipe','pipe'],['optNb','nb']]) {
+    document.getElementById(id).addEventListener('change', e => { STATE[key] = e.target.checked; if (key==='pins' && !STATE.pins) document.getElementById('pinCard').style.display='none'; draw(); });
+  }
+  function setCleanState(st) {
+    STATE.cleanState = st % 3;
+    document.body.classList.remove('clean-pip', 'clean-pure');
+    const b = document.getElementById('tourBanner');
+    if (STATE.cleanState === 1) { document.body.classList.add('clean-pip'); b.textContent = '纯净画中画模式 · 左上角按钮或按 H 可恢复'; b.style.display='block'; setTimeout(()=>{ if(!STATE.tour) b.style.display='none'; }, 2200); }
+    else if (STATE.cleanState === 2) { document.body.classList.add('clean-pure'); b.textContent = '全净录屏模式 · 左上角按钮或按 H 可恢复'; b.style.display='block'; setTimeout(()=>{ if(!STATE.tour) b.style.display='none'; }, 2000); }
+    else { if (!STATE.tour) b.style.display='none'; }
+  }
+  function cycleClean() { setCleanState(STATE.cleanState + 1); }
+  document.getElementById('btnClean').addEventListener('click', cycleClean);
+  document.getElementById('btnToPure').addEventListener('click', () => setCleanState(2));
+  document.getElementById('btnRestoreUI').addEventListener('click', () => setCleanState(0));
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { document.getElementById('posterModal').classList.remove('open'); return; }
+    if (e.key==='h'||e.key==='H') cycleClean();
+    if (e.code==='Space') { e.preventDefault(); if (STATE.tour) stopTour(); else { STATE.spin=!STATE.spin; updateSpinBtn(); } }
+  });
+  window.addEventListener('resize', draw);
+
+  buildScene(); uploadParts(); renderFloorplanSVG(); draw();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

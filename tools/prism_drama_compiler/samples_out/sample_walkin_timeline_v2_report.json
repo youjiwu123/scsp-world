@@ -1,0 +1,133 @@
+{
+  "status": "PASS",
+  "staticGatesComplete": true,
+  "runtimeGatesPending": [
+    "G12",
+    "G14"
+  ],
+  "gates": {
+    "G01": {
+      "status": "PASS",
+      "issues": []
+    },
+    "G02": {
+      "status": "PASS",
+      "issues": []
+    },
+    "G03": {
+      "status": "PASS",
+      "issues": []
+    },
+    "G04": {
+      "status": "PASS",
+      "issues": []
+    },
+    "G05": {
+      "status": "PASS",
+      "issues": []
+    },
+    "G06": {
+      "status": "PASS",
+      "issues": []
+    },
+    "G07": {
+      "status": "PASS",
+      "issues": []
+    },
+    "G08": {
+      "status": "PASS",
+      "issues": []
+    },
+    "G09": {
+      "status": "PASS",
+      "issues": []
+    },
+    "G10": {
+      "status": "PASS",
+      "issues": []
+    },
+    "G11": {
+      "status": "PASS",
+      "issues": []
+    },
+    "G12": {
+      "status": "PENDING_STEP4_RUNTIME_REPLAY",
+      "issues": [],
+      "note": "Offline compiler bound native HAIR_*/Skirt_*/Necktie_* chains and Collider transforms; live 60Hz SDF penetration & bone-length checks require Step 3 Unity runtime replay."
+    },
+    "G13": {
+      "status": "PASS",
+      "issues": []
+    },
+    "G14": {
+      "status": "PENDING_STEP4_RUNTIME_REPLAY",
+      "issues": [],
+      "note": "Final rendered replay signoff is issued only after Step 3 Unity playback verifies live physics, sole drift, and rendered frames."
+    }
+  },
+  "autoRepairs": [],
+  "worstFrames": {
+    "minFloorMargin": {
+      "actor": "toru",
+      "frame": 0,
+      "marginM": 0.5686
+    },
+    "minObstacleClearance": {
+      "actor": "toru",
+      "frame": 0,
+      "clearanceM": 0.2631,
+      "obstacle": "Office_Living/Office_Living/Office_Living 1/furniture_wood/furniture_wood2",
+      "effectiveRadiusM": 0.34
+    },
+    "minPairClearance": {
+      "pair": [
+        "toru",
+        "fuyuko"
+      ],
+      "frame": 293,
+      "centerDistM": 1.3206,
+      "requiredM": 0.8651,
+      "clearanceM": 0.4555
+    },
+    "maxFootDrift": {
+      "actor": "toru",
+      "frame": 165,
+      "driftM": 0.0
+    },
+    "gazeExtrema": {
+      "maxEyeYaw": {
+        "actor": "toru",
+        "frame": 47,
+        "deg": 12.0,
+        "du": 0.075
+      },
+      "maxEyePitch": {
+        "actor": "toru",
+        "frame": 54,
+        "deg": -1.23,
+        "dv": 0.00793
+      },
+      "maxNeckYaw": {
+        "actor": "fuyuko",
+        "frame": 261,
+        "deg": -23.25
+      },
+      "maxNeckPitch": {
+        "actor": "toru",
+        "frame": 399,
+        "deg": -16.73
+      }
+    },
+    "maxAbsIrisUvDelta": {
+      "du": 0.075,
+      "dv": 0.00793
+    },
+    "channelConflicts": 0,
+    "cameraOccludedSamples": 0
+  },
+  "compilerVersion": "prism-drama-compiler-1.0.0",
+  "policyVersion": "prism-policy-v1.0-irisuv",
+  "jointCatalogSnapshot": "sha256_19ac0565aa83975c63a8ac0d28032b41453c74a814cbc80745b6fd79294731ae",
+  "scriptDigest": "sha256_a32e834394d98408d08683c67a690799f381c470c1645ed97e161a0c49efb125",
+  "previewTag": "PREVIEW_UNALIGNED"
+}

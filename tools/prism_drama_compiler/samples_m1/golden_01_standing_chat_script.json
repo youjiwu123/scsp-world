@@ -1,0 +1,49 @@
+{
+  "version": "1.1",
+  "catalog": "sha256_19ac0565aa83975c63a8ac0d28032b41453c74a814cbc80745b6fd79294731ae",
+  "duration": 720,
+  "seed": 283,
+  "speechMode": "previewCadence",
+  "scene": {
+    "id": "dioramabackground_0001_0101",
+    "time": "day",
+    "light": "office_day",
+    "camera": { "mode": "anchor", "key": "living_window_front" },
+    "props": [
+      { "key": "Office_pdesk", "visibility": "hidden", "category": "scene_toggle", "initialPlacement": "sceneStatic" }
+    ]
+  },
+  "cast": [
+    { "id": "fuyuko", "character": "18", "costume": "718001", "anchor": "stage_right", "facing": "toward_stage_left", "posture": "stand", "dressAdmotPolicy": "none" },
+    { "id": "toru", "character": "20", "costume": "20032", "anchor": "stage_left", "facing": "toward_stage_right", "posture": "stand", "dressAdmotPolicy": "none" }
+  ],
+  "tracks": [
+    {
+      "actor": "fuyuko",
+      "move": [{ "start": 0, "end": 720, "kind": "hold" }],
+      "action": [{ "start": 90, "end": 430, "key": "chara_initial_wavehands01", "layer": "fullBody", "exitPolicy": "clipOut" }],
+      "lookAt": [{ "start": 12, "end": 720, "target": { "kind": "actorEyes", "id": "toru" }, "follow": "eyesFirst" }],
+      "expression": [
+        { "start": 0, "end": 160, "preset": "Preset_Reset_00" },
+        { "start": 160, "end": 300, "preset": "Preset_Smile_00" },
+        { "start": 300, "end": 720, "preset": "Preset_Reset_00" }
+      ],
+      "speech": [{ "start": 185, "end": 295, "line": "fu_greet_01", "text": "刚到吗？今天的排练准备好了没？", "pace": "normal" }]
+    },
+    {
+      "actor": "toru",
+      "move": [{ "start": 0, "end": 720, "kind": "hold" }],
+      "action": [{ "start": 320, "end": 395, "key": "00_Yes", "layer": "fullBody", "exitPolicy": "auto" }],
+      "lookAt": [
+        { "start": 0, "end": 36, "target": { "kind": "scenePoint", "id": "room_center" }, "follow": "eyesFirst" },
+        { "start": 36, "end": 720, "target": { "kind": "actorEyes", "id": "fuyuko" }, "follow": "eyesFirst" }
+      ],
+      "expression": [
+        { "start": 0, "end": 435, "preset": "Preset_Reset_00" },
+        { "start": 435, "end": 555, "preset": "Preset_Smile_00" },
+        { "start": 555, "end": 720, "preset": "Preset_Reset_00" }
+      ],
+      "speech": [{ "start": 345, "end": 510, "line": "to_reply_01", "text": "嗯，我也刚到。这就一起过去吧。", "pace": "normal" }]
+    }
+  ]
+}

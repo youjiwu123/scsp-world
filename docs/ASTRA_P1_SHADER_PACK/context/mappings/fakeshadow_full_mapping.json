@@ -1,0 +1,331 @@
+{
+  "shader_name": "Anim2D3D/FakeShadow",
+  "source_bundle": "Y2MJS5AMOBVV37UK7QV7ZFJGJY",
+  "keywords": [
+    "STEREO_INSTANCING_ON",
+    "UNITY_SINGLE_PASS_STEREO",
+    "STEREO_MULTIVIEW_ON",
+    "STEREO_CUBEMAP_RENDER_ON",
+    "DOTS_INSTANCING_ON"
+  ],
+  "properties": [
+    {
+      "name": "_Color",
+      "desc": "Multipy Color",
+      "type": 0,
+      "def": [
+        0.925000011920929,
+        0.699999988079071,
+        0.7400000095367432,
+        1.0
+      ]
+    },
+    {
+      "name": "_FakeShadowOffset",
+      "desc": "FakeShadowOffset",
+      "type": 2,
+      "def": [
+        0.006000000052154064,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_BlendSrcFactor",
+      "desc": "Src Factor (RGB)",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_BlendDstFactor",
+      "desc": "Dst Factor (RGB)",
+      "type": 2,
+      "def": [
+        3.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_BlendAlphaSrcFactor",
+      "desc": "Src Alpha Factor (A)",
+      "type": 2,
+      "def": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_BlendAlphaDstFactor",
+      "desc": "Dst Alpha Factor (A)",
+      "type": 2,
+      "def": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_ZWrite",
+      "desc": "ZWrite",
+      "type": 2,
+      "def": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_Cull",
+      "desc": "Culling",
+      "type": 2,
+      "def": [
+        2.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_StencilRef",
+      "desc": "Ref",
+      "type": 3,
+      "def": [
+        1.0,
+        0.0,
+        255.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_StencilReadMask",
+      "desc": "ReadMask",
+      "type": 3,
+      "def": [
+        255.0,
+        0.0,
+        255.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_StencilWriteMask",
+      "desc": "WriteMask",
+      "type": 3,
+      "def": [
+        255.0,
+        0.0,
+        255.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_StencilComp",
+      "desc": "Comp",
+      "type": 2,
+      "def": [
+        3.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_StencilPass",
+      "desc": "Pass",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_StencilFail",
+      "desc": "Fail",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_StencilZFail",
+      "desc": "ZFail",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "_CharacterIndex",
+      "desc": "Character Index",
+      "type": 2,
+      "def": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "passes": [
+    {
+      "index": 0,
+      "name": "Pass0",
+      "tags": {
+        "LIGHTMODE": "UniversalForward",
+        "QUEUE": "Transparent"
+      },
+      "state": {
+        "cull": 0.0,
+        "zWrite": 0.0,
+        "zTest": 4.0,
+        "srcBlend": 0.0,
+        "dstBlend": 0.0,
+        "stencilRef": 0.0
+      }
+    }
+  ],
+  "representatives_matched": [
+    {
+      "rep_file": "fakeshadow_VS_largest.asm",
+      "annotated_file": "fakeshadow_VS_largest_ANNOTATED.asm",
+      "pass": "[0] Pass0",
+      "tags": {
+        "LIGHTMODE": "UniversalForward",
+        "QUEUE": "Transparent"
+      },
+      "stage": "VS",
+      "sha256": "ccf084177a95375b15df21b56f456904643c3de3b8b16adec24a8e83f8d1061a",
+      "keyword_combos": [
+        []
+      ],
+      "cb_binds": {
+        "0": "$Globals",
+        "1": "UnityPerDraw",
+        "2": "UnityPerMaterial"
+      },
+      "tex_binds": {},
+      "buf_binds": {},
+      "cbs": {
+        "$Globals": {
+          "size": 4848,
+          "entries": [
+            {
+              "offset": 80,
+              "name": "_MainLightPosition",
+              "rows": 1,
+              "cols": 4,
+              "array": 0
+            },
+            {
+              "offset": 1248,
+              "name": "unity_MatrixVP",
+              "rows": 4,
+              "cols": 4,
+              "array": 0
+            }
+          ]
+        },
+        "UnityPerDraw": {
+          "size": 720,
+          "entries": [
+            {
+              "offset": 0,
+              "name": "unity_ObjectToWorld",
+              "rows": 4,
+              "cols": 4,
+              "array": 0
+            }
+          ]
+        },
+        "UnityPerMaterial": {
+          "size": 48,
+          "entries": [
+            {
+              "offset": 0,
+              "name": "_FakeShadowOffset",
+              "rows": 1,
+              "cols": 1,
+              "array": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "rep_file": "fakeshadow_PS_largest.asm",
+      "annotated_file": "fakeshadow_PS_largest_ANNOTATED.asm",
+      "pass": "[0] Pass0",
+      "tags": {
+        "LIGHTMODE": "UniversalForward",
+        "QUEUE": "Transparent"
+      },
+      "stage": "PS",
+      "sha256": "0b5a115673ef33fd6cffac864be217da799d362a29cdefafaf71f98e7ba2ef9a",
+      "keyword_combos": [
+        []
+      ],
+      "cb_binds": {
+        "0": "$Globals",
+        "1": "UnityPerMaterial"
+      },
+      "tex_binds": {},
+      "buf_binds": {
+        "0": "_DitherStrengthBuffer",
+        "1": "_WarpBoxInverseMatrices"
+      },
+      "cbs": {
+        "$Globals": {
+          "size": 4848,
+          "entries": [
+            {
+              "offset": 4836,
+              "name": "_WarpCubeCount",
+              "rows": 1,
+              "cols": 1,
+              "array": 0
+            }
+          ]
+        },
+        "UnityPerMaterial": {
+          "size": 48,
+          "entries": [
+            {
+              "offset": 16,
+              "name": "_Color",
+              "rows": 1,
+              "cols": 4,
+              "array": 0
+            },
+            {
+              "offset": 32,
+              "name": "_CharacterIndex",
+              "rows": 1,
+              "cols": 1,
+              "array": 0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,702 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://283world.local/schemas/prism_drama_script.schema.json",
+  "title": "PrismDramaScript",
+  "description": "Director Intent Layer schema (v1.0 backward-compatible + M1 v1.1 seated/admot/overlay/prop/posture extensions).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "catalog",
+    "duration",
+    "scene",
+    "cast",
+    "tracks"
+  ],
+  "properties": {
+    "version": {
+      "enum": [
+        "1.0",
+        "1.1"
+      ]
+    },
+    "catalog": {
+      "$ref": "#/$defs/id"
+    },
+    "duration": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647,
+      "default": 0
+    },
+    "speechMode": {
+      "enum": [
+        "audioAligned",
+        "previewCadence"
+      ],
+      "default": "audioAligned"
+    },
+    "scene": {
+      "$ref": "#/$defs/scene"
+    },
+    "cast": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/actor"
+      },
+      "minItems": 1
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/track"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,95}$"
+    },
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "topY"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "tabletop",
+            "desk",
+            "seat",
+            "counter",
+            "floor"
+          ]
+        },
+        "sceneObjectName": {
+          "$ref": "#/$defs/id"
+        },
+        "topY": {
+          "type": "number"
+        },
+        "boundsMin": {
+          "$ref": "#/$defs/vec3"
+        },
+        "boundsMax": {
+          "$ref": "#/$defs/vec3"
+        },
+        "allowActorAnchorAdjust": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "sceneProp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "visibility"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/id"
+        },
+        "visibility": {
+          "enum": [
+            "visible",
+            "hidden"
+          ]
+        },
+        "propAsset": {
+          "$ref": "#/$defs/id"
+        },
+        "category": {
+          "enum": [
+            "mug_cup",
+            "phone",
+            "paper_script",
+            "book",
+            "mic",
+            "umbrella",
+            "scene_toggle",
+            "other"
+          ]
+        },
+        "initialPlacement": {
+          "enum": [
+            "sceneStatic",
+            "surface",
+            "actorHand",
+            "hidden"
+          ],
+          "default": "sceneStatic"
+        },
+        "surfaceId": {
+          "$ref": "#/$defs/id"
+        },
+        "holderActor": {
+          "$ref": "#/$defs/id"
+        },
+        "holderHand": {
+          "enum": [
+            "right",
+            "left",
+            "both"
+          ]
+        },
+        "worldPos": {
+          "$ref": "#/$defs/vec3"
+        },
+        "yawDeg": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "gripPreset": {
+          "$ref": "#/$defs/id"
+        },
+        "liquidUpright": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "time",
+        "light",
+        "camera"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "time": {
+          "enum": [
+            "morning",
+            "day",
+            "dusk",
+            "night"
+          ]
+        },
+        "light": {
+          "$ref": "#/$defs/id"
+        },
+        "camera": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "key"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "anchor",
+                "rail"
+              ]
+            },
+            "key": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "props": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sceneProp"
+          },
+          "default": []
+        },
+        "surfaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/surface"
+          },
+          "default": []
+        }
+      }
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "character",
+        "costume",
+        "anchor",
+        "facing"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "character": {
+          "$ref": "#/$defs/id"
+        },
+        "costume": {
+          "$ref": "#/$defs/id"
+        },
+        "anchor": {
+          "$ref": "#/$defs/id"
+        },
+        "facing": {
+          "$ref": "#/$defs/id"
+        },
+        "posture": {
+          "enum": [
+            "stand",
+            "sit"
+          ],
+          "default": "stand"
+        },
+        "sitStyle": {
+          "enum": [
+            "auto",
+            "sitwait01",
+            "sitwait02",
+            "sitwait03",
+            "sitwait04",
+            "sitwait05",
+            "sitwait06"
+          ],
+          "default": "auto"
+        },
+        "seatSurfaceId": {
+          "$ref": "#/$defs/id"
+        },
+        "dressAdmotPolicy": {
+          "enum": [
+            "auto",
+            "none",
+            "explicit"
+          ],
+          "default": "auto"
+        },
+        "dressAdmotClip": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "move": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start",
+            "end",
+            "kind",
+            "to"
+          ],
+          "properties": {
+            "start": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "kind": {
+              "const": "walk"
+            },
+            "to": {
+              "$ref": "#/$defs/id"
+            },
+            "facing": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start",
+            "end",
+            "kind",
+            "facing"
+          ],
+          "properties": {
+            "start": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "kind": {
+              "const": "turn"
+            },
+            "facing": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start",
+            "end",
+            "kind"
+          ],
+          "properties": {
+            "start": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "kind": {
+              "const": "hold"
+            }
+          }
+        }
+      ]
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end",
+        "key"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "key": {
+          "$ref": "#/$defs/id"
+        },
+        "layer": {
+          "enum": [
+            "fullBody",
+            "upperBody",
+            "leftArm",
+            "rightArm",
+            "leftFingersOnly",
+            "rightFingersOnly",
+            "bothFingersOnly"
+          ],
+          "default": "fullBody"
+        },
+        "exitPolicy": {
+          "enum": [
+            "auto",
+            "clipOut",
+            "fadeToIdle"
+          ],
+          "default": "auto"
+        }
+      }
+    },
+    "propUse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end",
+        "propKey",
+        "hand",
+        "mode",
+        "gripPreset"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "propKey": {
+          "$ref": "#/$defs/id"
+        },
+        "hand": {
+          "enum": [
+            "right",
+            "left",
+            "both"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "pickupDrinkPutdown",
+            "pickupHoldPutdown",
+            "holdFromStart",
+            "pickupOnly",
+            "putdownOnly"
+          ]
+        },
+        "gripPreset": {
+          "$ref": "#/$defs/id"
+        },
+        "armActionKey": {
+          "$ref": "#/$defs/id"
+        },
+        "surfaceId": {
+          "$ref": "#/$defs/id"
+        },
+        "alignmentStrategy": {
+          "enum": [
+            "auto3Tier",
+            "tier1_actorAnchor",
+            "tier2_shortArmIk",
+            "tier3_cutawayOrHandheld"
+          ],
+          "default": "auto3Tier"
+        },
+        "pickupFrameHint": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "putdownFrameHint": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "postureAdjust": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "spinePitchDeg": {
+          "type": "number",
+          "minimum": -12,
+          "maximum": 12
+        },
+        "chestPitchDeg": {
+          "type": "number",
+          "minimum": -12,
+          "maximum": 12
+        },
+        "chestYawDeg": {
+          "type": "number",
+          "minimum": -20,
+          "maximum": 20
+        },
+        "shoulderRelaxDeg": {
+          "type": "number",
+          "minimum": -15,
+          "maximum": 15
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "lookAt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end",
+        "target"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "actorEyes",
+                "scenePoint",
+                "prop"
+              ]
+            },
+            "id": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "follow": {
+          "enum": [
+            "eyesFirst",
+            "keepFocus"
+          ],
+          "default": "eyesFirst"
+        }
+      }
+    },
+    "expression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end",
+        "preset"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "preset": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "speech": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end",
+        "line",
+        "text"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "pace": {
+          "enum": [
+            "slow",
+            "normal",
+            "brisk"
+          ],
+          "default": "normal"
+        }
+      }
+    },
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor"
+      ],
+      "properties": {
+        "actor": {
+          "$ref": "#/$defs/id"
+        },
+        "move": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/move"
+          },
+          "default": []
+        },
+        "action": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          },
+          "default": []
+        },
+        "propUse": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/propUse"
+          },
+          "default": []
+        },
+        "postureAdjust": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/postureAdjust"
+          },
+          "default": []
+        },
+        "lookAt": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lookAt"
+          },
+          "default": []
+        },
+        "expression": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/expression"
+          },
+          "default": []
+        },
+        "speech": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/speech"
+          },
+          "default": []
+        }
+      }
+    }
+  }
+}

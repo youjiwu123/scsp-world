@@ -1,0 +1,1215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://283world.local/schemas/prism_drama_timeline.schema.json",
+  "title": "PrismDramaTimeline",
+  "description": "7-Layer Deterministic Compiled Driver Layer schema (backward-compatible with DramaTimeline v2.0; frozen M1 v2.1 adds AvatarMask overlays, Hips admot skirt additive + cloth mute, world-space 1x props with Mode B palmScale, short-window Arm IK + C1 tabletop clearance arc, full HumanoidTransformOffset excluding channel-colliding hips/neck/head, and G7 tabletop clearance contract).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "planVersion",
+    "compilerVersion",
+    "policyVersion",
+    "jointCatalogSnapshot",
+    "catalogDigests",
+    "scriptDigest",
+    "seed",
+    "fps",
+    "durationFrames",
+    "speechMode",
+    "gateStatus",
+    "scene",
+    "cameraEvents",
+    "actors"
+  ],
+  "properties": {
+    "planVersion": {
+      "enum": [
+        "2.0",
+        "2.1"
+      ]
+    },
+    "compilerVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policyVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "jointCatalogSnapshot": {
+      "type": "string",
+      "minLength": 1
+    },
+    "catalogDigests": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "required": [
+        "scene",
+        "actions",
+        "faceAndRig"
+      ]
+    },
+    "scriptDigest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fps": {
+      "const": 60
+    },
+    "durationFrames": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "speechMode": {
+      "enum": [
+        "audioAligned",
+        "previewCadence"
+      ]
+    },
+    "previewTag": {
+      "type": "string"
+    },
+    "gateStatus": {
+      "enum": [
+        "PASS",
+        "BLOCKED"
+      ]
+    },
+    "framePipelineOrder": {
+      "description": "Frozen 7-layer deterministic evaluation order proven in M0 (must match PrismDramaCharacterRig execution order).",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 6,
+      "maxItems": 8
+    },
+    "tabletopClearanceG7": {
+      "$ref": "#/$defs/tabletopClearanceG7"
+    },
+    "scene": {
+      "$ref": "#/$defs/compiledScene"
+    },
+    "cameraEvents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cameraEvent"
+      },
+      "minItems": 1
+    },
+    "sharedCurves": {
+      "type": "object"
+    },
+    "propTimelineEvents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/propTimelineEvent"
+      },
+      "default": []
+    },
+    "actors": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/compiledActor"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,95}$"
+    },
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "vec2": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "quat": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "keyframe4": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "tabletopClearanceG7": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "sleeveRadiusM",
+        "fingerRadiusM",
+        "minAllowedClearanceMm"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "sleeveRadiusM": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 0.06
+        },
+        "wristRadiusM": {
+          "type": "number",
+          "minimum": 0.012,
+          "maximum": 0.035,
+          "default": 0.018
+        },
+        "ulnarPalmRadiusM": {
+          "type": "number",
+          "minimum": 0.008,
+          "maximum": 0.025,
+          "default": 0.012
+        },
+        "fingerRadiusM": {
+          "type": "number",
+          "minimum": 0.003,
+          "maximum": 0.01
+        },
+        "minAllowedClearanceMm": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "checkedSurfaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "compiledScene": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "time",
+        "light",
+        "camera",
+        "groundY"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "time": {
+          "enum": [
+            "morning",
+            "day",
+            "dusk",
+            "night"
+          ]
+        },
+        "light": {
+          "$ref": "#/$defs/id"
+        },
+        "camera": {
+          "type": "object",
+          "required": [
+            "mode",
+            "key"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "anchor",
+                "rail"
+              ]
+            },
+            "key": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "props": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "surfaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "topY",
+              "boundsMin",
+              "boundsMax"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "kind": {
+                "enum": [
+                  "tabletop",
+                  "desk",
+                  "seat",
+                  "counter",
+                  "floor"
+                ]
+              },
+              "sceneObjectName": {
+                "$ref": "#/$defs/id"
+              },
+              "topY": {
+                "type": "number"
+              },
+              "boundsMin": {
+                "$ref": "#/$defs/vec3"
+              },
+              "boundsMax": {
+                "$ref": "#/$defs/vec3"
+              }
+            }
+          }
+        },
+        "groundY": {
+          "type": "number"
+        },
+        "scenePoints": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/vec3"
+          }
+        }
+      }
+    },
+    "cameraEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shotId",
+        "startFrame",
+        "endFrame",
+        "shotType",
+        "framedActors",
+        "posStart",
+        "posEnd",
+        "aimStart",
+        "aimEnd",
+        "fovStart",
+        "fovEnd",
+        "nearClip",
+        "easing",
+        "swayReset"
+      ],
+      "properties": {
+        "shotId": {
+          "$ref": "#/$defs/id"
+        },
+        "startFrame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endFrame": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "shotType": {
+          "type": "string"
+        },
+        "framedActors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "posStart": {
+          "$ref": "#/$defs/vec3"
+        },
+        "posEnd": {
+          "$ref": "#/$defs/vec3"
+        },
+        "aimStart": {
+          "$ref": "#/$defs/vec3"
+        },
+        "aimEnd": {
+          "$ref": "#/$defs/vec3"
+        },
+        "fovStart": {
+          "type": "number",
+          "minimum": 10.0,
+          "maximum": 36.0
+        },
+        "fovEnd": {
+          "type": "number",
+          "minimum": 10.0,
+          "maximum": 36.0
+        },
+        "nearClip": {
+          "type": "number",
+          "minimum": 0.02
+        },
+        "easing": {
+          "enum": [
+            "linear",
+            "smoothstep"
+          ]
+        },
+        "swayReset": {
+          "type": "boolean"
+        },
+        "dofEnabled": {
+          "type": "boolean"
+        },
+        "dofFocusActor": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "bodyEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "startFrame",
+        "endFrame",
+        "clip",
+        "hash",
+        "clipOffsetFrame",
+        "loop",
+        "transitionFrames",
+        "rate",
+        "rootMotionSource",
+        "role"
+      ],
+      "properties": {
+        "startFrame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endFrame": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clipOffsetFrame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "transitionFrames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rate": {
+          "type": "number",
+          "minimum": 25,
+          "maximum": 200
+        },
+        "rootMotionSource": {
+          "enum": [
+            "inPlace",
+            "hipsCurve",
+            "seatedAnchor"
+          ]
+        },
+        "role": {
+          "type": "string"
+        },
+        "applyFootIK": {
+          "type": "boolean",
+          "default": true
+        },
+        "interruptOutClip": {
+          "type": "string"
+        },
+        "interruptOutHash": {
+          "type": "string"
+        },
+        "anchorWorldPos": {
+          "$ref": "#/$defs/vec3"
+        },
+        "anchorWorldYawDeg": {
+          "type": "number"
+        },
+        "clipEndLocalHipsXZ": {
+          "$ref": "#/$defs/vec2"
+        },
+        "clipStartLocalYawDeg": {
+          "type": "number"
+        },
+        "exitFallback": {
+          "enum": [
+            "clipOut",
+            "fadeToIdle",
+            "none"
+          ]
+        }
+      }
+    },
+    "overlayEvent": {
+      "description": "Layer 1-2 AvatarMask PlayableGraph overlay. M0 safety contract: hand-only overlays MUST use pure FingersOnly masks (HandIK disabled) to prevent wrist yank.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layerIndex",
+        "mask",
+        "allowHandIK",
+        "startFrame",
+        "endFrame",
+        "clip",
+        "hash",
+        "loop",
+        "fadeInFrames",
+        "fadeOutFrames",
+        "rate"
+      ],
+      "properties": {
+        "layerIndex": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "mask": {
+          "enum": [
+            "UpperBody",
+            "LeftShoulder",
+            "RightShoulder",
+            "LeftFingersOnly",
+            "RightFingersOnly",
+            "BothFingersOnly",
+            "Neck"
+          ]
+        },
+        "allowHandIK": {
+          "const": false
+        },
+        "startFrame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endFrame": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clipOffsetFrame": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "fadeInFrames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fadeOutFrames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rate": {
+          "type": "number",
+          "minimum": 50,
+          "maximum": 150
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 1.0
+        },
+        "role": {
+          "type": "string"
+        }
+      }
+    },
+    "armIkEvent": {
+      "description": "Layer 3A Short-window analytical 2-Bone Arm IK with M0-verified elbow-pole Slerp, C1 tabletop clearance arc, and +18mm vertical lift/set-down.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hand",
+        "phase",
+        "startFrame",
+        "contactFrame",
+        "endFrame",
+        "targetHandWorldPos",
+        "targetHandWorldRot",
+        "elbowPoleWorldDir",
+        "maxReachRatio",
+        "ikHalfWindowFrames",
+        "orientSlerpFrames"
+      ],
+      "properties": {
+        "hand": {
+          "enum": [
+            "right",
+            "left"
+          ]
+        },
+        "phase": {
+          "enum": [
+            "pickup",
+            "putdown",
+            "touch"
+          ]
+        },
+        "propKey": {
+          "$ref": "#/$defs/id"
+        },
+        "surfaceId": {
+          "$ref": "#/$defs/id"
+        },
+        "startFrame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "contactFrame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endFrame": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "targetHandWorldPos": {
+          "$ref": "#/$defs/vec3"
+        },
+        "targetHandWorldRot": {
+          "$ref": "#/$defs/quat"
+        },
+        "elbowPoleWorldDir": {
+          "$ref": "#/$defs/vec3"
+        },
+        "maxReachRatio": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 0.96
+        },
+        "rawOffsetCm": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 18.0
+        },
+        "ikHalfWindowFrames": {
+          "type": "integer",
+          "minimum": 6,
+          "maximum": 20
+        },
+        "orientSlerpFrames": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 24
+        },
+        "slerpBothBonesAndPole": {
+          "const": true
+        },
+        "contactFrameSource": {
+          "enum": [
+            "autoHeightCrossing",
+            "clipNominal",
+            "directorHint"
+          ]
+        },
+        "clearanceArc": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "emptyHandWindowFrames",
+            "fullWeightHoldFrames",
+            "emptyHandOffsetWorld",
+            "verticalContactLiftM"
+          ],
+          "properties": {
+            "emptyHandWindowFrames": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 36
+            },
+            "fullWeightHoldFrames": {
+              "type": "integer",
+              "minimum": 6,
+              "maximum": 24
+            },
+            "emptyHandOffsetWorld": {
+              "$ref": "#/$defs/vec3"
+            },
+            "verticalContactLiftM": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 0.05
+            }
+          }
+        }
+      }
+    },
+    "fingerChainOffset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "proximal": {
+          "$ref": "#/$defs/vec3"
+        },
+        "intermediate": {
+          "$ref": "#/$defs/vec3"
+        },
+        "distal": {
+          "$ref": "#/$defs/vec3"
+        }
+      }
+    },
+    "handFingersOffset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "thumb": {
+          "$ref": "#/$defs/fingerChainOffset"
+        },
+        "index": {
+          "$ref": "#/$defs/fingerChainOffset"
+        },
+        "middle": {
+          "$ref": "#/$defs/fingerChainOffset"
+        },
+        "ring": {
+          "$ref": "#/$defs/fingerChainOffset"
+        },
+        "little": {
+          "$ref": "#/$defs/fingerChainOffset"
+        }
+      }
+    },
+    "upperBodyBoneOffsets": {
+      "description": "Absorbed from Step 1 ADV v2 audit (15 ob_* episodes): official HumanoidTransformOffset non-finger slots. Strictly EXCLUDES hips (owned by Layer 0 rootMotion) and neck/head (owned by Layer 7 LookAt + faceactEvents) to guarantee zero channel collision.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "spine": {
+          "$ref": "#/$defs/vec3"
+        },
+        "chest": {
+          "$ref": "#/$defs/vec3"
+        },
+        "upperChest": {
+          "$ref": "#/$defs/vec3"
+        },
+        "leftShoulder": {
+          "$ref": "#/$defs/vec3"
+        },
+        "leftUpperArm": {
+          "$ref": "#/$defs/vec3"
+        },
+        "leftLowerArm": {
+          "$ref": "#/$defs/vec3"
+        },
+        "leftHand": {
+          "$ref": "#/$defs/vec3"
+        },
+        "rightShoulder": {
+          "$ref": "#/$defs/vec3"
+        },
+        "rightUpperArm": {
+          "$ref": "#/$defs/vec3"
+        },
+        "rightLowerArm": {
+          "$ref": "#/$defs/vec3"
+        },
+        "rightHand": {
+          "$ref": "#/$defs/vec3"
+        }
+      }
+    },
+    "humanoidOffsetEvent": {
+      "description": "Layer 4 LateUpdate HumanoidTransformOffset (15-finger HumanBodyBones offsets + optional upper-body/arm micro-offsets).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "startFrame",
+        "endFrame",
+        "fadeInFrames",
+        "fadeOutFrames",
+        "source",
+        "resolveViaHumanBodyBones"
+      ],
+      "properties": {
+        "startFrame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endFrame": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fadeInFrames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fadeOutFrames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source": {
+          "enum": [
+            "gripPreset",
+            "postureAdjust",
+            "adv2Reference"
+          ]
+        },
+        "gripPresetId": {
+          "$ref": "#/$defs/id"
+        },
+        "resolveViaHumanBodyBones": {
+          "const": true
+        },
+        "fingerCurlScale": {
+          "description": "M0 locked optional parameter (default 1.0; NOT forced by Mode B palmScale).",
+          "type": "number",
+          "minimum": 0.85,
+          "maximum": 1.15,
+          "default": 1.0
+        },
+        "leftFingers": {
+          "$ref": "#/$defs/handFingersOffset"
+        },
+        "rightFingers": {
+          "$ref": "#/$defs/handFingersOffset"
+        },
+        "upperBodyOffsets": {
+          "$ref": "#/$defs/upperBodyBoneOffsets"
+        }
+      }
+    },
+    "dressAdditiveEvent": {
+      "description": "Layer 5 Persistent Hips-level Generic admot_dress_sitwait* paired with L1-B cloth skirt mute so hair/necktie physics coexists.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "startFrame",
+        "endFrame",
+        "clip",
+        "hash",
+        "bindBone",
+        "muteClothSkirtGroups",
+        "keepHairNecktieClothActive"
+      ],
+      "properties": {
+        "startFrame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endFrame": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bindBone": {
+          "const": "Hips"
+        },
+        "loop": {
+          "type": "boolean",
+          "default": true
+        },
+        "muteClothSkirtGroups": {
+          "const": true
+        },
+        "keepHairNecktieClothActive": {
+          "const": true
+        },
+        "disableRootAnimatorDuringEval": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "propTimelineEvent": {
+      "description": "Layer 3B World-space prop synchronization (NEVER SetParent to hand; worldScale locked to [1,1,1]; Mode B palmScale * p_palm + p_prop).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "propKey",
+        "propAsset",
+        "startFrame",
+        "endFrame",
+        "state",
+        "worldScaleLocked"
+      ],
+      "properties": {
+        "propKey": {
+          "$ref": "#/$defs/id"
+        },
+        "propAsset": {
+          "$ref": "#/$defs/id"
+        },
+        "startFrame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endFrame": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "enum": [
+            "surface",
+            "held",
+            "hidden"
+          ]
+        },
+        "worldScaleLocked": {
+          "type": "array",
+          "items": {
+            "const": 1.0
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "surfaceId": {
+          "$ref": "#/$defs/id"
+        },
+        "surfaceWorldPos": {
+          "$ref": "#/$defs/vec3"
+        },
+        "surfaceWorldRot": {
+          "$ref": "#/$defs/quat"
+        },
+        "holderActor": {
+          "$ref": "#/$defs/id"
+        },
+        "hand": {
+          "enum": [
+            "right",
+            "left",
+            "both"
+          ]
+        },
+        "gripPresetId": {
+          "$ref": "#/$defs/id"
+        },
+        "alignmentTier": {
+          "enum": [
+            "tier1_actorAnchor",
+            "tier2_shortArmIk",
+            "tier3_cutawayOrHandheld"
+          ]
+        },
+        "palmScaleMode": {
+          "const": "modeB_palmScaled"
+        },
+        "palmScaleApplied": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.2
+        },
+        "pPalmRefM": {
+          "$ref": "#/$defs/vec3"
+        },
+        "pPropFixedM": {
+          "$ref": "#/$defs/vec3"
+        },
+        "handleHoleAnchorLocalM": {
+          "$ref": "#/$defs/vec3"
+        },
+        "gripLocalPropRot": {
+          "$ref": "#/$defs/quat"
+        },
+        "orientSlerpInFrames": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "orientSlerpOutFrames": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "uprightConstraintWeightCarry": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "uprightConstraintWeightSip": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    "bodyMetrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "officialHeightCm",
+        "worldPalmLenM",
+        "refPalmLenM",
+        "palmScaleRatio"
+      ],
+      "properties": {
+        "officialHeightCm": {
+          "type": "number",
+          "minimum": 130,
+          "maximum": 195
+        },
+        "worldPalmLenM": {
+          "type": "number",
+          "minimum": 0.04,
+          "maximum": 0.08
+        },
+        "refPalmLenM": {
+          "const": 0.05932
+        },
+        "palmScaleRatio": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.2
+        },
+        "rightHandLossyScale": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 1.2
+        }
+      }
+    },
+    "compiledActor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "character",
+        "costume",
+        "prefab",
+        "eyeHeightM",
+        "initialPose",
+        "eyeLookAtDriver",
+        "bodyEvents",
+        "faceEvents",
+        "faceactEvents",
+        "lipEvents",
+        "lookAtEvents",
+        "blinkPolicy"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "character": {
+          "$ref": "#/$defs/id"
+        },
+        "costume": {
+          "$ref": "#/$defs/id"
+        },
+        "prefab": {
+          "type": "string",
+          "minLength": 1
+        },
+        "eyeHeightM": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2.2
+        },
+        "bodyMetrics": {
+          "$ref": "#/$defs/bodyMetrics"
+        },
+        "initialPose": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pos",
+            "yawDeg"
+          ],
+          "properties": {
+            "pos": {
+              "$ref": "#/$defs/vec3"
+            },
+            "yawDeg": {
+              "type": "number"
+            },
+            "posture": {
+              "enum": [
+                "stand",
+                "sit"
+              ]
+            },
+            "reclineDeg": {
+              "type": "number",
+              "minimum": -20,
+              "maximum": 20
+            },
+            "seatedLegIk": {
+              "type": "boolean"
+            }
+          }
+        },
+        "eyeLookAtDriver": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "mode",
+            "boneRotationForbidden",
+            "calibration"
+          ],
+          "properties": {
+            "mode": {
+              "const": "materialIrisUV"
+            },
+            "boneRotationForbidden": {
+              "const": true
+            },
+            "calibration": {
+              "type": "object"
+            }
+          }
+        },
+        "bodyEvents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bodyEvent"
+          },
+          "minItems": 1
+        },
+        "upperBodyEvents": {
+          "description": "Legacy v2.0 empty placeholder; v2.1 uses overlayEvents for all AvatarMask layers.",
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "overlayEvents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/overlayEvent"
+          },
+          "default": []
+        },
+        "armIkEvents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/armIkEvent"
+          },
+          "default": []
+        },
+        "humanoidOffsetEvents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/humanoidOffsetEvent"
+          },
+          "default": []
+        },
+        "dressAdditiveEvents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dressAdditiveEvent"
+          },
+          "default": []
+        },
+        "faceEvents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "startFrame",
+              "endFrame",
+              "channel",
+              "preset",
+              "weights"
+            ]
+          }
+        },
+        "faceactEvents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "actionID",
+              "startFrame",
+              "endFrame"
+            ]
+          }
+        },
+        "lipEvents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "line",
+              "startFrame",
+              "endFrame",
+              "text",
+              "mode"
+            ]
+          }
+        },
+        "lookAtEvents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "startFrame",
+              "endFrame",
+              "target",
+              "follow"
+            ]
+          }
+        },
+        "blinkPolicy": {
+          "type": "object",
+          "required": [
+            "enabled",
+            "seed",
+            "minIntervalFrames",
+            "maxIntervalFrames",
+            "suppressIntervals"
+          ]
+        }
+      }
+    }
+  }
+}

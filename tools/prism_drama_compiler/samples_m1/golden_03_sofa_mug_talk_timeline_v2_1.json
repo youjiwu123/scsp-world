@@ -1,0 +1,338 @@
+{
+  "planVersion": "2.1",
+  "compilerVersion": "prism-drama-compiler-2.1.0-m1-golden",
+  "policyVersion": "prism-policy-v2.1-7layer-m0-verified",
+  "jointCatalogSnapshot": "sha256_19ac0565aa83975c63a8ac0d28032b41453c74a814cbc80745b6fd79294731ae",
+  "catalogDigests": {
+    "scene": "sha256_c61e136499a161d9c62c46544720520a0c5a16ba0c5318f8a3141b4bafb29308",
+    "actions": "sha256_be85d5b13ee9fb48c0cbbf253286be94f5b79d2b1637f12a7b17895ba639df44",
+    "faceAndRig": "sha256_91fc2ddb3ad31f8f40dbd467869ecfe5e3f0fd58f88c2d04823438e21859e105"
+  },
+  "scriptDigest": "sha256_m1_golden_03_sofa_mug_talk",
+  "seed": 283,
+  "fps": 60,
+  "durationFrames": 365,
+  "speechMode": "previewCadence",
+  "previewTag": "PREVIEW_UNALIGNED",
+  "gateStatus": "PASS",
+  "framePipelineOrder": [
+    "L0_PlayableGraph_FullBody",
+    "L1_2_PlayableGraph_AvatarMask_Overlays",
+    "L3A_ShortWindow_ArmIK_ClearanceArc",
+    "L4_LateUpdate_HumanoidTransformOffset",
+    "L3B_WorldSpace_PropSync_ModeB_PalmScale",
+    "L6_7_LookAt_IrisUV_Face_Lip_Twist",
+    "L5_L1BCloth_And_Hips_Admot_Skirt"
+  ],
+  "tabletopClearanceG7": {
+    "enabled": true,
+    "sleeveRadiusM": 0.032,
+    "wristRadiusM": 0.018,
+    "ulnarPalmRadiusM": 0.012,
+    "fingerRadiusM": 0.0045,
+    "minAllowedClearanceMm": 0.0,
+    "checkedSurfaces": ["sofa_side_table"]
+  },
+  "scene": {
+    "id": "dioramabackground_0001_0101",
+    "time": "day",
+    "light": "office_day",
+    "camera": { "mode": "anchor", "key": "sofa_conversation_front" },
+    "props": [{ "key": "fuyuko_mug", "visibility": "visible" }],
+    "surfaces": [
+      {
+        "id": "sofa_side_table",
+        "kind": "tabletop",
+        "sceneObjectName": "table_wood1",
+        "topY": 0.579,
+        "boundsMin": [0.611, 0.228, -1.847],
+        "boundsMax": [1.275, 0.579, -1.183]
+      }
+    ],
+    "groundY": -0.001008,
+    "scenePoints": {
+      "camera_front": [1.12, 1.079, 0.55]
+    }
+  },
+  "cameraEvents": [
+    {
+      "shotId": "shot_01_sofa_tea_wide",
+      "startFrame": 0,
+      "endFrame": 365,
+      "shotType": "MediumSeat",
+      "framedActors": ["fuyuko"],
+      "posStart": [1.12, 1.079, 0.55],
+      "posEnd": [1.08, 1.074, 0.48],
+      "aimStart": [0.40, 0.619, -1.55],
+      "aimEnd": [0.40, 0.625, -1.55],
+      "fovStart": 24.0,
+      "fovEnd": 23.4,
+      "nearClip": 0.15,
+      "easing": "smoothstep",
+      "swayReset": true,
+      "dofEnabled": true,
+      "dofFocusActor": "fuyuko"
+    }
+  ],
+  "propTimelineEvents": [
+    {
+      "propKey": "fuyuko_mug",
+      "propAsset": "ob_10560_mug.fbx",
+      "startFrame": 0,
+      "endFrame": 52,
+      "state": "surface",
+      "worldScaleLocked": [1.0, 1.0, 1.0],
+      "surfaceId": "sofa_side_table",
+      "surfaceWorldPos": [0.671, 0.579, -1.797],
+      "surfaceWorldRot": [0.0, 0.1908, 0.0, 0.9816]
+    },
+    {
+      "propKey": "fuyuko_mug",
+      "propAsset": "ob_10560_mug.fbx",
+      "startFrame": 52,
+      "endFrame": 240,
+      "state": "held",
+      "worldScaleLocked": [1.0, 1.0, 1.0],
+      "holderActor": "fuyuko",
+      "hand": "right",
+      "gripPresetId": "Grip_Mug_R_ob10560",
+      "alignmentTier": "tier2_shortArmIk",
+      "palmScaleMode": "modeB_palmScaled",
+      "palmScaleApplied": 1.0,
+      "pPalmRefM": [0.0085, 0.0720, 0.0110],
+      "pPropFixedM": [-0.0438, -0.0395, 0.0],
+      "handleHoleAnchorLocalM": [0.0438, 0.0395, 0.0],
+      "gripLocalPropRot": [0.0, 0.0, 0.0, 1.0],
+      "orientSlerpInFrames": 16,
+      "orientSlerpOutFrames": 16,
+      "uprightConstraintWeightCarry": 0.95,
+      "uprightConstraintWeightSip": 0.78
+    },
+    {
+      "propKey": "fuyuko_mug",
+      "propAsset": "ob_10560_mug.fbx",
+      "startFrame": 240,
+      "endFrame": 365,
+      "state": "surface",
+      "worldScaleLocked": [1.0, 1.0, 1.0],
+      "surfaceId": "sofa_side_table",
+      "surfaceWorldPos": [0.671, 0.579, -1.797],
+      "surfaceWorldRot": [0.0, 0.1908, 0.0, 0.9816]
+    }
+  ],
+  "actors": {
+    "fuyuko": {
+      "id": "fuyuko",
+      "character": "18",
+      "costume": "718001",
+      "prefab": "Assets/_PRISM/Generated/Characters/m_dress_0021_18pl01_00_m_hair_18_001_00000.prefab",
+      "eyeHeightM": 1.12,
+      "bodyMetrics": {
+        "officialHeightCm": 163,
+        "worldPalmLenM": 0.05932,
+        "refPalmLenM": 0.05932,
+        "palmScaleRatio": 1.0,
+        "rightHandLossyScale": 0.945
+      },
+      "initialPose": {
+        "pos": [0.42, -0.016, -1.92],
+        "yawDeg": 0.0,
+        "posture": "sit",
+        "reclineDeg": -8.0,
+        "seatedLegIk": true
+      },
+      "eyeLookAtDriver": {
+        "mode": "materialIrisUV",
+        "boneRotationForbidden": true,
+        "calibration": { "yawDegToDu": 0.00625, "pitchDegToDv": 0.00643, "maxYawDeg": 12.0, "maxPitchDeg": 7.0, "maxAbsDu": 0.075, "maxAbsDv": 0.045 }
+      },
+      "bodyEvents": [
+        {
+          "startFrame": 0,
+          "endFrame": 365,
+          "clip": "chara_initial_sitwait06_lp",
+          "hash": "Z54WJMIVDW74EB4FLM4UDVPIQI",
+          "clipOffsetFrame": 0,
+          "loop": true,
+          "transitionFrames": 0,
+          "rate": 100,
+          "rootMotionSource": "seatedAnchor",
+          "role": "seated_idle_base",
+          "applyFootIK": true
+        }
+      ],
+      "overlayEvents": [
+        {
+          "layerIndex": 1,
+          "mask": "RightShoulder",
+          "allowHandIK": false,
+          "startFrame": 10,
+          "endFrame": 160,
+          "clip": "chara_initial_drinkr_01_in",
+          "hash": "5OQ5WQBV7CYXRLYXFTD6NJEUIU",
+          "clipOffsetFrame": 0,
+          "loop": false,
+          "fadeInFrames": 14,
+          "fadeOutFrames": 14,
+          "rate": 100,
+          "weight": 1.0,
+          "role": "prop_arm_in"
+        },
+        {
+          "layerIndex": 1,
+          "mask": "RightShoulder",
+          "allowHandIK": false,
+          "startFrame": 160,
+          "endFrame": 205,
+          "clip": "chara_initial_drinkr_01_lp",
+          "hash": "SLWC7AJH2G7GPEIHJBDPFP53AA",
+          "clipOffsetFrame": 0,
+          "loop": true,
+          "fadeInFrames": 14,
+          "fadeOutFrames": 14,
+          "rate": 100,
+          "weight": 1.0,
+          "role": "prop_arm_sip_lp"
+        },
+        {
+          "layerIndex": 1,
+          "mask": "RightShoulder",
+          "allowHandIK": false,
+          "startFrame": 205,
+          "endFrame": 355,
+          "clip": "chara_initial_drinkr_01_out",
+          "hash": "3FZ6I7UF6K3RRP22KKMQWCHSLU",
+          "clipOffsetFrame": 0,
+          "loop": false,
+          "fadeInFrames": 14,
+          "fadeOutFrames": 14,
+          "rate": 100,
+          "weight": 1.0,
+          "role": "prop_arm_out"
+        },
+        {
+          "layerIndex": 2,
+          "mask": "RightFingersOnly",
+          "allowHandIK": false,
+          "startFrame": 44,
+          "endFrame": 248,
+          "clip": "chara_initial_takeb_far_lp",
+          "hash": "RS3U5BWMJ7MIA3AYELY43DLBNM",
+          "clipOffsetFrame": 30,
+          "loop": true,
+          "fadeInFrames": 8,
+          "fadeOutFrames": 8,
+          "rate": 100,
+          "weight": 1.0,
+          "role": "hand_grip_base"
+        }
+      ],
+      "armIkEvents": [
+        {
+          "hand": "right",
+          "phase": "pickup",
+          "propKey": "fuyuko_mug",
+          "surfaceId": "sofa_side_table",
+          "startFrame": 24,
+          "contactFrame": 52,
+          "endFrame": 64,
+          "targetHandWorldPos": [0.715, 0.619, -1.805],
+          "targetHandWorldRot": [0.0, 0.1908, 0.0, 0.9816],
+          "elbowPoleWorldDir": [0.822, -0.274, -0.493],
+          "maxReachRatio": 0.8859,
+          "rawOffsetCm": 7.06,
+          "ikHalfWindowFrames": 12,
+          "orientSlerpFrames": 16,
+          "slerpBothBonesAndPole": true,
+          "contactFrameSource": "clipNominal",
+          "clearanceArc": {
+            "emptyHandWindowFrames": 28,
+            "fullWeightHoldFrames": 16,
+            "emptyHandOffsetWorld": [-0.12, 0.08, -0.10],
+            "verticalContactLiftM": 0.018
+          }
+        },
+        {
+          "hand": "right",
+          "phase": "putdown",
+          "propKey": "fuyuko_mug",
+          "surfaceId": "sofa_side_table",
+          "startFrame": 228,
+          "contactFrame": 240,
+          "endFrame": 268,
+          "targetHandWorldPos": [0.715, 0.619, -1.805],
+          "targetHandWorldRot": [0.0, 0.1908, 0.0, 0.9816],
+          "elbowPoleWorldDir": [0.822, -0.274, -0.493],
+          "maxReachRatio": 0.8859,
+          "rawOffsetCm": 7.06,
+          "ikHalfWindowFrames": 12,
+          "orientSlerpFrames": 16,
+          "slerpBothBonesAndPole": true,
+          "contactFrameSource": "autoHeightCrossing",
+          "clearanceArc": {
+            "emptyHandWindowFrames": 28,
+            "fullWeightHoldFrames": 16,
+            "emptyHandOffsetWorld": [-0.14, 0.085, -0.11],
+            "verticalContactLiftM": 0.018
+          }
+        }
+      ],
+      "humanoidOffsetEvents": [
+        {
+          "startFrame": 44,
+          "endFrame": 248,
+          "fadeInFrames": 8,
+          "fadeOutFrames": 8,
+          "source": "gripPreset",
+          "gripPresetId": "Grip_Mug_R_ob10560",
+          "resolveViaHumanBodyBones": true,
+          "fingerCurlScale": 1.0,
+          "rightFingers": {
+            "thumb": { "proximal": [3.9, -18.2, -3.2], "intermediate": [3.0, 0.0, 3.0], "distal": [0.0, 0.0, -2.0] },
+            "index": { "proximal": [0.0, 0.0, -6.0], "intermediate": [0.0, 0.0, -34.0], "distal": [0.0, 0.0, -32.0] },
+            "middle": { "proximal": [0.0, 0.0, -8.0], "intermediate": [0.0, 0.0, -34.0], "distal": [0.0, 0.0, -32.0] },
+            "ring": { "proximal": [0.0, 0.0, -4.0], "intermediate": [0.0, 0.0, -22.0], "distal": [0.0, 0.0, -18.0] },
+            "little": { "proximal": [0.0, 10.0, 4.0], "intermediate": [0.0, 0.0, -16.0], "distal": [0.0, 0.0, -12.0] }
+          }
+        },
+        {
+          "startFrame": 10,
+          "endFrame": 355,
+          "fadeInFrames": 14,
+          "fadeOutFrames": 14,
+          "source": "postureAdjust",
+          "resolveViaHumanBodyBones": true,
+          "upperBodyOffsets": {
+            "chest": [2.0, 0.0, 0.0]
+          }
+        }
+      ],
+      "dressAdditiveEvents": [
+        {
+          "startFrame": 0,
+          "endFrame": 365,
+          "clip": "admot_dress_sitwait06_0021_18pl01",
+          "hash": "4JWPX6HLVFMSTNDRXFCSFEIJN4",
+          "bindBone": "Hips",
+          "loop": true,
+          "muteClothSkirtGroups": true,
+          "keepHairNecktieClothActive": true,
+          "disableRootAnimatorDuringEval": true
+        }
+      ],
+      "faceEvents": [
+        { "startFrame": 0, "endFrame": 160, "channel": "all", "preset": "Preset_Reset_00", "weights": { "eye_L_close": 0.0, "eye_R_close": 0.0 } },
+        { "startFrame": 160, "endFrame": 355, "channel": "all", "preset": "Preset_Smile_00", "weights": { "eye_L_smile": 0.75, "eye_R_smile": 0.75, "eyebrow_L_up": 0.17, "eyebrow_R_up": 0.17 } },
+        { "startFrame": 355, "endFrame": 365, "channel": "all", "preset": "Preset_Reset_00", "weights": { "eye_L_close": 0.0, "eye_R_close": 0.0 } }
+      ],
+      "faceactEvents": [],
+      "lipEvents": [
+        { "line": "fu_tea_chat_01", "startFrame": 215, "endFrame": 345, "text": "呼……刚泡好的红茶真香，制作人也稍微休息一下吧。", "mode": "previewCadence", "offsetFrame": 0, "lipWeight": 1.0 }
+      ],
+      "lookAtEvents": [
+        { "startFrame": 0, "endFrame": 365, "target": { "kind": "scenePoint", "id": "camera_front" }, "follow": "eyesFirst", "eyeLeadFrames": 18, "neckStartFrame": 18, "neckLerpFrames": 36 }
+      ],
+      "blinkPolicy": { "enabled": true, "seed": 283, "minIntervalFrames": 165, "maxIntervalFrames": 240, "suppressIntervals": [[160, 355]] }
+    }
+  }
+}

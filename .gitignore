@@ -1,0 +1,122 @@
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]serSettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+*.csproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+sysinfo.txt
+*.apk
+*.aab
+*.unitypackage
+*.app
+*.wlt
+
+# Local machine path overrides & internal agent notes
+gamepack_config.json
+local_dev_paths.json
+AGENTS.md
+
+# Heavy binary 3D / media / render outputs (keep git repo ultra-fast & clean)
+blender/renders/
+blender/textures/
+blender/exports/*.glb
+blender/exports/*.fbx
+blender/scenes/*.blend
+blender/scenes/*.blend1
+*.mp4
+*.mp3
+*.wav
+
+# Allow intentional small zip packs under docs/
+!docs/ASTRA_P1_SHADER_PACK/*.zip
+
+# Python / OS caches
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# ===== 283 World Public Repo：仅存开源本体代码与文档，一切第三方/游戏资源走网盘 =====
+# 玩家/开发者统一资源包中的运行时缓存目录（避免解压进 unity_283/ 后误提交）
+AssetCache/
+
+# 生成物 / 审片 / 上传包 / 临时工作目录
+_review_packs/
+_aistudio_upload_packs/
+_index/
+_share/
+_export/
+exports/
+renders/
+283_社区视频素材/
+unity_283/_gate_c1_captures/
+unity_283/.vscode/
+
+# 历史分析中间数据与工程模板残余
+docs/drama_catalog_v1/
+docs/**/_tmp_chrome_fp/
+unity_283/bootstrap_staging/
+unity_283/Assets/TutorialInfo/
+unity_283/Assets/TutorialInfo.meta
+
+# 开发资源内容（由网盘统一全量资源包中的 Assets/ 提供，含完整 .meta）
+unity_283/Assets/_PRISM/Generated/
+unity_283/Assets/_PRISM/Generated.meta
+unity_283/Assets/_PRISM/ImportedModels/
+unity_283/Assets/_PRISM/ImportedModels.meta
+unity_283/Assets/_PRISM/GamePack/StreamingData/
+unity_283/Assets/_PRISM/GamePack/StreamingData.meta
+unity_283/Assets/_PRISM/GamePack/Resources/Fonts/
+unity_283/Assets/_PRISM/GamePack/Resources/Fonts.meta
+unity_283/Assets/_PRISM/GamePack/Resources/BGM/
+unity_283/Assets/_PRISM/GamePack/Resources/BGM.meta
+unity_283/Assets/_PRISM/GamePack/Resources/UiSprites/
+unity_283/Assets/_PRISM/GamePack/Resources/UiSprites.meta
+unity_283/Assets/_PRISM/GamePack/Environment/Ext283_v42/textures/
+unity_283/Assets/_PRISM/GamePack/Environment/Ext283_v42/textures.meta
+unity_283/Assets/_PRISM/GamePack/Environment/Ext283_v42/luts/
+unity_283/Assets/_PRISM/GamePack/Environment/Ext283_v42/luts.meta
+unity_283/Assets/_PRISM/GamePack/Environment/Ext283_v42/*.fbx.meta
+unity_283/Assets/_PRISM/Character/Office0010DayReflection.asset
+unity_283/Assets/_PRISM/Character/Office0010DayReflection.asset.meta
+unity_283/Assets/_PRISM/Character/HairRingB.asset
+unity_283/Assets/_PRISM/Character/HairRingB.asset.meta
+
+# 通用二进制资源与字体后缀兜底
+*.png
+*.jpg
+*.jpeg
+*.tga
+*.psd
+*.exr
+*.hdr
+*.fbx
+*.ogg
+*.ttf
+*.otf
+*.ttc
+*.tflite
+*.dll
+*.db
+*.db-wal
+*.bdic
+*.pma
+*.cube
+*.log

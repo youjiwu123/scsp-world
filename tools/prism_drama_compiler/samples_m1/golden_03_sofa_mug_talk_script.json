@@ -1,0 +1,90 @@
+{
+  "version": "1.1",
+  "catalog": "sha256_19ac0565aa83975c63a8ac0d28032b41453c74a814cbc80745b6fd79294731ae",
+  "duration": 365,
+  "seed": 283,
+  "speechMode": "previewCadence",
+  "scene": {
+    "id": "dioramabackground_0001_0101",
+    "time": "day",
+    "light": "office_day",
+    "camera": { "mode": "anchor", "key": "sofa_conversation_front" },
+    "surfaces": [
+      {
+        "id": "sofa_side_table",
+        "kind": "tabletop",
+        "sceneObjectName": "table_wood1",
+        "topY": 0.579,
+        "boundsMin": [0.611, 0.228, -1.847],
+        "boundsMax": [1.275, 0.579, -1.183],
+        "allowActorAnchorAdjust": false
+      }
+    ],
+    "props": [
+      {
+        "key": "fuyuko_mug",
+        "visibility": "visible",
+        "propAsset": "ob_10560_mug.fbx",
+        "category": "mug_cup",
+        "initialPlacement": "surface",
+        "surfaceId": "sofa_side_table",
+        "worldPos": [0.671, 0.579, -1.797],
+        "yawDeg": 22.0,
+        "gripPreset": "Grip_Mug_R_ob10560",
+        "liquidUpright": true
+      }
+    ]
+  },
+  "cast": [
+    {
+      "id": "fuyuko",
+      "character": "18",
+      "costume": "718001",
+      "anchor": "sofa_center_seat",
+      "facing": "toward_camera_front",
+      "posture": "sit",
+      "sitStyle": "sitwait06",
+      "dressAdmotPolicy": "auto"
+    }
+  ],
+  "tracks": [
+    {
+      "actor": "fuyuko",
+      "move": [{ "start": 0, "end": 365, "kind": "hold" }],
+      "action": [],
+      "propUse": [
+        {
+          "start": 10,
+          "end": 355,
+          "propKey": "fuyuko_mug",
+          "hand": "right",
+          "mode": "pickupDrinkPutdown",
+          "gripPreset": "Grip_Mug_R_ob10560",
+          "armActionKey": "chara_initial_drinkr_01",
+          "surfaceId": "sofa_side_table",
+          "alignmentStrategy": "auto3Tier",
+          "pickupFrameHint": 52
+        }
+      ],
+      "postureAdjust": [
+        {
+          "start": 10,
+          "end": 355,
+          "chestPitchDeg": 2.0,
+          "reason": "Subtle natural seated forward poise while sipping tea"
+        }
+      ],
+      "lookAt": [
+        { "start": 0, "end": 365, "target": { "kind": "scenePoint", "id": "camera_front" }, "follow": "eyesFirst" }
+      ],
+      "expression": [
+        { "start": 0, "end": 160, "preset": "Preset_Reset_00" },
+        { "start": 160, "end": 355, "preset": "Preset_Smile_00" },
+        { "start": 355, "end": 365, "preset": "Preset_Reset_00" }
+      ],
+      "speech": [
+        { "start": 215, "end": 345, "line": "fu_tea_chat_01", "text": "呼……刚泡好的红茶真香，制作人也稍微休息一下吧。", "pace": "normal" }
+      ]
+    }
+  ]
+}

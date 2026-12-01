@@ -1,0 +1,221 @@
+{
+  "coordinate_convention": {
+    "fbx_export": "Y-Up, -Z Forward, Global Scale 1.0, Bake Space Transform = True",
+    "blender_to_unity_formula": "Unity(X, Y, Z) = (-Blender_X, Blender_Z, -Blender_Y)",
+    "unity_yaw_formula": "Unity_Yaw_Y_deg = (180.0 - Blender_Yaw_Z_deg) normalized to [-180, 180]"
+  },
+  "scene_alignment": {
+    "if_native_0010_at_unity_origin": {
+      "DioramaBackground_0001_0101_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ext283_building_shell_and_curb_pos": [
+        0.955,
+        -3.2,
+        0.235
+      ],
+      "ext283_rot_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ext283_scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "if_ext283_at_unity_origin": {
+      "ext283_building_shell_and_curb_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "DioramaBackground_0001_0101_pos": [
+        -0.955,
+        3.2,
+        -0.235
+      ]
+    }
+  },
+  "sealed_rooms_bounds_unity_ext283_origin": {
+    "0010_Office_2F": {
+      "unity_pos": [
+        -0.955,
+        3.2,
+        -0.235
+      ],
+      "note": "Already present in Unity G3 as DioramaBackground_0001_0101"
+    },
+    "P21_MeetingRoom_2F": {
+      "blender_bounds": [
+        6.48,
+        11.68,
+        -4.68,
+        3.664,
+        3.05,
+        6.07
+      ]
+    },
+    "0551_Stairwell_1F_RF": {
+      "blender_bounds": [
+        6.48,
+        11.68,
+        -7.9,
+        -4.68,
+        0.0,
+        11.41
+      ]
+    },
+    "Store_1F": {
+      "blender_bounds": [
+        6.48,
+        11.68,
+        -11.46,
+        -7.9,
+        0.05,
+        2.65
+      ]
+    },
+    "Store_3F": {
+      "blender_bounds": [
+        7.32,
+        11.68,
+        -13.24,
+        -8.02,
+        6.2,
+        8.86
+      ]
+    }
+  },
+  "gameplay_anchors": [
+    {
+      "name": "ANC_Gameplay_1F_NorthGate",
+      "label_zh": "1F 北门禁",
+      "blender_pos": [
+        3.357,
+        4.18,
+        0.016
+      ],
+      "blender_yaw_deg": 180.0,
+      "unity_pos_ext283_origin": [
+        -3.357,
+        0.016,
+        -4.18
+      ],
+      "unity_pos_0010_origin": [
+        -2.402,
+        -3.184,
+        -3.945
+      ],
+      "unity_yaw_deg": -0.0
+    },
+    {
+      "name": "ANC_Gameplay_1F_SWMainDoor",
+      "label_zh": "1F 西南门廊/正门",
+      "blender_pos": [
+        1.15,
+        -12.02,
+        0.052
+      ],
+      "blender_yaw_deg": -90.0,
+      "unity_pos_ext283_origin": [
+        -1.15,
+        0.052,
+        12.02
+      ],
+      "unity_pos_0010_origin": [
+        -0.195,
+        -3.148,
+        12.255
+      ],
+      "unity_yaw_deg": -90.0
+    },
+    {
+      "name": "ANC_Gameplay_2F_WestCorridor",
+      "label_zh": "2F 西外廊 (通大办公室/西南露台)",
+      "blender_pos": [
+        -3.68,
+        -1.5,
+        3.202
+      ],
+      "blender_yaw_deg": 180.0,
+      "unity_pos_ext283_origin": [
+        3.68,
+        3.202,
+        1.5
+      ],
+      "unity_pos_0010_origin": [
+        4.635,
+        0.002,
+        1.735
+      ],
+      "unity_yaw_deg": -0.0
+    },
+    {
+      "name": "ANC_Gameplay_3F_SWTerrace",
+      "label_zh": "3F 西南露台",
+      "blender_pos": [
+        -0.5,
+        -11.45,
+        6.202
+      ],
+      "blender_yaw_deg": 0.0,
+      "unity_pos_ext283_origin": [
+        0.5,
+        6.202,
+        11.45
+      ],
+      "unity_pos_0010_origin": [
+        1.455,
+        3.002,
+        11.685
+      ],
+      "unity_yaw_deg": 180.0
+    },
+    {
+      "name": "ANC_Gameplay_RF_Rooftop",
+      "label_zh": "天台 RF",
+      "blender_pos": [
+        1.5,
+        -4.5,
+        9.315
+      ],
+      "blender_yaw_deg": 35.0,
+      "unity_pos_ext283_origin": [
+        -1.5,
+        9.315,
+        4.5
+      ],
+      "unity_pos_0010_origin": [
+        -0.545,
+        6.115,
+        4.735
+      ],
+      "unity_yaw_deg": 145.0
+    },
+    {
+      "name": "ANC_Gameplay_Street_Spawn",
+      "label_zh": "楼下街角",
+      "blender_pos": [
+        -5.6,
+        5.8,
+        0.002
+      ],
+      "blender_yaw_deg": -135.0,
+      "unity_pos_ext283_origin": [
+        5.6,
+        0.002,
+        -5.8
+      ],
+      "unity_pos_0010_origin": [
+        6.555,
+        -3.198,
+        -5.565
+      ],
+      "unity_yaw_deg": -45.0
+    }
+  ]
+}

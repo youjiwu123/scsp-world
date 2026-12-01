@@ -1,0 +1,747 @@
+{
+  "scene": "D:\\283_World\\blender\\scenes\\gate1_meet_stream_2f.blend",
+  "tolerance_mm": 0.5,
+  "summary": {
+    "shell_mesh_count": 22,
+    "movable_prop_mesh_count": 28,
+    "gameplay_anchor_count": 12,
+    "total_tris": 137025,
+    "prop_vs_prop_illegal_overlaps": 0,
+    "prop_vs_shell_illegal_overlaps": 0,
+    "shell_vs_shell_illegal_overlaps": 0,
+    "cross_object_illegal_overlap_total": 0,
+    "sub_0_5mm_contact_touches": 0,
+    "grounding_failures_count": 0,
+    "all_checks_passed": true
+  },
+  "illegal_overlaps": [],
+  "sub_0_5mm_contacts": [],
+  "grounding_audit": [
+    {
+      "name": "Prop_ArecaPalm_NE",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 1.892936,
+      "bbox_min_xyz": [
+        4.8044,
+        6.6062,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        5.5129,
+        7.3138,
+        1.8929
+      ],
+      "tris": 7542,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_Binder_Conf",
+      "category": "tabletop_prop",
+      "min_z_m": 0.7208,
+      "max_z_m": 0.727572,
+      "bbox_min_xyz": [
+        3.6969,
+        5.4653,
+        0.7208
+      ],
+      "bbox_max_xyz": [
+        3.9431,
+        5.8147,
+        0.7276
+      ],
+      "tris": 284,
+      "expected_min_z_range_m": [
+        0.72,
+        0.722
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_BluePartition_4Panel",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 2.3205,
+      "bbox_min_xyz": [
+        2.595,
+        2.35,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        5.785,
+        2.65,
+        2.3205
+      ],
+      "tris": 6884,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_ConfTable",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 0.72,
+      "bbox_min_xyz": [
+        1.1,
+        4.12,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        4.7,
+        6.12,
+        0.72
+      ],
+      "tris": 2796,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_File_Conf",
+      "category": "tabletop_prop",
+      "min_z_m": 0.7208,
+      "max_z_m": 0.782957,
+      "bbox_min_xyz": [
+        3.7937,
+        4.405,
+        0.7208
+      ],
+      "bbox_max_xyz": [
+        4.1063,
+        4.675,
+        0.783
+      ],
+      "tris": 12,
+      "expected_min_z_range_m": [
+        0.72,
+        0.722
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_GrayLouverUnit_SE",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 0.8605,
+      "bbox_min_xyz": [
+        5.3845,
+        1.58,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        5.7795,
+        2.18,
+        0.8605
+      ],
+      "tris": 1844,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_Kagamimochi",
+      "category": "tabletop_prop",
+      "min_z_m": 0.7208,
+      "max_z_m": 1.058457,
+      "bbox_min_xyz": [
+        3.9521,
+        0.8567,
+        0.7208
+      ],
+      "bbox_max_xyz": [
+        4.3571,
+        1.3041,
+        1.0585
+      ],
+      "tris": 513,
+      "expected_min_z_range_m": [
+        0.72,
+        0.722
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_LowCabinet_White",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 0.9725,
+      "bbox_min_xyz": [
+        5.4025,
+        3.54,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        5.7775,
+        4.22,
+        0.9725
+      ],
+      "tris": 2396,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_NotePC_Conf",
+      "category": "tabletop_prop",
+      "min_z_m": 0.7208,
+      "max_z_m": 0.916462,
+      "bbox_min_xyz": [
+        2.5942,
+        4.3273,
+        0.7208
+      ],
+      "bbox_max_xyz": [
+        2.9062,
+        4.5927,
+        0.9165
+      ],
+      "tris": 192,
+      "expected_min_z_range_m": [
+        0.72,
+        0.722
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_OakBookcase_2x2",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 0.928692,
+      "bbox_min_xyz": [
+        5.418,
+        2.66,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        5.778,
+        3.5,
+        0.9287
+      ],
+      "tris": 4736,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_StreamDesk",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 0.72,
+      "bbox_min_xyz": [
+        3.6012,
+        0.5954,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        4.5788,
+        1.9046,
+        0.72
+      ],
+      "tris": 1588,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_SwivelChair_01",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 0.9235,
+      "bbox_min_xyz": [
+        1.2671,
+        6.0699,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        1.8415,
+        6.6252,
+        0.9235
+      ],
+      "tris": 9512,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_SwivelChair_02",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 0.9235,
+      "bbox_min_xyz": [
+        2.1619,
+        6.062,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        2.7358,
+        6.6167,
+        0.9235
+      ],
+      "tris": 9512,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_SwivelChair_03",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 0.9235,
+      "bbox_min_xyz": [
+        3.0661,
+        6.0728,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        3.6406,
+        6.6264,
+        0.9235
+      ],
+      "tris": 9512,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_SwivelChair_04",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 0.9235,
+      "bbox_min_xyz": [
+        3.9613,
+        6.0625,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        4.5348,
+        6.6186,
+        0.9235
+      ],
+      "tris": 9512,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_SwivelChair_05",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 0.9235,
+      "bbox_min_xyz": [
+        1.2645,
+        3.6154,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        1.8383,
+        4.1705,
+        0.9235
+      ],
+      "tris": 9512,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_SwivelChair_06",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 0.9235,
+      "bbox_min_xyz": [
+        2.159,
+        3.6237,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        2.7334,
+        4.178,
+        0.9235
+      ],
+      "tris": 9512,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_SwivelChair_07",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 0.9235,
+      "bbox_min_xyz": [
+        3.0653,
+        3.6144,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        3.6388,
+        4.1708,
+        0.9235
+      ],
+      "tris": 9512,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_SwivelChair_08",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 0.9235,
+      "bbox_min_xyz": [
+        3.9586,
+        3.6217,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        4.533,
+        4.1768,
+        0.9235
+      ],
+      "tris": 9512,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_SwivelChair_09",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 0.9235,
+      "bbox_min_xyz": [
+        4.4695,
+        1.2604,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        5.0627,
+        1.8203,
+        0.9235
+      ],
+      "tris": 9512,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_TablePlant_01",
+      "category": "tabletop_prop",
+      "min_z_m": 0.7208,
+      "max_z_m": 0.902478,
+      "bbox_min_xyz": [
+        2.262,
+        5.0194,
+        0.7208
+      ],
+      "bbox_max_xyz": [
+        2.458,
+        5.2206,
+        0.9025
+      ],
+      "tris": 1604,
+      "expected_min_z_range_m": [
+        0.72,
+        0.722
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_TablePlant_02",
+      "category": "tabletop_prop",
+      "min_z_m": 0.7208,
+      "max_z_m": 0.979442,
+      "bbox_min_xyz": [
+        3.3906,
+        5.0558,
+        0.7208
+      ],
+      "bbox_max_xyz": [
+        3.5294,
+        5.1842,
+        0.9794
+      ],
+      "tris": 1060,
+      "expected_min_z_range_m": [
+        0.72,
+        0.722
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_TabletPC_Conf",
+      "category": "tabletop_prop",
+      "min_z_m": 0.7208,
+      "max_z_m": 0.884313,
+      "bbox_min_xyz": [
+        2.1272,
+        5.5731,
+        0.7208
+      ],
+      "bbox_max_xyz": [
+        2.3722,
+        5.7463,
+        0.8843
+      ],
+      "tris": 136,
+      "expected_min_z_range_m": [
+        0.72,
+        0.722
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_TabletPC_Stream",
+      "category": "tabletop_prop",
+      "min_z_m": 0.7208,
+      "max_z_m": 0.884313,
+      "bbox_min_xyz": [
+        3.8456,
+        1.3896,
+        0.7208
+      ],
+      "bbox_max_xyz": [
+        4.0808,
+        1.6668,
+        0.8843
+      ],
+      "tris": 136,
+      "expected_min_z_range_m": [
+        0.72,
+        0.722
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_Tripod_DVCam",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 1.489721,
+      "bbox_min_xyz": [
+        2.9509,
+        1.2765,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        3.4113,
+        1.7467,
+        1.4897
+      ],
+      "tris": 5044,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_TvStand_283",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 1.96621,
+      "bbox_min_xyz": [
+        4.6911,
+        0.0709,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        5.7792,
+        1.3164,
+        1.9662
+      ],
+      "tris": 260,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Prop_WhiteBoard_Anime",
+      "category": "floor_prop",
+      "min_z_m": 0.0005,
+      "max_z_m": 1.787107,
+      "bbox_min_xyz": [
+        2.9223,
+        1.875,
+        0.0005
+      ],
+      "bbox_max_xyz": [
+        5.2777,
+        2.325,
+        1.7871
+      ],
+      "tris": 112,
+      "expected_min_z_range_m": [
+        0.0,
+        0.002
+      ],
+      "pass": true
+    },
+    {
+      "name": "Screen_283_VideoPlayer",
+      "category": "attached_tv_screen",
+      "min_z_m": 1.099112,
+      "max_z_m": 1.947712,
+      "bbox_min_xyz": [
+        4.9317,
+        0.0986,
+        1.0991
+      ],
+      "bbox_max_xyz": [
+        5.4641,
+        1.2944,
+        1.9477
+      ],
+      "tris": 2,
+      "expected_min_z_range_m": [
+        1.05,
+        1.2
+      ],
+      "pass": true
+    }
+  ],
+  "gameplay_anchors": [
+    {
+      "name": "ANC_2FMeet_ChairN0",
+      "location_xyz": [
+        1.55,
+        6.325,
+        0.0
+      ],
+      "yaw_deg": -2.2
+    },
+    {
+      "name": "ANC_2FMeet_ChairN1",
+      "location_xyz": [
+        2.45,
+        6.316,
+        0.0
+      ],
+      "yaw_deg": 1.8
+    },
+    {
+      "name": "ANC_2FMeet_ChairN2",
+      "location_xyz": [
+        3.35,
+        6.326,
+        0.0
+      ],
+      "yaw_deg": -1.5
+    },
+    {
+      "name": "ANC_2FMeet_ChairN3",
+      "location_xyz": [
+        4.25,
+        6.318,
+        0.0
+      ],
+      "yaw_deg": 2.4
+    },
+    {
+      "name": "ANC_2FMeet_ChairS0",
+      "location_xyz": [
+        1.55,
+        3.916,
+        0.0
+      ],
+      "yaw_deg": 182.0
+    },
+    {
+      "name": "ANC_2FMeet_ChairS1",
+      "location_xyz": [
+        2.45,
+        3.924,
+        0.0
+      ],
+      "yaw_deg": 178.2
+    },
+    {
+      "name": "ANC_2FMeet_ChairS2",
+      "location_xyz": [
+        3.35,
+        3.915,
+        0.0
+      ],
+      "yaw_deg": 182.5
+    },
+    {
+      "name": "ANC_2FMeet_ChairS3",
+      "location_xyz": [
+        4.25,
+        3.922,
+        0.0
+      ],
+      "yaw_deg": 177.9
+    },
+    {
+      "name": "ANC_2FMeet_DoorSW",
+      "location_xyz": [
+        0.46,
+        1.25,
+        0.0
+      ],
+      "yaw_deg": 0.0
+    },
+    {
+      "name": "ANC_2FMeet_StreamCam",
+      "location_xyz": [
+        3.22,
+        1.54,
+        0.0
+      ],
+      "yaw_deg": -12.6
+    },
+    {
+      "name": "ANC_2FMeet_StreamChair",
+      "location_xyz": [
+        4.76,
+        1.52,
+        0.0
+      ],
+      "yaw_deg": -68.0
+    },
+    {
+      "name": "ANC_2FMeet_Whiteboard",
+      "location_xyz": [
+        4.1,
+        1.66,
+        0.0
+      ],
+      "yaw_deg": 90.0
+    }
+  ]
+}

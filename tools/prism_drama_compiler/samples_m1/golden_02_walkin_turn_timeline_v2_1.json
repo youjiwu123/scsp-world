@@ -1,0 +1,186 @@
+{
+  "planVersion": "2.1",
+  "compilerVersion": "prism-drama-compiler-2.1.0-m1-golden",
+  "policyVersion": "prism-policy-v2.1-7layer-m0-verified",
+  "jointCatalogSnapshot": "sha256_19ac0565aa83975c63a8ac0d28032b41453c74a814cbc80745b6fd79294731ae",
+  "catalogDigests": {
+    "scene": "sha256_c61e136499a161d9c62c46544720520a0c5a16ba0c5318f8a3141b4bafb29308",
+    "actions": "sha256_be85d5b13ee9fb48c0cbbf253286be94f5b79d2b1637f12a7b17895ba639df44",
+    "faceAndRig": "sha256_91fc2ddb3ad31f8f40dbd467869ecfe5e3f0fd58f88c2d04823438e21859e105"
+  },
+  "scriptDigest": "sha256_m1_golden_02_walkin_turn",
+  "seed": 412,
+  "fps": 60,
+  "durationFrames": 780,
+  "speechMode": "previewCadence",
+  "previewTag": "PREVIEW_UNALIGNED",
+  "gateStatus": "PASS",
+  "framePipelineOrder": [
+    "L0_PlayableGraph_FullBody",
+    "L1_2_PlayableGraph_AvatarMask_Overlays",
+    "L3A_ShortWindow_ArmIK_ClearanceArc",
+    "L4_LateUpdate_HumanoidTransformOffset",
+    "L3B_WorldSpace_PropSync_ModeB_PalmScale",
+    "L6_7_LookAt_IrisUV_Face_Lip_Twist",
+    "L5_L1BCloth_And_Hips_Admot_Skirt"
+  ],
+  "scene": {
+    "id": "dioramabackground_0001_0101",
+    "time": "day",
+    "light": "office_day",
+    "camera": { "mode": "anchor", "key": "living_window_front" },
+    "props": [{ "key": "Office_pdesk", "visibility": "hidden" }],
+    "groundY": -0.001008,
+    "scenePoints": { "room_center": [0.56, 1.299, 0.45] }
+  },
+  "cameraEvents": [
+    {
+      "shotId": "shot_01_walkin_wide",
+      "startFrame": 0,
+      "endFrame": 260,
+      "shotType": "TwoShot",
+      "framedActors": ["toru", "fuyuko"],
+      "posStart": [0.45, 1.24, 5.60],
+      "posEnd": [0.45, 1.23, 5.40],
+      "aimStart": [0.45, 0.96, 0.25],
+      "aimEnd": [0.45, 0.96, 0.25],
+      "fovStart": 21.8,
+      "fovEnd": 21.0,
+      "nearClip": 4.2,
+      "easing": "smoothstep",
+      "swayReset": true,
+      "dofEnabled": true,
+      "dofFocusActor": "toru"
+    },
+    {
+      "shotId": "shot_02_greet_exchange",
+      "startFrame": 260,
+      "endFrame": 780,
+      "shotType": "TwoShot",
+      "framedActors": ["toru", "fuyuko"],
+      "posStart": [0.51, 1.239, 5.50],
+      "posEnd": [0.51, 1.229, 5.38],
+      "aimStart": [0.51, 0.96, 0.24],
+      "aimEnd": [0.51, 0.97, 0.24],
+      "fovStart": 21.4,
+      "fovEnd": 20.6,
+      "nearClip": 4.2,
+      "easing": "smoothstep",
+      "swayReset": true,
+      "dofEnabled": true,
+      "dofFocusActor": "fuyuko"
+    }
+  ],
+  "propTimelineEvents": [],
+  "actors": {
+    "toru": {
+      "id": "toru",
+      "character": "20",
+      "costume": "20032",
+      "prefab": "Assets/_PRISM/Generated/Characters/m_dress_0896_jrsyrd_00_m_hair_20_001_00000_2100400.prefab",
+      "eyeHeightM": 1.4266,
+      "bodyMetrics": { "officialHeightCm": 160, "worldPalmLenM": 0.05820, "refPalmLenM": 0.05932, "palmScaleRatio": 0.9811, "rightHandLossyScale": 0.927 },
+      "initialPose": { "pos": [-0.86, -0.00101, 0.02], "yawDeg": 84.075, "posture": "stand", "seatedLegIk": false },
+      "eyeLookAtDriver": {
+        "mode": "materialIrisUV",
+        "boneRotationForbidden": true,
+        "calibration": { "yawDegToDu": 0.00625, "pitchDegToDv": 0.00643, "maxYawDeg": 12.0, "maxPitchDeg": 7.0, "maxAbsDu": 0.075, "maxAbsDv": 0.045 }
+      },
+      "bodyEvents": [
+        {
+          "startFrame": 0,
+          "endFrame": 165,
+          "clip": "motion91_walkstop",
+          "hash": "WNE4OL2GXHSDJ2PIWR5FABACUU",
+          "clipOffsetFrame": 28,
+          "loop": false,
+          "transitionFrames": 0,
+          "rate": 100,
+          "rootMotionSource": "hipsCurve",
+          "role": "walk",
+          "applyFootIK": true,
+          "anchorWorldPos": [-0.06, -0.001008, 0.28],
+          "anchorWorldYawDeg": 71.9958,
+          "clipEndLocalHipsXZ": [-0.00277, -0.03444],
+          "clipStartLocalYawDeg": -2.9698
+        },
+        {
+          "startFrame": 165,
+          "endFrame": 225,
+          "clip": "chara_initial_turna_04_in",
+          "hash": "NT3A3Q4LCLXCTLT3ABWZBAOALQ",
+          "clipOffsetFrame": 0,
+          "loop": false,
+          "transitionFrames": 12,
+          "rate": 100,
+          "rootMotionSource": "hipsCurve",
+          "role": "turn",
+          "applyFootIK": true,
+          "anchorWorldPos": [-0.06, -0.001008, 0.28],
+          "anchorWorldYawDeg": 102.0,
+          "exitFallback": "fadeToIdle"
+        },
+        {
+          "startFrame": 225,
+          "endFrame": 780,
+          "clip": "motion20_wait_a_lp",
+          "hash": "IHQYRJ4TU3MHUEZBRD5BHRRCGQ",
+          "clipOffsetFrame": 0,
+          "loop": true,
+          "transitionFrames": 15,
+          "rate": 100,
+          "rootMotionSource": "inPlace",
+          "role": "idle_fill",
+          "applyFootIK": true
+        }
+      ],
+      "overlayEvents": [],
+      "armIkEvents": [],
+      "humanoidOffsetEvents": [],
+      "dressAdditiveEvents": [],
+      "faceEvents": [
+        { "startFrame": 0, "endFrame": 495, "channel": "all", "preset": "Preset_Reset_00", "weights": { "eye_L_close": 0.0, "eye_R_close": 0.0 } },
+        { "startFrame": 495, "endFrame": 620, "channel": "all", "preset": "Preset_Smile_00", "weights": { "eye_L_smile": 1.0, "eye_R_smile": 1.0 } },
+        { "startFrame": 620, "endFrame": 780, "channel": "all", "preset": "Preset_Reset_00", "weights": { "eye_L_close": 0.0, "eye_R_close": 0.0 } }
+      ],
+      "faceactEvents": [{ "actionID": "00_Yes", "startFrame": 385, "endFrame": 465, "officialDuration": 60 }],
+      "lipEvents": [{ "line": "to_walk_reply", "startFrame": 410, "endFrame": 580, "text": "早啊，冬优子。我刚买完饮料过来。", "mode": "previewCadence", "offsetFrame": 0, "lipWeight": 1.0 }],
+      "lookAtEvents": [{ "startFrame": 24, "endFrame": 780, "target": { "kind": "actorEyes", "id": "fuyuko" }, "follow": "eyesFirst", "eyeLeadFrames": 24, "neckStartFrame": 48, "neckLerpFrames": 48 }],
+      "blinkPolicy": { "enabled": true, "seed": 412, "minIntervalFrames": 165, "maxIntervalFrames": 240, "suppressIntervals": [[385, 445], [495, 620]] }
+    },
+    "fuyuko": {
+      "id": "fuyuko",
+      "character": "18",
+      "costume": "718001",
+      "prefab": "Assets/_PRISM/Generated/Characters/m_dress_0021_18pl01_00_m_hair_18_001_00000.prefab",
+      "eyeHeightM": 1.4555,
+      "bodyMetrics": { "officialHeightCm": 163, "worldPalmLenM": 0.05932, "refPalmLenM": 0.05932, "palmScaleRatio": 1.0, "rightHandLossyScale": 0.945 },
+      "initialPose": { "pos": [1.18, -0.00101, 0.24], "yawDeg": -72.0, "posture": "stand", "seatedLegIk": false },
+      "eyeLookAtDriver": {
+        "mode": "materialIrisUV",
+        "boneRotationForbidden": true,
+        "calibration": { "yawDegToDu": 0.00625, "pitchDegToDv": 0.00643, "maxYawDeg": 12.0, "maxPitchDeg": 7.0, "maxAbsDu": 0.075, "maxAbsDv": 0.045 }
+      },
+      "bodyEvents": [
+        { "startFrame": 0, "endFrame": 95, "clip": "chara_initial_wait06_lp", "hash": "AGNNWASQTRMQMBBTFPYI2WGSSA", "clipOffsetFrame": 0, "loop": true, "transitionFrames": 0, "rate": 100, "rootMotionSource": "inPlace", "role": "idle_fill", "applyFootIK": true },
+        { "startFrame": 95, "endFrame": 185, "clip": "chara_initial_wavehands01_in", "hash": "LIJERZCIZDX4YSCT5D2D4TDLEI", "clipOffsetFrame": 0, "loop": false, "transitionFrames": 10, "rate": 100, "rootMotionSource": "inPlace", "role": "action_in", "applyFootIK": true },
+        { "startFrame": 185, "endFrame": 295, "clip": "chara_initial_wavehands01_lp", "hash": "DWJ4E7OILPFHKVC52U5XTCHV4E", "clipOffsetFrame": 0, "loop": true, "transitionFrames": 10, "rate": 100, "rootMotionSource": "inPlace", "role": "action_lp", "applyFootIK": true },
+        { "startFrame": 295, "endFrame": 405, "clip": "chara_initial_wavehands01_out", "hash": "LTTGPS3B4K2OFMKT25G4WHFPSE", "clipOffsetFrame": 0, "loop": false, "transitionFrames": 10, "rate": 100, "rootMotionSource": "inPlace", "role": "action_out", "applyFootIK": true, "exitFallback": "clipOut" },
+        { "startFrame": 405, "endFrame": 780, "clip": "chara_initial_wait06_lp", "hash": "AGNNWASQTRMQMBBTFPYI2WGSSA", "clipOffsetFrame": 0, "loop": true, "transitionFrames": 12, "rate": 100, "rootMotionSource": "inPlace", "role": "idle_fill", "applyFootIK": true }
+      ],
+      "overlayEvents": [],
+      "armIkEvents": [],
+      "humanoidOffsetEvents": [],
+      "dressAdditiveEvents": [],
+      "faceEvents": [
+        { "startFrame": 0, "endFrame": 170, "channel": "all", "preset": "Preset_Reset_00", "weights": { "eye_L_close": 0.0, "eye_R_close": 0.0 } },
+        { "startFrame": 170, "endFrame": 310, "channel": "all", "preset": "Preset_Smile_00", "weights": { "eye_L_smile": 1.0, "eye_R_smile": 1.0 } },
+        { "startFrame": 310, "endFrame": 780, "channel": "all", "preset": "Preset_Reset_00", "weights": { "eye_L_close": 0.0, "eye_R_close": 0.0 } }
+      ],
+      "faceactEvents": [],
+      "lipEvents": [{ "line": "fu_walk_greet", "startFrame": 190, "endFrame": 340, "text": "透，这边这边！等你一会儿了。", "mode": "previewCadence", "offsetFrame": 0, "lipWeight": 1.0 }],
+      "lookAtEvents": [{ "startFrame": 0, "endFrame": 780, "target": { "kind": "actorEyes", "id": "toru" }, "follow": "eyesFirst", "eyeLeadFrames": 24, "neckStartFrame": 24, "neckLerpFrames": 48 }],
+      "blinkPolicy": { "enabled": true, "seed": 884, "minIntervalFrames": 165, "maxIntervalFrames": 240, "suppressIntervals": [[170, 310]] }
+    }
+  }
+}

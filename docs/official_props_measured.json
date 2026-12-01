@@ -1,0 +1,1368 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "prop-scout (Blender 4.5.10 LTS headless FBX audit)",
+  "target_scene": "2F 大会议室 & 直播角 (Gate 1)",
+  "source_root": "D:\\prism_game\\01_3D_Models",
+  "total_props": 14,
+  "summary": {
+    "all_located": true,
+    "cm_001_scale_affected_count": 14,
+    "recommended_uniform_scale": 100.0,
+    "large_origin_offset_props": [
+      "ob_30030_schedulepaper",
+      "ob_10411_poster02",
+      "ob_10500_flowerpot01",
+      "ob_10501_flowerpot02"
+    ],
+    "note": "04_accessories_props\\bj4mluq folders contain empty Transform prefabs (0 meshes); canonical geometry resides in 05_meshes\\<hash>\\<prop_id>\\."
+  },
+  "props": [
+    {
+      "index": 1,
+      "prop_id": "ob_10310_tvstand",
+      "name_zh": "落地移动电视架",
+      "fbx_path": "D:\\prism_game\\01_3D_Models\\05_meshes\\5ywcpla\\ob_10310_tvstand\\Ob_10310_TvStand.fbx",
+      "main_diffuse_texture": "D:\\prism_game\\01_3D_Models\\05_meshes\\5ywcpla\\ob_10310_tvstand\\ob_10310_tvstand.png",
+      "matched_textures": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\5ywcpla\\ob_10310_tvstand\\ob_10310_tvstand.png"
+      ],
+      "same_dir_pngs_count": 1,
+      "same_dir_pngs": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\5ywcpla\\ob_10310_tvstand\\ob_10310_tvstand.png"
+      ],
+      "mesh_count": 1,
+      "tris": 260,
+      "raw_imported_world_bbox": {
+        "min_xyz": [
+          -0.004277,
+          -0.006848,
+          1e-05
+        ],
+        "max_xyz": [
+          0.00428,
+          0.006705,
+          0.019667
+        ],
+        "size_xyz": [
+          0.008557,
+          0.013554,
+          0.019657
+        ],
+        "origin_offset_center_xyz": [
+          2e-06,
+          -7.2e-05,
+          0.009838
+        ],
+        "origin_offset_bottom_xyz": [
+          2e-06,
+          -7.2e-05,
+          1e-05
+        ]
+      },
+      "cm_001_scale_detected": true,
+      "recommended_metric_scale": 100.0,
+      "metric_world_bbox_scaled": {
+        "min_xyz": [
+          -0.4277,
+          -0.6848,
+          0.001
+        ],
+        "max_xyz": [
+          0.428,
+          0.6705,
+          1.9667
+        ],
+        "size_xyz": [
+          0.8557,
+          1.3554,
+          1.9657
+        ],
+        "origin_offset_center_xyz": [
+          0.0002,
+          -0.0072,
+          0.9838
+        ],
+        "origin_offset_bottom_xyz": [
+          0.0002,
+          -0.0072,
+          0.001
+        ]
+      },
+      "large_origin_offset": false,
+      "imported_object_scales": [
+        {
+          "name": "Ob_10310_TvStand",
+          "type": "MESH",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        }
+      ],
+      "notes": [
+        "FBX imports with 0.01 cm unit scale; apply scale=100 to restore true metric dimensions.",
+        "Alt path: D:\\prism_game\\01_3D_Models\\04_accessories_props\\bj4mluq\\ob_10310_tvstand (empty hierarchy prefab, 0 meshes)"
+      ]
+    },
+    {
+      "index": 2,
+      "prop_id": "ob_10312_tvstand_turnon",
+      "name_zh": "亮屏版移动电视架",
+      "fbx_path": "D:\\prism_game\\01_3D_Models\\05_meshes\\r65w34q\\ob_10312_tvstand_turnon\\Ob_10312_TvStand_turnon.fbx",
+      "main_diffuse_texture": "D:\\prism_game\\01_3D_Models\\05_meshes\\r65w34q\\ob_10312_tvstand_turnon\\ob_10312_tvstand_turnon.png",
+      "matched_textures": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\r65w34q\\ob_10312_tvstand_turnon\\ob_10312_tvstand_turnon.png"
+      ],
+      "same_dir_pngs_count": 3,
+      "same_dir_pngs": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\r65w34q\\ob_10312_tvstand_turnon\\ob_10312_tvstand_turnon.png",
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\r65w34q\\ob_10312_tvstand_turnon\\t_bgmodel_0020_01.png",
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\r65w34q\\ob_10312_tvstand_turnon\\t_bgmodel_0020_02.png"
+      ],
+      "mesh_count": 1,
+      "tris": 260,
+      "raw_imported_world_bbox": {
+        "min_xyz": [
+          -0.003482,
+          -0.004109,
+          8e-06
+        ],
+        "max_xyz": [
+          0.003485,
+          0.004023,
+          0.011395
+        ],
+        "size_xyz": [
+          0.006968,
+          0.008132,
+          0.011387
+        ],
+        "origin_offset_center_xyz": [
+          2e-06,
+          -4.3e-05,
+          0.005702
+        ],
+        "origin_offset_bottom_xyz": [
+          2e-06,
+          -4.3e-05,
+          8e-06
+        ]
+      },
+      "cm_001_scale_detected": true,
+      "recommended_metric_scale": 100.0,
+      "metric_world_bbox_scaled": {
+        "min_xyz": [
+          -0.3482,
+          -0.4109,
+          0.0008
+        ],
+        "max_xyz": [
+          0.3485,
+          0.4023,
+          1.1395
+        ],
+        "size_xyz": [
+          0.6968,
+          0.8132,
+          1.1387
+        ],
+        "origin_offset_center_xyz": [
+          0.0002,
+          -0.0043,
+          0.5702
+        ],
+        "origin_offset_bottom_xyz": [
+          0.0002,
+          -0.0043,
+          0.0008
+        ]
+      },
+      "large_origin_offset": false,
+      "imported_object_scales": [
+        {
+          "name": "Ob_10312_TvStand_turnon",
+          "type": "MESH",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        }
+      ],
+      "notes": [
+        "FBX imports with 0.01 cm unit scale; apply scale=100 to restore true metric dimensions.",
+        "Smaller stand variant (1.139 m tall vs 1.966 m for ob_10310_tvstand) with illuminated stage graphic screen."
+      ]
+    },
+    {
+      "index": 3,
+      "prop_id": "ob_10350_whiteboard",
+      "name_zh": "移动白板",
+      "fbx_path": "D:\\prism_game\\01_3D_Models\\05_meshes\\els6lti\\ob_10350_whiteboard\\Ob_10350_WhiteBoard.fbx",
+      "main_diffuse_texture": "D:\\prism_game\\01_3D_Models\\05_meshes\\els6lti\\ob_10350_whiteboard\\ob_10350_whiteboard.png",
+      "matched_textures": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\els6lti\\ob_10350_whiteboard\\ob_10350_whiteboard.png"
+      ],
+      "same_dir_pngs_count": 1,
+      "same_dir_pngs": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\els6lti\\ob_10350_whiteboard\\ob_10350_whiteboard.png"
+      ],
+      "mesh_count": 1,
+      "tris": 60,
+      "raw_imported_world_bbox": {
+        "min_xyz": [
+          -0.00189,
+          -0.001306,
+          -2e-05
+        ],
+        "max_xyz": [
+          0.00189,
+          0.001306,
+          2e-05
+        ],
+        "size_xyz": [
+          0.003781,
+          0.002611,
+          4e-05
+        ],
+        "origin_offset_center_xyz": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "origin_offset_bottom_xyz": [
+          -0.0,
+          0.0,
+          -2e-05
+        ]
+      },
+      "cm_001_scale_detected": true,
+      "recommended_metric_scale": 100.0,
+      "metric_world_bbox_scaled": {
+        "min_xyz": [
+          -0.189,
+          -0.1306,
+          -0.002
+        ],
+        "max_xyz": [
+          0.189,
+          0.1306,
+          0.002
+        ],
+        "size_xyz": [
+          0.3781,
+          0.2611,
+          0.004
+        ],
+        "origin_offset_center_xyz": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "origin_offset_bottom_xyz": [
+          -0.0,
+          0.0,
+          -0.002
+        ]
+      },
+      "large_origin_offset": false,
+      "imported_object_scales": [
+        {
+          "name": "Ob_10350_WhiteBoard",
+          "type": "MESH",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        }
+      ],
+      "notes": [
+        "FBX imports with 0.01 cm unit scale; apply scale=100 to restore true metric dimensions.",
+        "Small/handheld flat whiteboard (0.378 x 0.261 x 0.004 m); use ob_10351_whiteboardanime for full standing rolling whiteboard."
+      ]
+    },
+    {
+      "index": 4,
+      "prop_id": "ob_10351_whiteboardanime",
+      "name_zh": "带字迹移动白板",
+      "fbx_path": "D:\\prism_game\\01_3D_Models\\05_meshes\\epf35xq\\ob_10351_whiteboardanime\\Ob_10351_WhiteBoardAnime.fbx",
+      "main_diffuse_texture": "D:\\prism_game\\01_3D_Models\\05_meshes\\epf35xq\\ob_10351_whiteboardanime\\ob_10351_whiteboardanime.png",
+      "matched_textures": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\epf35xq\\ob_10351_whiteboardanime\\ob_10351_whiteboardanime.png"
+      ],
+      "same_dir_pngs_count": 11,
+      "same_dir_pngs": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\epf35xq\\ob_10351_whiteboardanime\\91_bodyskin_col.png",
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\epf35xq\\ob_10351_whiteboardanime\\black.png",
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\epf35xq\\ob_10351_whiteboardanime\\dress_0000_91pmdl_00.png",
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\epf35xq\\ob_10351_whiteboardanime\\dress_0000_91pmdl_00_col.png",
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\epf35xq\\ob_10351_whiteboardanime\\dress_0000_91pmdl_00_mask.png",
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\epf35xq\\ob_10351_whiteboardanime\\dress_0000_91pmdl_bs_b.png",
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\epf35xq\\ob_10351_whiteboardanime\\dress_0000_91pmdl_sd.png",
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\epf35xq\\ob_10351_whiteboardanime\\dress_0342_91pmsw_00_col.png",
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\epf35xq\\ob_10351_whiteboardanime\\gray.png",
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\epf35xq\\ob_10351_whiteboardanime\\ob_10230_cup.png",
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\epf35xq\\ob_10351_whiteboardanime\\ob_10351_whiteboardanime.png"
+      ],
+      "mesh_count": 3,
+      "tris": 112,
+      "raw_imported_world_bbox": {
+        "min_xyz": [
+          -0.011764,
+          -0.00225,
+          0.000632
+        ],
+        "max_xyz": [
+          0.011791,
+          0.00225,
+          0.018498
+        ],
+        "size_xyz": [
+          0.023555,
+          0.0045,
+          0.017866
+        ],
+        "origin_offset_center_xyz": [
+          1.3e-05,
+          0.0,
+          0.009565
+        ],
+        "origin_offset_bottom_xyz": [
+          1.3e-05,
+          0.0,
+          0.000632
+        ]
+      },
+      "cm_001_scale_detected": true,
+      "recommended_metric_scale": 100.0,
+      "metric_world_bbox_scaled": {
+        "min_xyz": [
+          -1.1764,
+          -0.225,
+          0.0632
+        ],
+        "max_xyz": [
+          1.1791,
+          0.225,
+          1.8498
+        ],
+        "size_xyz": [
+          2.3555,
+          0.45,
+          1.7866
+        ],
+        "origin_offset_center_xyz": [
+          0.0013,
+          0.0,
+          0.9565
+        ],
+        "origin_offset_bottom_xyz": [
+          0.0013,
+          0.0,
+          0.0632
+        ]
+      },
+      "large_origin_offset": false,
+      "imported_object_scales": [
+        {
+          "name": "polySurface2",
+          "type": "MESH",
+          "scale": [
+            1.060342,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "polySurface3",
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "polySurface4",
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Ob_10351_WhiteBoardAnime",
+          "type": "EMPTY",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        }
+      ],
+      "notes": [
+        "FBX imports with 0.01 cm unit scale; apply scale=100 to restore true metric dimensions.",
+        "Alt path: D:\\prism_game\\01_3D_Models\\04_accessories_props\\bj4mluq\\ob_10351_whiteboardanime (empty hierarchy prefab, 0 meshes)"
+      ]
+    },
+    {
+      "index": 5,
+      "prop_id": "ob_31730_kagamimochi",
+      "name_zh": "直播桌新年镜饼",
+      "fbx_path": "D:\\prism_game\\01_3D_Models\\05_meshes\\mi6yd2q\\ob_31730_kagamimochi\\Ob_31730_Kagamimochi.fbx",
+      "main_diffuse_texture": "D:\\prism_game\\01_3D_Models\\05_meshes\\mi6yd2q\\ob_31730_kagamimochi\\ob_31730_kagamimochi.png",
+      "matched_textures": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\mi6yd2q\\ob_31730_kagamimochi\\ob_31730_kagamimochi.png"
+      ],
+      "same_dir_pngs_count": 1,
+      "same_dir_pngs": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\mi6yd2q\\ob_31730_kagamimochi\\ob_31730_kagamimochi.png"
+      ],
+      "mesh_count": 3,
+      "tris": 513,
+      "raw_imported_world_bbox": {
+        "min_xyz": [
+          -0.002372,
+          -0.001445,
+          -0.0
+        ],
+        "max_xyz": [
+          0.002372,
+          0.001445,
+          0.003377
+        ],
+        "size_xyz": [
+          0.004745,
+          0.002891,
+          0.003377
+        ],
+        "origin_offset_center_xyz": [
+          -0.0,
+          0.0,
+          0.001688
+        ],
+        "origin_offset_bottom_xyz": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      },
+      "cm_001_scale_detected": true,
+      "recommended_metric_scale": 100.0,
+      "metric_world_bbox_scaled": {
+        "min_xyz": [
+          -0.2372,
+          -0.1445,
+          -0.0
+        ],
+        "max_xyz": [
+          0.2372,
+          0.1445,
+          0.3377
+        ],
+        "size_xyz": [
+          0.4745,
+          0.2891,
+          0.3377
+        ],
+        "origin_offset_center_xyz": [
+          -0.0,
+          0.0,
+          0.1688
+        ],
+        "origin_offset_bottom_xyz": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      },
+      "large_origin_offset": false,
+      "imported_object_scales": [
+        {
+          "name": "base",
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "cutoff.001",
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "cutoff1",
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "cutoff",
+          "type": "EMPTY",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Ob_31730_Kagamimochi",
+          "type": "EMPTY",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        }
+      ],
+      "notes": [
+        "FBX imports with 0.01 cm unit scale; apply scale=100 to restore true metric dimensions.",
+        "Alt path: D:\\prism_game\\01_3D_Models\\04_accessories_props\\ob_31730_kagamimochi\\Ob_31730_Kagamimochi.fbx (same 513 tris, keeps material slot names)"
+      ]
+    },
+    {
+      "index": 6,
+      "prop_id": "ob_10800_drawer",
+      "name_zh": "抽屉文件柜",
+      "fbx_path": "D:\\prism_game\\01_3D_Models\\05_meshes\\x2bhxji\\ob_10800_drawer\\Ob_10800_Drawer.fbx",
+      "main_diffuse_texture": "D:\\prism_game\\01_3D_Models\\05_meshes\\x2bhxji\\ob_10800_drawer\\ob_10800_drawer.png",
+      "matched_textures": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\x2bhxji\\ob_10800_drawer\\ob_10800_drawer.png"
+      ],
+      "same_dir_pngs_count": 6,
+      "same_dir_pngs": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\x2bhxji\\ob_10800_drawer\\cs_bgmodel_0040.png",
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\x2bhxji\\ob_10800_drawer\\ob_10613_document03.png",
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\x2bhxji\\ob_10800_drawer\\ob_10800_drawer.png",
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\x2bhxji\\ob_10800_drawer\\ob_30030_schedulepaper.png",
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\x2bhxji\\ob_10800_drawer\\t_office_sky_01.png",
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\x2bhxji\\ob_10800_drawer\\t_office_window_clear.png"
+      ],
+      "mesh_count": 2,
+      "tris": 498,
+      "raw_imported_world_bbox": {
+        "min_xyz": [
+          -0.002492,
+          -0.002884,
+          0.000113
+        ],
+        "max_xyz": [
+          0.002492,
+          0.002808,
+          0.008067
+        ],
+        "size_xyz": [
+          0.004985,
+          0.005692,
+          0.007954
+        ],
+        "origin_offset_center_xyz": [
+          0.0,
+          -3.8e-05,
+          0.00409
+        ],
+        "origin_offset_bottom_xyz": [
+          0.0,
+          -3.8e-05,
+          0.000113
+        ]
+      },
+      "cm_001_scale_detected": true,
+      "recommended_metric_scale": 100.0,
+      "metric_world_bbox_scaled": {
+        "min_xyz": [
+          -0.2492,
+          -0.2884,
+          0.0113
+        ],
+        "max_xyz": [
+          0.2492,
+          0.2808,
+          0.8067
+        ],
+        "size_xyz": [
+          0.4985,
+          0.5692,
+          0.7954
+        ],
+        "origin_offset_center_xyz": [
+          0.0,
+          -0.0038,
+          0.409
+        ],
+        "origin_offset_bottom_xyz": [
+          0.0,
+          -0.0038,
+          0.0113
+        ]
+      },
+      "large_origin_offset": false,
+      "imported_object_scales": [
+        {
+          "name": "base",
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "drawer1",
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Ob_10800_Drawer",
+          "type": "EMPTY",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        }
+      ],
+      "notes": [
+        "FBX imports with 0.01 cm unit scale; apply scale=100 to restore true metric dimensions.",
+        "Alt path: D:\\prism_game\\01_3D_Models\\04_accessories_props\\bj4mluq\\ob_10800_drawer (empty hierarchy prefab, 0 meshes)"
+      ]
+    },
+    {
+      "index": 7,
+      "prop_id": "ob_10550_notepc",
+      "name_zh": "笔记本电脑",
+      "fbx_path": "D:\\prism_game\\01_3D_Models\\05_meshes\\duv57ly\\ob_10550_notepc\\Ob_10550_notePC.fbx",
+      "main_diffuse_texture": "D:\\prism_game\\01_3D_Models\\05_meshes\\duv57ly\\ob_10550_notepc\\ob_10550_notepc.png",
+      "matched_textures": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\duv57ly\\ob_10550_notepc\\ob_10550_notepc.png"
+      ],
+      "same_dir_pngs_count": 23,
+      "same_dir_pngs": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\duv57ly\\ob_10550_notepc\\ob_10550_notepc.png",
+        "... (22 bundle-mate pngs omitted)"
+      ],
+      "mesh_count": 1,
+      "tris": 192,
+      "raw_imported_world_bbox": {
+        "min_xyz": [
+          -0.001493,
+          -0.00127,
+          -0.0
+        ],
+        "max_xyz": [
+          0.001507,
+          0.001241,
+          0.001957
+        ],
+        "size_xyz": [
+          0.003,
+          0.002511,
+          0.001957
+        ],
+        "origin_offset_center_xyz": [
+          7e-06,
+          -1.4e-05,
+          0.000978
+        ],
+        "origin_offset_bottom_xyz": [
+          7e-06,
+          -1.4e-05,
+          -0.0
+        ]
+      },
+      "cm_001_scale_detected": true,
+      "recommended_metric_scale": 100.0,
+      "metric_world_bbox_scaled": {
+        "min_xyz": [
+          -0.1493,
+          -0.127,
+          -0.0
+        ],
+        "max_xyz": [
+          0.1507,
+          0.1241,
+          0.1957
+        ],
+        "size_xyz": [
+          0.3,
+          0.2511,
+          0.1957
+        ],
+        "origin_offset_center_xyz": [
+          0.0007,
+          -0.0014,
+          0.0978
+        ],
+        "origin_offset_bottom_xyz": [
+          0.0007,
+          -0.0014,
+          -0.0
+        ]
+      },
+      "large_origin_offset": false,
+      "imported_object_scales": [
+        {
+          "name": "Ob_10550_notePC",
+          "type": "MESH",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        }
+      ],
+      "notes": [
+        "FBX imports with 0.01 cm unit scale; apply scale=100 to restore true metric dimensions.",
+        "Alt path: D:\\prism_game\\01_3D_Models\\04_accessories_props\\bj4mluq\\ob_10550_notepc (empty hierarchy prefab, 0 meshes)"
+      ]
+    },
+    {
+      "index": 8,
+      "prop_id": "ob_10370_tabletpc",
+      "name_zh": "平板电脑",
+      "fbx_path": "D:\\prism_game\\01_3D_Models\\05_meshes\\xi2uvcq\\ob_10370_tabletpc\\Ob_10370_TabletPC.fbx",
+      "main_diffuse_texture": "D:\\prism_game\\01_3D_Models\\05_meshes\\xi2uvcq\\ob_10370_tabletpc\\ob_10370_tabletpc.png",
+      "matched_textures": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\xi2uvcq\\ob_10370_tabletpc\\ob_10370_tabletpc.png"
+      ],
+      "same_dir_pngs_count": 1,
+      "same_dir_pngs": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\xi2uvcq\\ob_10370_tabletpc\\ob_10370_tabletpc.png"
+      ],
+      "mesh_count": 1,
+      "tris": 136,
+      "raw_imported_world_bbox": {
+        "min_xyz": [
+          -0.001141,
+          -0.000937,
+          1e-05
+        ],
+        "max_xyz": [
+          0.001234,
+          0.000678,
+          0.001646
+        ],
+        "size_xyz": [
+          0.002375,
+          0.001615,
+          0.001635
+        ],
+        "origin_offset_center_xyz": [
+          4.7e-05,
+          -0.000129,
+          0.000828
+        ],
+        "origin_offset_bottom_xyz": [
+          4.7e-05,
+          -0.000129,
+          1e-05
+        ]
+      },
+      "cm_001_scale_detected": true,
+      "recommended_metric_scale": 100.0,
+      "metric_world_bbox_scaled": {
+        "min_xyz": [
+          -0.1141,
+          -0.0937,
+          0.001
+        ],
+        "max_xyz": [
+          0.1234,
+          0.0678,
+          0.1646
+        ],
+        "size_xyz": [
+          0.2375,
+          0.1615,
+          0.1635
+        ],
+        "origin_offset_center_xyz": [
+          0.0047,
+          -0.0129,
+          0.0828
+        ],
+        "origin_offset_bottom_xyz": [
+          0.0047,
+          -0.0129,
+          0.001
+        ]
+      },
+      "large_origin_offset": false,
+      "imported_object_scales": [
+        {
+          "name": "Ob_10370_TabletPC",
+          "type": "MESH",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        }
+      ],
+      "notes": [
+        "FBX imports with 0.01 cm unit scale; apply scale=100 to restore true metric dimensions.",
+        "Alt path: D:\\prism_game\\01_3D_Models\\04_accessories_props\\bj4mluq\\ob_10370_tabletpc (empty hierarchy prefab, 0 meshes)"
+      ]
+    },
+    {
+      "index": 9,
+      "prop_id": "ob_10612_file",
+      "name_zh": "文件夹",
+      "fbx_path": "D:\\prism_game\\01_3D_Models\\05_meshes\\3sg6xyi\\ob_10612_file\\Ob_10612_File.fbx",
+      "main_diffuse_texture": "D:\\prism_game\\01_3D_Models\\05_meshes\\3sg6xyi\\ob_10612_file\\ob_10612_file.png",
+      "matched_textures": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\3sg6xyi\\ob_10612_file\\ob_10612_file.png"
+      ],
+      "same_dir_pngs_count": 1,
+      "same_dir_pngs": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\3sg6xyi\\ob_10612_file\\ob_10612_file.png"
+      ],
+      "mesh_count": 1,
+      "tris": 12,
+      "raw_imported_world_bbox": {
+        "min_xyz": [
+          -0.000311,
+          -0.001227,
+          -0.001461
+        ],
+        "max_xyz": [
+          0.000311,
+          0.001227,
+          0.001461
+        ],
+        "size_xyz": [
+          0.000622,
+          0.002454,
+          0.002923
+        ],
+        "origin_offset_center_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "origin_offset_bottom_xyz": [
+          0.0,
+          0.0,
+          -0.001461
+        ]
+      },
+      "cm_001_scale_detected": true,
+      "recommended_metric_scale": 100.0,
+      "metric_world_bbox_scaled": {
+        "min_xyz": [
+          -0.0311,
+          -0.1227,
+          -0.1461
+        ],
+        "max_xyz": [
+          0.0311,
+          0.1227,
+          0.1461
+        ],
+        "size_xyz": [
+          0.0622,
+          0.2454,
+          0.2923
+        ],
+        "origin_offset_center_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "origin_offset_bottom_xyz": [
+          0.0,
+          0.0,
+          -0.1461
+        ]
+      },
+      "large_origin_offset": false,
+      "imported_object_scales": [
+        {
+          "name": "Ob_10612_File",
+          "type": "MESH",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        }
+      ],
+      "notes": [
+        "FBX imports with 0.01 cm unit scale; apply scale=100 to restore true metric dimensions.",
+        "Alt path: D:\\prism_game\\01_3D_Models\\04_accessories_props\\bj4mluq\\ob_10612_file (empty hierarchy prefab, 0 meshes)"
+      ]
+    },
+    {
+      "index": 10,
+      "prop_id": "ob_30660_binder",
+      "name_zh": "活页夹",
+      "fbx_path": "D:\\prism_game\\01_3D_Models\\05_meshes\\5eo7tiy\\ob_30660_binder\\Ob_30660_Binder.fbx",
+      "main_diffuse_texture": "D:\\prism_game\\01_3D_Models\\05_meshes\\5eo7tiy\\ob_30660_binder\\ob_30660_binder.png",
+      "matched_textures": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\5eo7tiy\\ob_30660_binder\\ob_30660_binder.png"
+      ],
+      "same_dir_pngs_count": 17,
+      "same_dir_pngs": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\5eo7tiy\\ob_30660_binder\\ob_30660_binder.png",
+        "... (16 bundle-mate pngs omitted)"
+      ],
+      "mesh_count": 1,
+      "tris": 284,
+      "raw_imported_world_bbox": {
+        "min_xyz": [
+          -0.001175,
+          -0.00171,
+          -0.0
+        ],
+        "max_xyz": [
+          0.001175,
+          0.00171,
+          6.8e-05
+        ],
+        "size_xyz": [
+          0.00235,
+          0.00342,
+          6.8e-05
+        ],
+        "origin_offset_center_xyz": [
+          0.0,
+          0.0,
+          3.4e-05
+        ],
+        "origin_offset_bottom_xyz": [
+          0.0,
+          0.0,
+          -0.0
+        ]
+      },
+      "cm_001_scale_detected": true,
+      "recommended_metric_scale": 100.0,
+      "metric_world_bbox_scaled": {
+        "min_xyz": [
+          -0.1175,
+          -0.171,
+          -0.0
+        ],
+        "max_xyz": [
+          0.1175,
+          0.171,
+          0.0068
+        ],
+        "size_xyz": [
+          0.235,
+          0.342,
+          0.0068
+        ],
+        "origin_offset_center_xyz": [
+          0.0,
+          0.0,
+          0.0034
+        ],
+        "origin_offset_bottom_xyz": [
+          0.0,
+          0.0,
+          -0.0
+        ]
+      },
+      "large_origin_offset": false,
+      "imported_object_scales": [
+        {
+          "name": "Ob_30660_Binder",
+          "type": "MESH",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        }
+      ],
+      "notes": [
+        "FBX imports with 0.01 cm unit scale; apply scale=100 to restore true metric dimensions.",
+        "Alt path: D:\\prism_game\\01_3D_Models\\04_accessories_props\\bj4mluq\\ob_30660_binder (empty hierarchy prefab, 0 meshes)"
+      ]
+    },
+    {
+      "index": 11,
+      "prop_id": "ob_30030_schedulepaper",
+      "name_zh": "排班表",
+      "fbx_path": "D:\\prism_game\\01_3D_Models\\05_meshes\\jdudfny\\ob_30030_schedulepaper\\Ob_30030_SchedulePaper.fbx",
+      "main_diffuse_texture": "D:\\prism_game\\01_3D_Models\\05_meshes\\jdudfny\\ob_30030_schedulepaper\\ob_30030_schedulepaper.png",
+      "matched_textures": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\jdudfny\\ob_30030_schedulepaper\\ob_30030_schedulepaper.png"
+      ],
+      "same_dir_pngs_count": 64,
+      "same_dir_pngs": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\jdudfny\\ob_30030_schedulepaper\\ob_30030_schedulepaper.png",
+        "... (63 bundle-mate pngs omitted)"
+      ],
+      "mesh_count": 1,
+      "tris": 146,
+      "raw_imported_world_bbox": {
+        "min_xyz": [
+          -0.008655,
+          -0.009936,
+          0.006852
+        ],
+        "max_xyz": [
+          -0.007467,
+          -0.008146,
+          0.008966
+        ],
+        "size_xyz": [
+          0.001188,
+          0.00179,
+          0.002114
+        ],
+        "origin_offset_center_xyz": [
+          -0.008061,
+          -0.009041,
+          0.007909
+        ],
+        "origin_offset_bottom_xyz": [
+          -0.008061,
+          -0.009041,
+          0.006852
+        ]
+      },
+      "cm_001_scale_detected": true,
+      "recommended_metric_scale": 100.0,
+      "metric_world_bbox_scaled": {
+        "min_xyz": [
+          -0.8655,
+          -0.9936,
+          0.6852
+        ],
+        "max_xyz": [
+          -0.7467,
+          -0.8146,
+          0.8966
+        ],
+        "size_xyz": [
+          0.1188,
+          0.179,
+          0.2114
+        ],
+        "origin_offset_center_xyz": [
+          -0.8061,
+          -0.9041,
+          0.7909
+        ],
+        "origin_offset_bottom_xyz": [
+          -0.8061,
+          -0.9041,
+          0.6852
+        ]
+      },
+      "large_origin_offset": true,
+      "imported_object_scales": [
+        {
+          "name": "Armature",
+          "type": "ARMATURE",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        },
+        {
+          "name": "Mesh_Papar_01",
+          "type": "MESH",
+          "scale": [
+            1.3,
+            1.3,
+            1.3
+          ]
+        }
+      ],
+      "notes": [
+        "FBX imports with 0.01 cm unit scale; apply scale=100 to restore true metric dimensions.",
+        "Large world origin offset detected (bottom center at [-0.8061, -0.9041, 0.6852] m); recenter pivot to bottom-center before placement.",
+        "Alt path: D:\\prism_game\\01_3D_Models\\04_accessories_props\\ob_30030_schedulepaper\\003_Hikari_StartUCS_paper.fbx (centered variant, 146 tris, 0.116x0.022x0.166m @ scale=100)"
+      ]
+    },
+    {
+      "index": 12,
+      "prop_id": "ob_10411_poster02",
+      "name_zh": "墙面海报",
+      "fbx_path": "D:\\prism_game\\01_3D_Models\\05_meshes\\fvj3r4y\\ob_10411_poster02\\Ob_10411_Poster02.fbx",
+      "main_diffuse_texture": "D:\\prism_game\\01_3D_Models\\05_meshes\\fvj3r4y\\ob_10411_poster02\\ob_10411_poster02.png",
+      "matched_textures": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\fvj3r4y\\ob_10411_poster02\\ob_10411_poster02.png"
+      ],
+      "same_dir_pngs_count": 1,
+      "same_dir_pngs": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\fvj3r4y\\ob_10411_poster02\\ob_10411_poster02.png"
+      ],
+      "mesh_count": 1,
+      "tris": 2,
+      "raw_imported_world_bbox": {
+        "min_xyz": [
+          -0.002575,
+          -5e-05,
+          -0.00364
+        ],
+        "max_xyz": [
+          0.002575,
+          -5e-05,
+          0.00364
+        ],
+        "size_xyz": [
+          0.00515,
+          0.0,
+          0.00728
+        ],
+        "origin_offset_center_xyz": [
+          0.0,
+          -5e-05,
+          0.0
+        ],
+        "origin_offset_bottom_xyz": [
+          0.0,
+          -5e-05,
+          -0.00364
+        ]
+      },
+      "cm_001_scale_detected": true,
+      "recommended_metric_scale": 100.0,
+      "metric_world_bbox_scaled": {
+        "min_xyz": [
+          -0.2575,
+          -0.005,
+          -0.364
+        ],
+        "max_xyz": [
+          0.2575,
+          -0.005,
+          0.364
+        ],
+        "size_xyz": [
+          0.515,
+          0.0,
+          0.728
+        ],
+        "origin_offset_center_xyz": [
+          0.0,
+          -0.005,
+          0.0
+        ],
+        "origin_offset_bottom_xyz": [
+          0.0,
+          -0.005,
+          -0.364
+        ]
+      },
+      "large_origin_offset": true,
+      "imported_object_scales": [
+        {
+          "name": "Ob_10411_Poster02",
+          "type": "MESH",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        }
+      ],
+      "notes": [
+        "FBX imports with 0.01 cm unit scale; apply scale=100 to restore true metric dimensions.",
+        "Large world origin offset detected (bottom center at [0.0, -0.005, -0.364] m); recenter pivot to bottom-center before placement.",
+        "Flat XZ quad matching Japanese B2 poster size (0.515 x 0.728 m).",
+        "Alt path: D:\\prism_game\\01_3D_Models\\04_accessories_props\\bj4mluq\\ob_10411_poster02 (empty hierarchy prefab, 0 meshes)"
+      ]
+    },
+    {
+      "index": 13,
+      "prop_id": "ob_10500_flowerpot01",
+      "name_zh": "花盆01",
+      "fbx_path": "D:\\prism_game\\01_3D_Models\\05_meshes\\dkh2a5q\\ob_10500_flowerpot01\\Ob_10500_FlowerPot01.fbx",
+      "main_diffuse_texture": "D:\\prism_game\\01_3D_Models\\05_meshes\\dkh2a5q\\ob_10500_flowerpot01\\ob_10500_flowerpot01.png",
+      "matched_textures": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\dkh2a5q\\ob_10500_flowerpot01\\ob_10500_flowerpot01.png"
+      ],
+      "same_dir_pngs_count": 80,
+      "same_dir_pngs": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\dkh2a5q\\ob_10500_flowerpot01\\ob_10500_flowerpot01.png",
+        "... (79 bundle-mate pngs omitted)"
+      ],
+      "mesh_count": 1,
+      "tris": 1105,
+      "raw_imported_world_bbox": {
+        "min_xyz": [
+          -0.020595,
+          0.027367,
+          0.00838
+        ],
+        "max_xyz": [
+          -0.017516,
+          0.030789,
+          0.012199
+        ],
+        "size_xyz": [
+          0.003079,
+          0.003422,
+          0.003818
+        ],
+        "origin_offset_center_xyz": [
+          -0.019055,
+          0.029078,
+          0.01029
+        ],
+        "origin_offset_bottom_xyz": [
+          -0.019055,
+          0.029078,
+          0.00838
+        ]
+      },
+      "cm_001_scale_detected": true,
+      "recommended_metric_scale": 100.0,
+      "metric_world_bbox_scaled": {
+        "min_xyz": [
+          -2.0595,
+          2.7367,
+          0.838
+        ],
+        "max_xyz": [
+          -1.7516,
+          3.0789,
+          1.2199
+        ],
+        "size_xyz": [
+          0.3079,
+          0.3422,
+          0.3818
+        ],
+        "origin_offset_center_xyz": [
+          -1.9055,
+          2.9078,
+          1.029
+        ],
+        "origin_offset_bottom_xyz": [
+          -1.9055,
+          2.9078,
+          0.838
+        ]
+      },
+      "large_origin_offset": true,
+      "imported_object_scales": [
+        {
+          "name": "Ob_10500_FlowerPot01",
+          "type": "MESH",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        }
+      ],
+      "notes": [
+        "FBX imports with 0.01 cm unit scale; apply scale=100 to restore true metric dimensions.",
+        "Large world origin offset detected (bottom center at [-1.9055, 2.9078, 0.838] m); recenter pivot to bottom-center before placement.",
+        "Alt path: D:\\prism_game\\01_3D_Models\\04_accessories_props\\bj4mluq\\ob_10500_flowerpot01 (empty prefab + ob_10500_flowerpot01_night.png)"
+      ]
+    },
+    {
+      "index": 14,
+      "prop_id": "ob_10501_flowerpot02",
+      "name_zh": "花盆02",
+      "fbx_path": "D:\\prism_game\\01_3D_Models\\05_meshes\\eudt6mq\\ob_10501_flowerpot02\\Ob_10501_FlowerPot02.fbx",
+      "main_diffuse_texture": "D:\\prism_game\\01_3D_Models\\05_meshes\\eudt6mq\\ob_10501_flowerpot02\\ob_10501_flowerpot02.png",
+      "matched_textures": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\eudt6mq\\ob_10501_flowerpot02\\ob_10501_flowerpot02.png"
+      ],
+      "same_dir_pngs_count": 1,
+      "same_dir_pngs": [
+        "D:\\prism_game\\01_3D_Models\\05_meshes\\eudt6mq\\ob_10501_flowerpot02\\ob_10501_flowerpot02.png"
+      ],
+      "mesh_count": 1,
+      "tris": 1251,
+      "raw_imported_world_bbox": {
+        "min_xyz": [
+          -0.020595,
+          0.027367,
+          0.00838
+        ],
+        "max_xyz": [
+          -0.017516,
+          0.030789,
+          0.01221
+        ],
+        "size_xyz": [
+          0.003079,
+          0.003422,
+          0.00383
+        ],
+        "origin_offset_center_xyz": [
+          -0.019055,
+          0.029078,
+          0.010295
+        ],
+        "origin_offset_bottom_xyz": [
+          -0.019055,
+          0.029078,
+          0.00838
+        ]
+      },
+      "cm_001_scale_detected": true,
+      "recommended_metric_scale": 100.0,
+      "metric_world_bbox_scaled": {
+        "min_xyz": [
+          -2.0595,
+          2.7367,
+          0.838
+        ],
+        "max_xyz": [
+          -1.7516,
+          3.0789,
+          1.221
+        ],
+        "size_xyz": [
+          0.3079,
+          0.3422,
+          0.383
+        ],
+        "origin_offset_center_xyz": [
+          -1.9055,
+          2.9078,
+          1.0295
+        ],
+        "origin_offset_bottom_xyz": [
+          -1.9055,
+          2.9078,
+          0.838
+        ]
+      },
+      "large_origin_offset": true,
+      "imported_object_scales": [
+        {
+          "name": "Ob_10501_FlowerPot02",
+          "type": "MESH",
+          "scale": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        }
+      ],
+      "notes": [
+        "FBX imports with 0.01 cm unit scale; apply scale=100 to restore true metric dimensions.",
+        "Large world origin offset detected (bottom center at [-1.9055, 2.9078, 0.838] m); recenter pivot to bottom-center before placement."
+      ]
+    }
+  ]
+}

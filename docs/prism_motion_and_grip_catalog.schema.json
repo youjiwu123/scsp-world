@@ -1,0 +1,592 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://283world.local/schemas/prism_motion_and_grip_catalog.schema.json",
+  "title": "PrismMotionAndGripCatalog",
+  "description": "M1 Frozen Dictionary & HandGripPreset Contract (used by M2 automated motion cataloger, M3 grip calibration tool, and M4 compiler).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalogVersion",
+    "referenceActor",
+    "motionFamilies",
+    "gripPresets"
+  ],
+  "properties": {
+    "catalogVersion": {
+      "const": "1.1"
+    },
+    "referenceActor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "characterId",
+        "name",
+        "officialHeightCm",
+        "worldPalmLenM",
+        "palmScalePolicy"
+      ],
+      "properties": {
+        "characterId": {
+          "const": "18"
+        },
+        "name": {
+          "const": "Fuyuko_18"
+        },
+        "officialHeightCm": {
+          "const": 163
+        },
+        "worldPalmLenM": {
+          "const": 0.05932
+        },
+        "palmScalePolicy": {
+          "const": "modeB_palmScaled_noForcedCurlScale"
+        }
+      }
+    },
+    "motionFamilies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/motionFamilyEntry"
+      }
+    },
+    "gripPresets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/handGripPreset"
+      }
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "object"
+    },
+    "avatarMasks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/avatarMaskDef"
+      }
+    },
+    "admotSitwaitCatalog": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/admotSitwaitEntry"
+      }
+    },
+    "markovTransitions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["totalOutgoing", "topNext"],
+        "properties": {
+          "totalOutgoing": { "type": "integer", "minimum": 0 },
+          "topNext": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["to", "count", "prob"],
+              "properties": {
+                "to": { "type": "string" },
+                "count": { "type": "integer", "minimum": 0 },
+                "prob": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "semanticActionSummaries": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["totalCalls", "scenarioCount"],
+        "properties": {
+          "totalCalls": { "type": "integer", "minimum": 0 },
+          "scenarioCount": { "type": "integer", "minimum": 0 },
+          "topCharacters": { "type": "array", "items": { "type": "string" } },
+          "topFaces": { "type": "array", "items": { "type": "string" } },
+          "topPresets": { "type": "array", "items": { "type": "string" } },
+          "sampleZhLines": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,95}$"
+    },
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "quat": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "avatarMaskDef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maskId", "kind", "enabledHumanoidParts", "handIkEnabled"],
+      "properties": {
+        "maskId": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["official", "derived_fingers_only"] },
+        "indexName": { "type": "string" },
+        "fileHash": { "type": "string" },
+        "cab": { "type": "string" },
+        "enabledHumanoidParts": { "type": "array", "items": { "type": "string" } },
+        "handIkEnabled": { "type": "boolean" },
+        "recommendedForM1": { "type": "boolean" }
+      }
+    },
+    "admotSitwaitEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clip", "fileHash", "category", "cachedLocally"],
+      "properties": {
+        "clip": { "type": "string", "minLength": 1 },
+        "indexName": { "type": "string" },
+        "fileHash": { "type": "string", "minLength": 1 },
+        "category": { "enum": ["sitwait_dress", "custom_sit_dress"] },
+        "motionType": { "type": "string" },
+        "dressId": { "type": "string" },
+        "dressCode": { "type": "string" },
+        "cachedLocally": { "type": "boolean" },
+        "unityVerified": { "type": "boolean" },
+        "durationSec": { "type": "number", "minimum": 0 },
+        "skirtCurveCount": { "type": "integer", "minimum": 0 },
+        "verifyError": { "type": "string" }
+      }
+    },
+    "clipPhysicsMetrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rootMotionSource", "hipsPathXZ_M", "maxArmReachXZ_M", "minSoleLeftY_M", "minSoleRightY_M"],
+      "properties": {
+        "rootMotionSource": { "enum": ["inPlace", "hipsCurve", "animatorRoot", "seatedAnchor"] },
+        "hipsDxM": { "type": "number" },
+        "hipsDzM": { "type": "number" },
+        "hipsYawDeg": { "type": "number" },
+        "hipsPathXZ_M": { "type": "number", "minimum": 0 },
+        "animatorDxM": { "type": "number" },
+        "animatorDzM": { "type": "number" },
+        "animatorYawDeg": { "type": "number" },
+        "maxArmReachXZ_M": { "type": "number", "minimum": 0 },
+        "maxPelvisReachXZ_M": { "type": "number", "minimum": 0 },
+        "minSoleLeftY_M": { "type": "number" },
+        "minSoleRightY_M": { "type": "number" },
+        "maxPoseChangeDeg": { "type": "number", "minimum": 0 },
+        "loopSeamAngleDeg": { "type": "number", "minimum": 0 },
+        "loopSeamHipsDyM": { "type": "number", "minimum": 0 }
+      }
+    },
+    "clipRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clip",
+        "hash",
+        "durationFrames",
+        "loop"
+      ],
+      "properties": {
+        "clip": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "durationFrames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lengthSec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "isHuman": {
+          "type": "boolean"
+        },
+        "sourceSampleRate": {
+          "type": "number"
+        },
+        "cachedLocally": {
+          "type": "boolean"
+        },
+        "physicsSampled": {
+          "type": "boolean"
+        },
+        "rootMotionSource": {
+          "enum": [
+            "inPlace",
+            "hipsCurve",
+            "animatorRoot",
+            "seatedAnchor"
+          ],
+          "default": "inPlace"
+        },
+        "physicsMetrics": {
+          "$ref": "#/$defs/clipPhysicsMetrics"
+        }
+      }
+    },
+    "motionFamilyEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "familyId",
+        "posture",
+        "completeness",
+        "exitFallbackPolicy",
+        "allowedLayers",
+        "semanticTags"
+      ],
+      "properties": {
+        "familyId": {
+          "$ref": "#/$defs/id"
+        },
+        "posture": {
+          "enum": [
+            "stand",
+            "sit",
+            "walk",
+            "turn",
+            "overlayOnly"
+          ]
+        },
+        "motionType": {
+          "enum": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "shared"
+          ]
+        },
+        "completeness": {
+          "enum": [
+            "in_lp_out",
+            "in_lp",
+            "lp_only",
+            "lp_out",
+            "in_out",
+            "in_only",
+            "oneshot"
+          ]
+        },
+        "exitFallbackPolicy": {
+          "description": "Mandatory rule for the 481/896 incomplete SCSP families lacking _out.",
+          "enum": [
+            "playClipOut",
+            "fadeToPostureIdle_30f",
+            "fadeToPostureIdle_60f",
+            "holdUntilNextClip"
+          ]
+        },
+        "allowedLayers": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "fullBody",
+              "UpperBody",
+              "LeftShoulder",
+              "RightShoulder",
+              "LeftFingersOnly",
+              "RightFingersOnly",
+              "BothFingersOnly",
+              "Neck"
+            ]
+          },
+          "minItems": 1
+        },
+        "requiresDressAdmotTag": {
+          "type": "string"
+        },
+        "clips": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "in": {
+              "$ref": "#/$defs/clipRef"
+            },
+            "lp": {
+              "$ref": "#/$defs/clipRef"
+            },
+            "out": {
+              "$ref": "#/$defs/clipRef"
+            },
+            "oneshot": {
+              "$ref": "#/$defs/clipRef"
+            }
+          }
+        },
+        "semanticTags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "defaultTransitionFrames": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 90,
+          "default": 20
+        },
+        "drivenIn": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "missingParts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "adv1TotalCalls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "topCharacters": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "topPresets": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "sampleZhLines": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "seamMetrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "inToLpAngleDeg": { "type": "number" },
+            "inToLpHipsDyM": { "type": "number" },
+            "lpLoopAngleDeg": { "type": "number" },
+            "lpLoopHipsDyM": { "type": "number" },
+            "lpToOutAngleDeg": { "type": "number" },
+            "lpToOutHipsDyM": { "type": "number" },
+            "outToIdleAngleDeg": { "type": "number" },
+            "outToIdleHipsDyM": { "type": "number" },
+            "matchedIdleClip": { "type": "string" },
+            "endpointCompatible": { "type": "boolean" }
+          }
+        },
+        "verificationStatus": {
+          "enum": [
+            "m0_verified",
+            "m2_unity_sampled",
+            "v1_catalog_verified",
+            "pending_m2_unity_sample"
+          ]
+        }
+      }
+    },
+    "fingerChainOffset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "proximal": {
+          "$ref": "#/$defs/vec3"
+        },
+        "intermediate": {
+          "$ref": "#/$defs/vec3"
+        },
+        "distal": {
+          "$ref": "#/$defs/vec3"
+        }
+      }
+    },
+    "handFingersOffset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "thumb": {
+          "$ref": "#/$defs/fingerChainOffset"
+        },
+        "index": {
+          "$ref": "#/$defs/fingerChainOffset"
+        },
+        "middle": {
+          "$ref": "#/$defs/fingerChainOffset"
+        },
+        "ring": {
+          "$ref": "#/$defs/fingerChainOffset"
+        },
+        "little": {
+          "$ref": "#/$defs/fingerChainOffset"
+        }
+      }
+    },
+    "handGripPreset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "presetId",
+        "propCategory",
+        "propAssets",
+        "hand",
+        "baseHandMask",
+        "baseHandClip",
+        "baseHandClipHash",
+        "palmScaleMode",
+        "worldScaleLocked",
+        "wristElevationDeg",
+        "pPalmRefM",
+        "pPropFixedM",
+        "calibrationStatus"
+      ],
+      "properties": {
+        "presetId": {
+          "$ref": "#/$defs/id"
+        },
+        "propCategory": {
+          "enum": [
+            "mug_cup",
+            "phone",
+            "paper_script",
+            "book",
+            "mic",
+            "umbrella",
+            "other"
+          ]
+        },
+        "propAssets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "hand": {
+          "enum": [
+            "right",
+            "left",
+            "both"
+          ]
+        },
+        "baseHandMask": {
+          "enum": [
+            "RightFingersOnly",
+            "LeftFingersOnly",
+            "BothFingersOnly"
+          ]
+        },
+        "baseHandClip": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseHandClipHash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "palmScaleMode": {
+          "const": "modeB_palmScaled"
+        },
+        "defaultFingerCurlScale": {
+          "const": 1.0
+        },
+        "worldScaleLocked": {
+          "type": "array",
+          "items": {
+            "const": 1.0
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "wristElevationDeg": {
+          "type": "number",
+          "minimum": -15,
+          "maximum": 35
+        },
+        "intrinsicHandFrameAnchor": {
+          "type": "string"
+        },
+        "pPalmRefM": {
+          "$ref": "#/$defs/vec3"
+        },
+        "pPropFixedM": {
+          "$ref": "#/$defs/vec3"
+        },
+        "handleApertureLocalM": {
+          "$ref": "#/$defs/vec3"
+        },
+        "gripLocalPropRot": {
+          "$ref": "#/$defs/quat"
+        },
+        "rightFingers": {
+          "$ref": "#/$defs/handFingersOffset"
+        },
+        "leftFingers": {
+          "$ref": "#/$defs/handFingersOffset"
+        },
+        "optionalUpperBodyComp": {
+          "description": "Strict allowlist matching prism_drama_timeline.schema.json upperBodyBoneOffsets (forbids hips/neck/head to prevent channel collision).",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "spine": { "$ref": "#/$defs/vec3" },
+            "chest": { "$ref": "#/$defs/vec3" },
+            "upperChest": { "$ref": "#/$defs/vec3" },
+            "leftShoulder": { "$ref": "#/$defs/vec3" },
+            "leftUpperArm": { "$ref": "#/$defs/vec3" },
+            "leftLowerArm": { "$ref": "#/$defs/vec3" },
+            "leftHand": { "$ref": "#/$defs/vec3" },
+            "rightShoulder": { "$ref": "#/$defs/vec3" },
+            "rightUpperArm": { "$ref": "#/$defs/vec3" },
+            "rightLowerArm": { "$ref": "#/$defs/vec3" },
+            "rightHand": { "$ref": "#/$defs/vec3" }
+          }
+        },
+        "liquidUprightConfig": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "carryWeight": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "sipWeight": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            }
+          }
+        },
+        "adv2ReferenceEpisodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "calibrationStatus": {
+          "enum": [
+            "m0_3body_verified",
+            "adv2_reference_pending_m3_calib"
+          ]
+        }
+      }
+    }
+  }
+}
