@@ -17,16 +17,18 @@
 
 ---
 
-## 资源包获取（玩家与开发者共用同 1 个网盘包）
+## 下载获取（玩家与开发者共用同 1 个网盘链接）
 
-- **统一全量资源包**：`283_World_v0.1.5_全量资源包.zip`（约 `5.58 GB`，内含 `AssetCache/` 与 `Assets/` 两个目录）
-  - 网盘链接：`<!-- TODO: 在此填入网盘链接与提取码 -->`
+- **百度网盘（含客户端本体 `115 MB` + 统一全量资源包 `5.58 GB` 共 2 个文件）**：
+  - 链接：https://pan.baidu.com/s/1hAWq2r_vir7lSADKVq-CcQ?pwd=scsp
+  - 提取码：`scsp`
+- **客户端本体 GitHub 镜像**：也可在 GitHub [Releases](https://github.com/youjiwu123/scsp-world/releases) 单独下载 `283_World_v0.1.5` 客户端本体（后续小版本更新同样优先发在 Releases）。
 
 ---
 
 ## 玩家游玩指南（无需安装 Unity）
 
-1. **下载客户端本体**：在 GitHub [Releases](https://github.com/youjiwu123/scsp-world/releases) 下载最新版 `283_World_v0.1.5_本体.zip`（约 `115 MB`），解压到任意不含中文特殊符号的目录。
+1. **下载客户端本体**：从上方百度网盘或 GitHub [Releases](https://github.com/youjiwu123/scsp-world/releases) 下载 `283_World_v0.1.5_本体.zip`（约 `115 MB`），解压到任意不含中文特殊符号的目录。
 2. **下载并解压全量资源包**：将上方网盘下载的 `283_World_v0.1.5_全量资源包.zip` 解压到与 `283_World_v0.1.exe` **同级**的目录：
    ```text
    283_World_v0.1.5/
